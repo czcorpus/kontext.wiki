@@ -1,7 +1,7 @@
 
-This page briefly describes long-term priorities of KonText development listed according to the subject.
+This page briefly describes major features of KonText planned to be implemented in the distant future.
 
-Important notice: the list is tentative and very likely to change in the future.
+Important notice: the list is tentative and very likely to change.
 
 Please do get in touch with us in case you are thinking about similar functionality.
 
