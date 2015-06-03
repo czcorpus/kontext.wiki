@@ -1,0 +1,464 @@
+Plug-in API
+===========
+
+* [application_bar](#plugin_application_bar)
+* [auth](#plugin_auth)
+* [conc_cache](#plugin_conc_cache)
+* [conc_persistence](#plugin_conc_persistence) 
+* [corptree](#plugin_corptree)
+  * [hierarchical_archive](#plugin_hierarchical_archive)
+* [db](#plugin_db)
+* [export](#plugin_export)
+* [getlang](#plugin_getlang)
+* [live_attributes](#plugin_live_attributes)
+* [locking](#plugin_locking)
+* [menu_items](#plugin_menu_items)
+* [query_storage](#plugin_query_storage)
+* [sessions](#plugin_sessions)
+* [settings_storage](#plugin_settings_storage)
+* [subc_restore](#plugin_subc_restore)
+* [taghelper](#plugin_taghelper)
+* [user_items](#plugin_user_items)
+
+
+
+
+<a name="plugin_application_bar"></a>
+application_bar
+---------------
+
+type: **optional**
+interface: **plugins.abstract.appbar.AbstractApplicationBar**
+
+
+This plug-in allows injecting a custom HTML code into KonText layout heading. It is typically used to present some kind of a common toolbar shared accross multiple applications provided by an organization.
+
+
+### get_fallback_content()
+
+Returns an alternative content for situations when KonText decides it cannot obtain the regular contents via *get_contents* method.
+
+
+### get_contents(cookies, curr_lang, return_url, use_fallback, timeout)
+
+Obtains an HTML content to be injected into KonText layout.
+
+
+<a name="plugin_db"></a>
+
+db
+--
+
+type: **required**
+interface: **plugins.abstract.general_storage.KeyValueStorage**
+client-side code: **-**
+
+
+The "db" plug-in is kind of specific because it is not used directly by KonText core - only other plug-ins use it. Generally speaking, **db** is expected to provide an interface to access a data storage engine (SQL/NoSQL/whatever). It actually means that in an extreme case when you implement all the plug-ins yourself there is no need to conform this interface. But to keep things organized, KonText's default plug-ins (as well as Czech National Corpus' custom modifications) use following interface.
+
+The important thing to consider is the fact that there can be only one *db* plug-in at a time running within KonText. This means that once you implement one or more plug-ins using other data storage you will have to import the adapter by youself.
+
+KonText injects a *db* instance to the following plug-ins' factory functions:
+
+* auth
+* conc_cache
+* conc_persistence
+* locking
+* query_storage 
+* sessions
+* settings_storage
+* user_items
+
+
+<a name="plugin_auth"></a>
+auth
+----
+
+type: **required**
+interface: **plugins.abstract.auth.AbstractAuth**
+client-side code: **-**
+
+
+### anonymous_user()
+
+**returns:** a dict:
+```
+{'id': database_id, 'user': username, 'fullname': full_name}
+```    
+
+
+### is_administrator()
+    
+**returns:** True if the current user has administrator's privileges else False.
+
+
+### validate_user(username, password)
+
+**returns:** a dict:
+
+```python
+{'id': database_id, 'user': username, 'fullname': full_name}
+``` 
+
+Returns a dictionary containing core credentials (id, username, full name) of a user matching passed
+arguments. In case no valid user is found, then anonymous user credentials should be returned.
+Please note that *anonymous* user is recognized via config.xml's */kontext/global/anonymous_user_id*
+which means you have to ensure that the *id* key is equal to that value in case of anonymous
+user.
+
+### logout(session_id)
+
+Changes current user's status to the *anonymous* user. Typically, this is done by writing new
+data into user's session. The method is not expected to return anything.
+
+```python
+def get_corplist(self, user_id):
+    pass
+```
+
+### canonical_corpname(corpname)
+
+KonText introduces a convention that corpus_id can have a path-like prefix which represents a different Manatee registry file. This allows attaching a specially configured corpus to a user according to his access rights. 
+
+Example: let's say we have *syn2010* and *spec/syn2010* corpora where the latter has some limitations (e.g. user can explore only a small KWIC range). These two corpora are internally represented by two distinct Manatee registry files: (*/path/to/registry/syn2010* and */path/to/registry/spec/syn2010*). User cannot see the string *spec/syn2010* anywhere in the interface (only in URL). By the term 'canonical' we mean the original id (= Manatee registry file name).
+
+
+
+### permitted_corpora(user_id)
+
+**returns:** a dict *canonical_corpus_id => actual_corpus_id*
+
+Provides corpora identifiers user can access.
+
+
+
+### validate_new_password(password)
+
+**returns:** True if the password is OK else False
+    
+Tests whether provided password candidate matches required password properties (like length). If your implementation uses an external authentication page then you can skip this method.
+    
+
+### get_required_password_properties()
+
+Returns a text describing what are the properties of a valid password (e.g. "min. 6 characters, at least one digit").
+
+### update_user_password(user_id, password)
+
+Updates user's password. The password is passed in a plain format which means that hashing/salting is expected to be performed by the plug-in itself.
+
+
+### def get_login_url()
+
+Returns a URL of the *login* action (because in general, it may be outside the application).
+    
+
+### get_logout_url()
+    
+Returns a URL of the *logout* action (because in general, it may be outside the application)
+   
+
+### revalidate(cookies, session, query_string)
+    
+KonText calls this method (if it is provided by your plug-in) during session initialization. If an external service responds that remote session ticket is invalid (= outdated, incorrect), method *revalidate* should change user's session data to an "anonymous user". The method does not necessarily have to check the ticket each time it is called. Once you validate new user session, you can keep user logged-in as long as KonText's own session is valid (then revalidation is performed again).
+
+To be able to revalidate anonymous user once she returns from a remote authentication server with updated credentials, KonText redirects to the authentication server with parameter *remote=1*. The plug-in then may check for it and force revalidation. The slight problem is that during the phase the method is called there are no parsed request parameters available yet. For that reason KonText passes argument *query_string* to the method to allow the plug-in custom parameter processing.
+
+### uses_internal_user_pages()
+
+**returns:** True if KonText is configured to use its own login/logout/user profile/etc. pages, else False must be returned.
+
+
+<a name="plugin_sessions"></a>
+sessions
+--------
+
+The *sessions* plug-in is expected to handle web sessions where users are identified by a cookie. It is defined to be compatible with [Werkzeug's sessions](http://werkzeug.pocoo.org/docs/0.10/contrib/sessions/). It means you can take *Werkzeug's* *werkzeug.contrib.sessions.FilesystemSessionStore* (see [documentation](http://werkzeug.pocoo.org/docs/0.10/contrib/sessions/)) and it will work with KonText.
+
+### generate_key(salt=None)
+
+Generates a new session key.
+
+### delete(session_id)
+
+Deletes session identified by *session_id*.
+
+### get(sid)
+    
+Loads an existing session from a storage
+
+**returns:** *werkzeug.contrib.Session*
+    
+
+### is_valid_key(key)
+    
+**returns:** True if the key is valid else False
+
+
+### new()
+
+Creates a new session
+
+**returns:** *werkzeug.contrib.Session*
+    
+
+### save(session)
+    
+**arguments:**
+ 
+ * session -- *werkzeug.contrib.Session*
+
+
+### save_if_modified(session)
+
+**arguments:**
+
+  * session -- *werkzeug.contrib.Session*
+
+
+<a name="plugin_settings_storage"></a>
+settings_storage
+----------------
+
+This plug-in allows users to store their application settings (e.g. concordance view options).
+
+### save(user_id, data)
+
+Saves user settings.
+
+**arguments:**
+
+* user_id -- database user id
+* data -- a JSON-serializable *dict*
+
+
+### load(user_id, current_settings=None)
+
+Loads user data from storage.
+    
+
+<a name="plugin_locking"></a>
+locking
+-------
+
+This plug-in is used to access resources exclusively - currently only as a service for [conc_cache](#plugin_conc_cache).
+
+<a name="plugin_conc_cache"></a>
+conc_cache
+----------
+
+The "conc_cache" plug-in provides functions needed by the *conclib* module when calculating and caching concordances. Currently it is not recommended to implement customized versions unless you know well what is going on during concordance calculation and caching.
+
+The safest way here is to stick with the *default_conc_cache*.
+
+<a name="plugin_export"></a>
+
+export
+------
+
+This is kind of a special plug-in in terms of its structure and configuration. The plug-in module itself is just a loader which loads and imports modules providing export to concrete formats (see *default_csv.py*, *default_xlsx.py* and *default_xml.py*).
+
+The configuration also differs from other plug-ins. There is no *module* element (because the *module* is in fact
+the mentioned loader located in the *exports* package) and custom export modules are specified within tags named
+by exported formats:
+
+```xml
+<export>
+  <csv>default_csv</csv>
+  <xml>default_xml</xml>
+  <xlsx>default_xlsx</xlsx>
+  <ods>my_custom_oo_export</ods>
+</export>
+```
+
+Currently we recommend to use default configuration and modules. But in case you want to implement a custom format please note that KonText currently does not offer automatic menu and respective page forms update based on the *export* element. In other words, current export formats are hardcoded in main menu and page forms.
+
+<a name="plugin_corptree"></a>
+corptree
+--------
+
+interface: **plugins.abstract.corpora.AbstractSearchableCorporaArchive**
+type: **required**
+client-side: **yes**
+
+The *corptree* plug-in provides a way how to search and select corpora.
+
+:alien: Please note that currently there are some hidden dependencies between this plug-in and 
+other plug-ins (taghelper, live_attributes). We are working to resolve this.
+
+### get_corpus_info(corp_id, language=None)
+
+**returns:**
+```python
+{
+  id: [id of corpus],  
+  web: [a website of the corpus/organization], 
+  sentence_struct: [a structure used to mark sentences], 
+  tagset: [a tagset identifier],  # TODO - this is used by taghelper
+  speech_segment: [an attribute containing URL of matching sound file], 
+  bib_struct: [a structure which represents a bibliography record], 
+  citation_info: [reference],
+  metadata : {
+    database: [a database file containing information about structures], # TODO - this is used by live_attributes 
+    label_attr: [an attribute used to represent an atomic (= opus-like) record], # TODO 
+    id_attr: [an unique attribute specifying an atomic (= opus-like) record] , # TODO 
+    desc: [a description], 
+    keywords: [keywords]  # TODO
+  }
+}
+```
+
+<a name="plugin_hierarchical_archive"></a>
+hierarchical_archive (a corptree variant)
+-----------------------------------------
+
+
+:exclamation: Latest KonText version (0.7.x - currently in development) does not support this variant yet (we are working on it). 
+
+This plug-in reads a hierarchical list of corpora from an XML file (it can be part of *config.xml* but not necessarily). A corpus is described and placed in a hierarchy in the following way:
+
+```xml
+<corplist title="">
+  <corplist title="Synchronic Corpora">
+     <corplist title="SYN corpora">
+       <corpus id="SYN2010" web="http://www.korpus.cz/syn.php" sentence_struct="s" tagset="czech_tagset" />
+       ... etc...
+     </corplist>
+     <corplist title="Diachronic Corpora">
+        <corpus id="DIA" />
+     </corplist>
+  </corplist>
+</corplist>
+```
+
+Attributes for the **corplist** element:
+
+
+| attr. name   | description         |
+|--------------|---------------------|
+| title        | name of the group   |
+
+Attributes for the **corpus** element:
+
+
+| attr. name      | description                                                        |
+|-----------------|--------------------------------------------------------------------|
+| ident           | name of the corpus (as used within registry files)                 |
+| sentence_struct | structure delimiting sentences                                     |
+| tagset          | (optional) tagset used by this corpus                              |
+| web             | (optional) external link containing information about the corpus   |
+
+Please note that you do not have to put the *corplist* subtree into the *config.xml* file. *Corptree* can be configured to load any XML file and search for the tree node anywhere you want.
+
+
+<a name="plugin_getlang"></a>
+getlang
+-------
+
+This optional plug-in allows you to obtain language settings set by some other application (i.e. you want to have a shared toolbar with centralized authentication and user interface settings).
+
+### fetch_current_language(source)
+
+**arguments:**
+
+* source -- a *Cookie.BaseCookie* compatible object
+
+where *cookie* is an instance of *Cookie.BaseCookie*
+
+
+### get_fallback_language()
+
+Optionally, a method to get a fallback language can be implemented. It is used in case your "other application" (or central authority via *application_bar*) sets some language your version of KonText does not support.
+
+
+<a name="plugin_live_attributes"></a>
+live_attributes
+---------------
+
+interface: **plugins.abstract.live_attributes.AbstractLiveAttributes**
+type: **optional**
+client-side code: **yes**
+
+*[currently in development]*
+
+This is an optional plug-in allowing to obtain all the attribute values according to some attribute subset selection.
+
+Let's say you have the following structural element defined in your corpus::
+
+```xml
+<doc translated="[true|false]" author="[name of the author]" type="[poetry|fiction]">
+```
+
+Let's also assume you have no translated fiction works in your corpus and you pass a query:
+
+```json
+{"doc.type": "fiction"}
+```
+
+The plug-in should return valid values of all other attributes as found in structural elements
+where *doc.type == 'fiction'* (your passed values should be included too). Your answer may look like the
+following example:
+
+```json
+{
+    "doc.type": ["fiction"],
+    "doc.translated": ["false"],
+    "doc.author": ["Isaac Asimov", ..., "Émile Zola"]
+}
+```
+
+This allows user to select desired attributes when creating a query or a subcorpus in a more convenient way.
+
+<a name="plugin_conc_persistence"></a>
+conc_persistence
+----------------
+
+interface: **plugins.abstract.conc_persistence.AbstractConcPersistence**
+type: **required**
+
+Original Bonito 2 and older KonText versions keep all the parameters required to specify a concordance (i.e. original
+query, filters, samples etc.) in URL of a page. Although it is in general a good idea (links can be copied and accessed
+by anyone, HTTP method types are not misused), the problem arises with the limited length of URL (starting circa from
+2KB one cannot be sure that the application will work properly).
+
+The *conc_persistence* plugin allows storing these parameters into a database and return a placeholder code which is
+then passed via URL.
+
+
+<a name="plugin_subc_restore"></a>
+subc_restore
+------------
+
+interface: **plugins.abstract.subc_restore.AbstractSubcRestore**
+type: **optional**
+
+This plug-in is hooked up to subcorpus creation and deletion actions and archives all the necessary arguments to
+provide additional information in the subcorpus list page or to regenerate subcorpora outside current installation (which
+is CNC's specific need).
+
+
+<a name="plugin_user_items"></a>
+user_items
+----------
+
+interface: **plugins.abstract.user_items.AbstractUserItems**
+type: **required**
+
+This plug-in allows users to "bookmark" items (e.g. current corpus+subcorpus, aligned corpora etc.).
+
+:alien: In general this can be omitted as some *corptree* plug-in implementations may provide sufficient functionality to select any corpus/subcorpus. The current implementation is not finished yet.
+
+<a name="plugin_menu_items"></a>
+menu items
+----------
+
+### get_items(menu_section, lang)
+
+Allows you to add custom submenu items to individual menu blocks (e.g. *Query*, "Corpora", "Help"). Default items are always preserved (i.e. you cannot change e.g. Query->New query).
+
+**arguments:**
+
+* menu_section -- see *main_menu.MainMenu*
+* language -- a lang_region (e.g. *en_US*) or lang. (e.g. *cs*) code
+
+**returns:** a list of *plugin.abstract.menu_items.MenuItem* instances
