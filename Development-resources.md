@@ -10,3 +10,5 @@ Custom themes
 
 Plug-in development
 -------------------
+
+* [plug-in API](/czcorpus/kontext/wiki/Plug-in-API)
