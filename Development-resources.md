@@ -8,6 +8,8 @@ Please see [CONTRIBUTING.md](https://github.com/czcorpus/kontext/blob/master/CON
 Custom themes
 -------------
 
+* [Introduction](/czcorpus/kontext/wiki/Custom-themes)
+
 Plug-in development
 -------------------
 
