@@ -282,5 +282,5 @@ export function init(...) {  thing
 	* [virtual-keyboard](http://www.greywyvern.com/code/javascript/keyboard).
 * JavaScript code related to a concrete page can be found in *public/files/js/tpl/page_name*.
 * Plug-ins are located in *public/files/js/plugins/pluginNameCamelCase*
-* New client-side libraries and plug-ins can be written in [TypeScript](http://www.typescriptlang.org/).
+* New client-side libraries and plug-ins can be written in [TypeScript](http://www.typescriptlang.org/) - KonText's Gruntfile takes care of TypeScript compilation automatically
 * Currently there is no solution how to add a CSS file to a plug-in but you can use your custom [theme](/czcorpus/kontext/wiki/Custom-themes) to configure plug-in's visuals.
