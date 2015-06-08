@@ -24,30 +24,30 @@ Plug-in API
 
 
 <a name="plugin_application_bar"></a>
-application_bar
+[application_bar]
 ---------------
 
-type: **optional**
-interface: **plugins.abstract.appbar.AbstractApplicationBar**
-
+* type: **optional**
+* interface: **plugins.abstract.appbar.AbstractApplicationBar**
+* client-side code: **-**
+* purpose: generates an HTML code for a custom page header
 
 This plug-in allows injecting a custom HTML code into KonText layout heading. It is typically used to present some kind of a common toolbar shared accross multiple applications provided by an organization.
 
 
-### get_fallback_content()
+<a name="aab.fallback_content" href="#aab.fallback_content">#</a> AbstractApplicationBar.<b>get_fallback_content()</b>
 
 Returns an alternative content for situations when KonText decides it cannot obtain the regular contents via *get_contents* method.
 
-
-### get_contents(cookies, curr_lang, return_url, use_fallback, timeout)
+<a name="aab.get_contents" href="#aab.get_contents">#</a> AbstractApplicationBar.<b>get_contents(cookies, curr_lang, return_url, use_fallback, timeout)</b>
 
 Obtains an HTML content to be injected into KonText layout.
 
 
 <a name="plugin_db"></a>
 
-db
---
+[db]
+----
 
 * type: **required**
 * interface: **plugins.abstract.general_storage.KeyValueStorage**
@@ -70,6 +70,14 @@ KonText injects a *db* instance to factory functions of the following plug-ins:
 * [settings_storage](#plugin_settings_storage)
 * [user_items](#plugin_user_items)
 
+
+<a name="db.list_get" href="#db.list_get">#</a> KeyValueStorage.<b>list_get(self, key, from_idx=0, to_idx=-1)</b>
+
+<a name="db.list_push" href="#db.list_push">#</a> KeyValueStorage.<b>list_push(self, key, value)</b>
+
+<a name="db.list_len" href="#db.list_len">#</a> KeyValueStorage.<b>list_len(self, key)</b>
+
+<a name="db.list_trim" href="#db.list_trim">#</a> KeyValueStorage.<b>list_trim(self, key, keep_left, keep_right)</b>
 
 <a name="plugin_auth"></a>
 auth
