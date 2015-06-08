@@ -49,39 +49,42 @@ Obtains an HTML content to be injected into KonText layout.
 db
 --
 
-type: **required**
-interface: **plugins.abstract.general_storage.KeyValueStorage**
-client-side code: **-**
+* type: **required**
+* interface: **plugins.abstract.general_storage.KeyValueStorage**
+* client-side code: **-**
+* purpose: a common key-value data storage service
 
 
 The "db" plug-in is kind of specific because it is not used directly by KonText core - only other plug-ins use it. Generally speaking, **db** is expected to provide an interface to access a data storage engine (SQL/NoSQL/whatever). It actually means that in an extreme case when you implement all the plug-ins yourself there is no need to conform this interface. But to keep things organized, KonText's default plug-ins (as well as Czech National Corpus' custom modifications) use following interface.
 
 The important thing to consider is the fact that there can be only one *db* plug-in at a time running within KonText. This means that once you implement one or more plug-ins using other data storage you will have to import the adapter by youself.
 
-KonText injects a *db* instance to the following plug-ins' factory functions:
+KonText injects a *db* instance to factory functions of the following plug-ins:
 
-* auth
-* conc_cache
-* conc_persistence
-* locking
-* query_storage 
-* sessions
-* settings_storage
-* user_items
+* [auth](#plugin_auth)
+* [conc_cache](#plugin_conc_cache)
+* [conc_persistence](#plugin_conc_persistence)
+* [locking](#plugin_locking)
+* [query_storage](#plugin_query_storage)
+* [sessions](#plugin_sessions)
+* [settings_storage](#plugin_settings_storage)
+* [user_items](#plugin_user_items)
 
 
 <a name="plugin_auth"></a>
 auth
 ----
 
-type: **required**
-interface: **plugins.abstract.auth.AbstractAuth**
-client-side code: **-**
+* type: **required**
+* interface: **plugins.abstract.auth.AbstractAuth**
+* client-side code: **-**
+* purpose: user authentication, finding out user-available corpora
 
 
 ### anonymous_user()
 
-**returns:** a dict:
+#### returns
+a dict:
 ```
 {'id': database_id, 'user': username, 'fullname': full_name}
 ```    
@@ -89,12 +92,16 @@ client-side code: **-**
 
 ### is_administrator()
     
-**returns:** True if the current user has administrator's privileges else False.
+#### returns
+
+True if the current user has administrator's privileges else False.
 
 
 ### validate_user(username, password)
 
-**returns:** a dict:
+#### returns
+
+a dict:
 
 ```python
 {'id': database_id, 'user': username, 'fullname': full_name}
@@ -126,15 +133,18 @@ Example: let's say we have *syn2010* and *spec/syn2010* corpora where the latter
 
 ### permitted_corpora(user_id)
 
-**returns:** a dict *canonical_corpus_id => actual_corpus_id*
+#### returns
+
+a dict *canonical_corpus_id => actual_corpus_id*
 
 Provides corpora identifiers user can access.
 
 
-
 ### validate_new_password(password)
 
-**returns:** True if the password is OK else False
+#### returns
+
+True if the password is OK else False
     
 Tests whether provided password candidate matches required password properties (like length). If your implementation uses an external authentication page then you can skip this method.
     
@@ -166,12 +176,21 @@ To be able to revalidate anonymous user once she returns from a remote authentic
 
 ### uses_internal_user_pages()
 
-**returns:** True if KonText is configured to use its own login/logout/user profile/etc. pages, else False must be returned.
+#### returns
+
+True if KonText is configured to use its own login/logout/user profile/etc. pages, else False must be returned.
 
 
 <a name="plugin_sessions"></a>
 sessions
 --------
+
+* type: **required**
+* interfaces: 
+  * **werkzeug.contrib.sessions.Session**
+  * **plugins.abstract.sessions.AbstractSessions**
+* client-side code: **-**
+* purpose: HTTP session management
 
 The *sessions* plug-in is expected to handle web sessions where users are identified by a cookie. It is defined to be compatible with [Werkzeug's sessions](http://werkzeug.pocoo.org/docs/0.10/contrib/sessions/). It means you can take *Werkzeug's* *werkzeug.contrib.sessions.FilesystemSessionStore* (see [documentation](http://werkzeug.pocoo.org/docs/0.10/contrib/sessions/)) and it will work with KonText.
 
@@ -187,31 +206,37 @@ Deletes session identified by *session_id*.
     
 Loads an existing session from a storage
 
-**returns:** *werkzeug.contrib.Session*
+#### returns
+
+*werkzeug.contrib.Session*
     
 
 ### is_valid_key(key)
     
-**returns:** True if the key is valid else False
+#### returns
+
+True if the key is valid else False
 
 
 ### new()
 
 Creates a new session
 
-**returns:** *werkzeug.contrib.Session*
+#### returns
+
+*werkzeug.contrib.Session*
     
 
 ### save(session)
     
-**arguments:**
+#### arguments
  
  * session -- *werkzeug.contrib.Session*
 
 
 ### save_if_modified(session)
 
-**arguments:**
+#### arguments
 
   * session -- *werkzeug.contrib.Session*
 
@@ -220,13 +245,18 @@ Creates a new session
 settings_storage
 ----------------
 
+* type: **required**
+* interface: **plugins.abstract.settings_storage.AbstractSettingsStorage**
+* client-side code: **-**
+* purpose: user settings persistence
+
 This plug-in allows users to store their application settings (e.g. concordance view options).
 
 ### save(user_id, data)
 
 Saves user settings.
 
-**arguments:**
+#### arguments
 
 * user_id -- database user id
 * data -- a JSON-serializable *dict*
@@ -241,20 +271,35 @@ Loads user data from storage.
 locking
 -------
 
-This plug-in is used to access resources exclusively - currently only as a service for [conc_cache](#plugin_conc_cache).
+* type: **required**
+* interface: **plugins.abstract.locking.AbstractLock**
+* client-side code: **-**
+* purpose: a global resource locking mechanism
+
+This plug-in is used to access resources exclusively - currently only as a service for [conc_cache](#plugin_conc_cache). Please note that the implementation of a correct locking mechanism can be quite
+tricky. If you are not sure about locking issues and plan to use KonText in a high load environment we recommend you to stick with the *redis_locking* implementation.
 
 <a name="plugin_conc_cache"></a>
 conc_cache
 ----------
+
+* type: **required**
+* interface: **plugins.abstract.conc_cache.AbstractConcCache**
+* client-side code: **-**
+* purpose: concordance caching
 
 The "conc_cache" plug-in provides functions needed by the *conclib* module when calculating and caching concordances. Currently it is not recommended to implement customized versions unless you know well what is going on during concordance calculation and caching.
 
 The safest way here is to stick with the *default_conc_cache*.
 
 <a name="plugin_export"></a>
-
 export
 ------
+
+* type: **required**
+* interface: **plugins.abstract.export.AbstractExport**
+* client-side code: **-**
+* purpose: export of a concordance to a file
 
 This is kind of a special plug-in in terms of its structure and configuration. The plug-in module itself is just a loader which loads and imports modules providing export to concrete formats (see *default_csv.py*, *default_xlsx.py* and *default_xml.py*).
 
@@ -272,6 +317,18 @@ by exported formats:
 ```
 
 Currently we recommend to use default configuration and modules. But in case you want to implement a custom format please note that KonText currently does not offer automatic menu and respective page forms update based on the *export* element. In other words, current export formats are hardcoded in main menu and page forms.
+
+### set_corpnames(corpnames)
+
+### content_type()
+
+### raw_content()
+
+### writerow(line_num, *lang_rows)
+
+### set_col_types(*types)
+
+### writeheading(data)
 
 <a name="plugin_corptree"></a>
 corptree
