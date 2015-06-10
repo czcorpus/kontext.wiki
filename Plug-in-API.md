@@ -200,56 +200,43 @@ To be able to revalidate anonymous user once she returns from a remote authentic
 
 The *sessions* plug-in is expected to handle web sessions where users are identified by a cookie. It is defined to be compatible with [Werkzeug's sessions](http://werkzeug.pocoo.org/docs/0.10/contrib/sessions/). It means you can take *Werkzeug's* *werkzeug.contrib.sessions.FilesystemSessionStore* (see [documentation](http://werkzeug.pocoo.org/docs/0.10/contrib/sessions/)) and it will work with KonText.
 
-### generate_key(salt=None)
+<a name="sessions.generate_key" href="#sessions.generate_key">#</a> Session.<b>generate_key(salt=None)</b>
 
 Generates a new session key.
 
-### delete(session_id)
+<a name="sessions.delete" href="#sessions.delete">#</a> Session.<b>delete(session_id)</b>
 
 Deletes session identified by *session_id*.
 
-### get(sid)
+<a name="sessions.get" href="#sessions.get">#</a> Session.get(sid)<b></b>
     
-Loads an existing session from a storage
-
-#### returns
-
-*werkzeug.contrib.Session*
+Loads an existing session from a storage.
+Returns *werkzeug.contrib.Session*.
     
-
-### is_valid_key(key)
+<a name="sessions.is_valid_key" href="#sessions.is_valid_key">#</a> Session.<b>is_valid_key(key)</b>
     
-#### returns
+Returns True if the key is valid else False
 
-True if the key is valid else False
+<a name="sessions.new" href="#sessions.new">#</a> Session.<b>new()</b>
 
-
-### new()
-
-Creates a new session
-
-#### returns
-
-*werkzeug.contrib.Session*
+Creates a new session. Returns *werkzeug.contrib.Session*
     
-
-### save(session)
+<a name="sessions.save" href="#sessions.save">#</a> Session.<b>save(session)</b>
     
-#### arguments
+**arguments**:
  
  * session -- *werkzeug.contrib.Session*
 
+<a name="sessions.save_if_modified" href="#sessions.save_if_modified">#</a> Session.<b>save_if_modified(session)</b>
 
-### save_if_modified(session)
-
-#### arguments
+**arguments:**
 
   * session -- *werkzeug.contrib.Session*
 
 
 <a name="plugin_settings_storage"></a>
-settings_storage
-----------------
+[settings_storage]
+------------------
 
 * type: **required**
 * interface: **plugins.abstract.settings_storage.AbstractSettingsStorage**
@@ -258,36 +245,42 @@ settings_storage
 
 This plug-in allows users to store their application settings (e.g. concordance view options).
 
-### save(user_id, data)
+<a name="settings_storage.save" href="#settings_storage.save">#</a> AbstractSettingsStorage.<b>save(user_id, data)</b>
 
 Saves user settings.
 
-#### arguments
+**arguments:**
 
 * user_id -- database user id
 * data -- a JSON-serializable *dict*
 
-
-### load(user_id, current_settings=None)
+<a name="settings_storage.load" href="#settings_storage.load">#</a> AbstractSettingsStorage.<b>load(user_id, current_settings=None)</b>
 
 Loads user data from storage.
     
 
 <a name="plugin_locking"></a>
-locking
--------
+[locking]
+---------
 
 * type: **required**
 * interface: **plugins.abstract.locking.AbstractLock**
 * client-side code: **-**
 * purpose: a global resource locking mechanism
 
-This plug-in is used to access resources exclusively - currently only as a service for [conc_cache](#plugin_conc_cache). Please note that the implementation of a correct locking mechanism can be quite
-tricky. If you are not sure about locking issues and plan to use KonText in a high load environment we recommend you to stick with the *redis_locking* implementation.
+This plug-in is used to access resources exclusively - currently only as a service for [conc_cache](#plugin_conc_cache). Please note that the implementation of a correct locking mechanism can be quite tricky. If you are not sure about locking issues and plan to use KonText in a high load environment we recommend you to stick with the *redis_locking* implementation.
+
+<a name="locking.enter" href="#locking.enter">#</a> AbstractLock.<b>\_\_enter\_\_()</b>
+
+Enters a critical section.
+
+<a name="locking.exit" href="#locking.exit">#</a> AbstractLock.<b>\_\_exit\_\_(exc_type, exc_val, exc_tb)</b>
+
+Exits a critical section.
 
 <a name="plugin_conc_cache"></a>
-conc_cache
-----------
+[conc_cache]
+------------
 
 * type: **required**
 * interface: **plugins.abstract.conc_cache.AbstractConcCache**
@@ -298,9 +291,26 @@ The "conc_cache" plug-in provides functions needed by the *conclib* module when 
 
 The safest way here is to stick with the *default_conc_cache*.
 
+
+<a name="conc_cache.refresh_map" href="#conc_cache.refresh_map">#</a> AbstractConcCache.<b>refresh_map()</b>
+
+<a name="conc_cache.cache_file_path" href="#conc_cache.cache_file_path">#</a> AbstractConcCache.<b>cache_file_path(subchash, q)</b>
+
+<a name="conc_cache.add_to_map" href="#conc_cache.add_to_map">#</a> AbstractConcCache.<b>add_to_map(subchash, query, size, pid_file=None)</b>
+
+<a name="conc_cache.del_full_entry" href="#conc_cache.del_full_entry">#</a> AbstractConcCache.<b>del_full_entry(entry_key)</b>
+
+### Factory function
+
+* interface: **plugins.abstract.conc_cache.AbstractCacheMappingFactory**
+
+<a name="conc_cache.get_mapping" href="#conc_cache.get_mapping">#</a> AbstractCacheMappingFactory.<b>get_mapping(corpus)</b>
+
+Returns an instance of **AbstractConcCache**
+
 <a name="plugin_export"></a>
-export
-------
+[export]
+--------
 
 * type: **required**
 * interface: **plugins.abstract.export.AbstractExport**
@@ -324,21 +334,21 @@ by exported formats:
 
 Currently we recommend to use default configuration and modules. But in case you want to implement a custom format please note that KonText currently does not offer automatic menu and respective page forms update based on the *export* element. In other words, current export formats are hardcoded in main menu and page forms.
 
-### set_corpnames(corpnames)
+<a name="export.set_corpnames" href="#export.set_corpnames">#</a> AbstractExport.<b>set_corpnames(corpnames)</b>
 
-### content_type()
+<a name="export.content_type" href="#export.content_type">#</a> AbstractExport.<b>content_type()</b>
 
-### raw_content()
+<a name="export.raw_content" href="#export.raw_content">#</a> AbstractExport.<b>raw_content()</b>
 
-### writerow(line_num, *lang_rows)
+<a name="export.writerow" href="#export.writerow">#</a> AbstractExport.<b>writerow(line_num, *lang_rows)</b> 
 
-### set_col_types(*types)
+<a name="export.set_col_types" href="#export.set_col_types">#</a> AbstractExport.<b>set_col_types(*types)</b>
 
-### writeheading(data)
+<a name="export.writeheading" href="#export.writeheading">#</a> AbstractExport.<b>writeheading(data)</b>
 
 <a name="plugin_corptree"></a>
-corptree
---------
+[corptree]
+----------
 
 interface: **plugins.abstract.corpora.AbstractSearchableCorporaArchive**
 type: **required**
@@ -346,30 +356,12 @@ client-side: **yes**
 
 The *corptree* plug-in provides a way how to search and select corpora.
 
-:alien: Please note that currently there are some hidden dependencies between this plug-in and 
-other plug-ins (taghelper, live_attributes). We are working to resolve this.
+:alien: Please note that currently there are some hidden dependencies between this plug-in and other plug-ins (taghelper, live_attributes). We are working to resolve this.
 
-### get_corpus_info(corp_id, language=None)
+<a name="corptree.get_corpus_info" href="#corptree.get_corpus_info">#</a> AbstractSearchableCorporaArchive.<b>get_corpus_info(corp_id, language=None)</b>
 
-**returns:**
-```python
-{
-  id: [id of corpus],  
-  web: [a website of the corpus/organization], 
-  sentence_struct: [a structure used to mark sentences], 
-  tagset: [a tagset identifier],  # TODO - this is used by taghelper
-  speech_segment: [an attribute containing URL of matching sound file], 
-  bib_struct: [a structure which represents a bibliography record], 
-  citation_info: [reference],
-  metadata : {
-    database: [a database file containing information about structures], # TODO - this is used by live_attributes 
-    label_attr: [an attribute used to represent an atomic (= opus-like) record], # TODO 
-    id_attr: [an unique attribute specifying an atomic (= opus-like) record] , # TODO 
-    desc: [a description], 
-    keywords: [keywords]  # TODO
-  }
-}
-```
+Return **plugins.abstract.corpora.CorpusInfo**
+
 
 <a name="plugin_hierarchical_archive"></a>
 hierarchical_archive (a corptree variant)
