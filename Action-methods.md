@@ -33,6 +33,7 @@ If *True* then KonText does not initialize corpus object (which is typically exp
 
 This value marks old-style (bonito2 adopted) actions methods.
 
+### Example
 
 ```python
 from controller import exposed
