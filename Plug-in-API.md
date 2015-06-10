@@ -111,8 +111,7 @@ KonText injects a *db* instance to factory functions of the following plug-ins:
 
 <a name="auth.anonymous_user" href="#auth.anonymous_user">#</a> AbstractAuth.<b>anonymous_user()</b>
 
-#### returns
-a dict:
+**returns** a dict:
 ```
 {'id': database_id, 'user': username, 'fullname': full_name}
 ```    
@@ -120,16 +119,12 @@ a dict:
 
 <a name="auth.is_administrator" href="#auth.is_administrator">#</a> AbstractAuth.<b>is_administrator()</b>
     
-#### returns
-
-True if the current user has administrator's privileges else False.
+**returns** True if the current user has administrator's privileges else False.
 
 
 <a name="auth.validate_user" href="#auth.validate_user">#</a> AbstractAuth.<b>validate_user(username, password)</b>
 
-#### returns
-
-a dict:
+**returns** a dict:
 
 ```python
 {'id': database_id, 'user': username, 'fullname': full_name}
@@ -160,17 +155,13 @@ Example: let's say we have *syn2010* and *spec/syn2010* corpora where the latter
 
 <a name="auth.permitted_corpora" href="#auth.permitted_corpora">#</a> AbstractAuth.<b>permitted_corpora(user_id)</b>
 
-#### returns
-
-a dict *canonical_corpus_id => actual_corpus_id*
+**returns** a dict *canonical_corpus_id => actual_corpus_id*
 
 Provides corpora identifiers user can access.
 
 <a name="auth.validate_new_password" href="#auth.validate_new_password">#</a> AbstractAuth.<b>validate_new_password(password)</b>
 
-#### returns
-
-True if the password is OK else False
+**returns** True if the password is OK else False
     
 Tests whether provided password candidate matches required password properties (like length). If your implementation uses an external authentication page then you can skip this method.
     
@@ -198,9 +189,7 @@ To be able to revalidate anonymous user once she returns from a remote authentic
 
 <a name="auth.uses_internal_user_pages" href="#auth.uses_internal_user_pages">#</a> AbstractAuth.<b>uses_internal_user_pages()</b>
 
-#### returns
-
-True if KonText is configured to use its own login/logout/user profile/etc. pages, else False must be returned.
+**returns** True if KonText is configured to use its own login/logout/user profile/etc. pages, else False must be returned.
 
 
 <a name="plugin_sessions"></a>
