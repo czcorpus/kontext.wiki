@@ -79,9 +79,29 @@ KonText injects a *db* instance to factory functions of the following plug-ins:
 
 <a name="db.list_trim" href="#db.list_trim">#</a> KeyValueStorage.<b>list_trim(self, key, keep_left, keep_right)</b>
 
+<a name="db.hash_get" href="#db.hash_get">#</a> KeyValueStorage.<b>hash_get(key, field)</b>
+
+<a name="db.hash_set" href="#db.hash_set">#</a> KeyValueStorage.<b>hash_set(key, field, value)</b>
+
+<a name="db.hash_del" href="#db.hash_del">#</a> KeyValueStorage.<b>hash_del(key, *fields)</b>
+
+<a name="db.hash_get_all" href="#db.hash_get_all">#</a> KeyValueStorage.<b>hash_get_all(key)</b>
+
+<a name="db.get" href="#db.get">#</a> KeyValueStorage.<b>get(key, default=None)</b>
+
+<a name="db.set" href="#db.set">#</a> KeyValueStorage.<b>set(key, data)</b>
+
+<a name="db.remove" href="#db.remove">#</a> KeyValueStorage.<b>remove(key)</b>
+
+<a name="db.exists" href="#db.exists">#</a> KeyValueStorage.<b>exists(key)</b>
+
+<a name="db.set_ttl" href="#db.set_ttl">#</a> KeyValueStorage.<b>set_ttl(key, ttl)</b> (optional)
+
+
+
 <a name="plugin_auth"></a>
-auth
-----
+[auth]
+------
 
 * type: **required**
 * interface: **plugins.abstract.auth.AbstractAuth**
@@ -89,7 +109,7 @@ auth
 * purpose: user authentication, finding out user-available corpora
 
 
-### anonymous_user()
+<a name="auth.anonymous_user" href="#auth.anonymous_user">#</a> AbstractAuth.<b>anonymous_user()</b>
 
 #### returns
 a dict:
@@ -98,14 +118,14 @@ a dict:
 ```    
 
 
-### is_administrator()
+<a name="auth.is_administrator" href="#auth.is_administrator">#</a> AbstractAuth.<b>is_administrator()</b>
     
 #### returns
 
 True if the current user has administrator's privileges else False.
 
 
-### validate_user(username, password)
+<a name="auth.validate_user" href="#auth.validate_user">#</a> AbstractAuth.<b>validate_user(username, password)</b>
 
 #### returns
 
@@ -121,7 +141,7 @@ Please note that *anonymous* user is recognized via config.xml's */kontext/globa
 which means you have to ensure that the *id* key is equal to that value in case of anonymous
 user.
 
-### logout(session_id)
+<a name="auth.logout" href="#auth.logout">#</a> AbstractAuth.<b>logout(session_id)</b>
 
 Changes current user's status to the *anonymous* user. Typically, this is done by writing new
 data into user's session. The method is not expected to return anything.
@@ -131,15 +151,14 @@ def get_corplist(self, user_id):
     pass
 ```
 
-### canonical_corpname(corpname)
+<a name="auth.canonical_corpname" href="#auth.canonical_corpname">#</a> AbstractAuth.<b>canonical_corpname(corpname)</b>
 
 KonText introduces a convention that corpus_id can have a path-like prefix which represents a different Manatee registry file. This allows attaching a specially configured corpus to a user according to his access rights. 
 
 Example: let's say we have *syn2010* and *spec/syn2010* corpora where the latter has some limitations (e.g. user can explore only a small KWIC range). These two corpora are internally represented by two distinct Manatee registry files: (*/path/to/registry/syn2010* and */path/to/registry/spec/syn2010*). User cannot see the string *spec/syn2010* anywhere in the interface (only in URL). By the term 'canonical' we mean the original id (= Manatee registry file name).
 
 
-
-### permitted_corpora(user_id)
+<a name="auth.permitted_corpora" href="#auth.permitted_corpora">#</a> AbstractAuth.<b>permitted_corpora(user_id)</b>
 
 #### returns
 
@@ -147,8 +166,7 @@ a dict *canonical_corpus_id => actual_corpus_id*
 
 Provides corpora identifiers user can access.
 
-
-### validate_new_password(password)
+<a name="auth.validate_new_password" href="#auth.validate_new_password">#</a> AbstractAuth.<b>validate_new_password(password)</b>
 
 #### returns
 
@@ -156,33 +174,29 @@ True if the password is OK else False
     
 Tests whether provided password candidate matches required password properties (like length). If your implementation uses an external authentication page then you can skip this method.
     
-
-### get_required_password_properties()
+<a name="auth.get_required_password_properties" href="#auth.get_required_password_properties">#</a> AbstractAuth.<b>get_required_password_properties()</b>
 
 Returns a text describing what are the properties of a valid password (e.g. "min. 6 characters, at least one digit").
 
-### update_user_password(user_id, password)
+<a name="auth.update_user_password" href="#auth.update_user_password">#</a> AbstractAuth.<b>update_user_password(user_id, password)</b>
 
 Updates user's password. The password is passed in a plain format which means that hashing/salting is expected to be performed by the plug-in itself.
 
-
-### def get_login_url()
+<a name="auth.get_login_url" href="#auth.get_login_url">#</a> AbstractAuth.<b>def get_login_url()</b>
 
 Returns a URL of the *login* action (because in general, it may be outside the application).
     
-
-### get_logout_url()
+<a name="auth.get_logout_url" href="#auth.get_logout_url">#</a> AbstractAuth.<b>get_logout_url()</b>
     
 Returns a URL of the *logout* action (because in general, it may be outside the application)
    
-
-### revalidate(cookies, session, query_string)
+<a name="auth.revalidate" href="#auth.revalidate">#</a> AbstractAuth.<b>revalidate(cookies, session, query_string)</b>
     
 KonText calls this method (if it is provided by your plug-in) during session initialization. If an external service responds that remote session ticket is invalid (= outdated, incorrect), method *revalidate* should change user's session data to an "anonymous user". The method does not necessarily have to check the ticket each time it is called. Once you validate new user session, you can keep user logged-in as long as KonText's own session is valid (then revalidation is performed again).
 
 To be able to revalidate anonymous user once she returns from a remote authentication server with updated credentials, KonText redirects to the authentication server with parameter *remote=1*. The plug-in then may check for it and force revalidation. The slight problem is that during the phase the method is called there are no parsed request parameters available yet. For that reason KonText passes argument *query_string* to the method to allow the plug-in custom parameter processing.
 
-### uses_internal_user_pages()
+<a name="auth.uses_internal_user_pages" href="#auth.uses_internal_user_pages">#</a> AbstractAuth.<b>uses_internal_user_pages()</b>
 
 #### returns
 
@@ -190,8 +204,8 @@ True if KonText is configured to use its own login/logout/user profile/etc. page
 
 
 <a name="plugin_sessions"></a>
-sessions
---------
+[sessions]
+----------
 
 * type: **required**
 * interfaces: 
