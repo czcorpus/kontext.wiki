@@ -2,4 +2,5 @@
   * [Custom Themes](/czcorpus/kontext/wiki/Custom-themes)
   * [Plug-ins introduction](/czcorpus/kontext/wiki/Plug-ins-introduction)
   * [Plug-in API](/czcorpus/kontext/wiki/Plug-in-API)
+  * [Action methods](Action-methods)
 * [Development Outlook](/czcorpus/kontext/wiki/Development-Outlook)
