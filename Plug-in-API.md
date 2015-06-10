@@ -141,11 +141,6 @@ user.
 Changes current user's status to the *anonymous* user. Typically, this is done by writing new
 data into user's session. The method is not expected to return anything.
 
-```python
-def get_corplist(self, user_id):
-    pass
-```
-
 <a name="auth.canonical_corpname" href="#auth.canonical_corpname">#</a> AbstractAuth.<b>canonical_corpname(corpname)</b>
 
 KonText introduces a convention that corpus_id can have a path-like prefix which represents a different Manatee registry file. This allows attaching a specially configured corpus to a user according to his access rights. 
