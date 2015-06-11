@@ -46,7 +46,43 @@ If *True* then KonText does not initialize corpus object (which is typically exp
 
 This value marks old-style (bonito2 adopted) actions methods.
 
-### Example
+<a name="annotation_argmappings" href=#annotation_argmappings">#</a> **argmappings**
+
+* **values**: [a tuple of classes]
+
+This was motivated by an attempt to move global-like HTTP-mapped attributes from the controller to some separated namespace. In *bonito2*/*bonito-open* all these attributes (there are tens of them) are thrown into a single pile and nobody actually knows where and when they are actually needed.
+
+But on the other side, there are certainly cases when several methods (this happens typically in the **actions.concordance** package) use the same argument subset again and again, pass them around etc. In such case it is quite error-prone to fetch the values manually form *request* instance in each action method, collect them in some way and pass them for further processing.
+
+KonText defines a package **argmappings** which contains several classes with defined attributes matching the subsets described in the previous paragraph. To avoid unnecessary initialization of all these objects (in addition - they cannot be applied to any request without being empty) an action method must explicitly specify argument mappings it wants to have available:
+
+```python
+@exposed(argmappings=(ConcArgsMapping,))
+def foo(self, request):
+  out = {}
+  # do some stuff, update out
+  # ...
+  # pass current concordance keys and values to the template
+  out.update(self.get_args_mapping(ConcArgsMapping).to_dict())
+  return out
+```
+
+In fact, argument mapping object can be accessed even if a method does not declare its interest via the **argmapping** key. But in such case it recieves just a freshly created instance without HTTP request values
+mapping performed:
+
+```python
+@exposed
+def bar(self):
+  # argmapping can be obtained even if the method does not register it
+  # but the values will be empty/default ones
+  argmapping = self.get_args_mapping(ConcArgsMapping)
+  # you can also fetch just keys:
+  keys = self.get_args_mapping_keys(ConcArgsMapping)
+```
+
+
+
+### Examples
 
 ```python
 from controller import exposed
@@ -54,3 +90,13 @@ from controller import exposed
 @exposed(access_level=1, return_type='json', template='user/foobar.tmpl')
 def foo(self, request):
   return {'message': 'Hi %s!' % self._session_get('user', 'fullname')}
+
+
+@exposed(legacy=True, access_level=0)
+def foo(self, some_arg='', another_arg=''):
+  # Legacy method does not come with the *request* argument.
+  # It instead uses arguments the controller maps HTTP request
+  # parameters to and also controller's properties initialized
+  # in the same way.
+  pass
+```
