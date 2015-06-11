@@ -1,13 +1,26 @@
 Action methods
 ==============
 
+Action methods are controller's (= **kontext.Kontext** class) methods mapped to HTTP requests. Currently there is no configurable/dynamic routing which means the mapping is partially hardcoded in **public/app.py**.
+
+| URL pattern | controller package       | notes |
+|-------------|--------------------------|-------|
+| **/**[method_name] | **actions.concordance** | from historical reasons, concordance-related methods are mapped directly to the root URL |
+| **/fcs/**[method_name] | **actions.fcs** | Federated Content Search |
+| **/user/**[method_name] | **actions.user** | user-related actions (login, logout, profile,...) |
+| **/subcorpus/**[method_name] | **actions.subcorpus** | subcorpus actions (create, list,...) |
+| **/options/**[method_name] | **actions.options** | options (view attributes, data listing properties,...) |
+| **/admin/**[method_name] | **actions.admin** | administration (currently not used much) | 
+| **/corpora/**[method_name] | **actions.corpora** | corpus-related (list corpora, info about,...) |
 
 Annotation
 ----------
 
-Action methods can be annotated via **@controller.exposed** decorator which writes respective
-information into method's **\_\_dict\_\_**. KonText checks for these data before it invokes a method
-and makes proper settings and checks.
+Action methods must be annotated via **@controller.exposed** decorator which writes respective
+information into method's **\_\_dict\_\_**. Non-annotated methods are not considered to be action methods
+and KonText's controller will refuse to run them via HTTP request. If the decorator contains arguments
+KonText's controller checks whether their semantics matches with controller's state and and then decides
+if and how to run the method.
 
 <a name="annotation_access_level" href=#annotation_access_level">#</a> **access_level**
 
