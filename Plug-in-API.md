@@ -70,6 +70,8 @@ KonText injects a *db* instance to factory functions of the following plug-ins:
 * [settings_storage](#plugin_settings_storage)
 * [user_items](#plugin_user_items)
 
+Default plug-ins rely on the following *db* plug-in interface which is heavily inspired by the [Redis API](http://redis.io/commands). Redis is actually the default backend used by KonText.  
+
 
 <a name="db.list_get" href="#db.list_get">#</a> KeyValueStorage.<b>list_get(self, key, from_idx=0, to_idx=-1)</b>
 
@@ -407,34 +409,38 @@ Please note that you do not have to put the *corplist* subtree into the *config.
 
 
 <a name="plugin_getlang"></a>
-getlang
--------
+[getlang]
+---------
+
+interface: **plugins.abstract.getlang.AbstractGetLang**
+type: **optional**
+client-side: **-**
+
+
 
 This optional plug-in allows you to obtain language settings set by some other application (i.e. you want to have a shared toolbar with centralized authentication and user interface settings).
 
-### fetch_current_language(source)
+<a name="getlang.fetch_current_language" href="#getlang.fetch_current_language">#</a> AbstractGetLang.<b>fetch_current_language(source)</b>
 
 **arguments:**
 
 * source -- a *Cookie.BaseCookie* compatible object
 
-where *cookie* is an instance of *Cookie.BaseCookie*
 
-
-### get_fallback_language()
+<a name="getlang.get_fallback_language" href="#getlang.get_fallback_language">#</a> AbstractGetLang.<b>get_fallback_language()</b>
 
 Optionally, a method to get a fallback language can be implemented. It is used in case your "other application" (or central authority via *application_bar*) sets some language your version of KonText does not support.
 
 
 <a name="plugin_live_attributes"></a>
-live_attributes
----------------
+[live_attributes]
+-----------------
 
 interface: **plugins.abstract.live_attributes.AbstractLiveAttributes**
 type: **optional**
 client-side code: **yes**
 
-*[currently in development]*
+:exclamation: currently in development :exclamation:
 
 This is an optional plug-in allowing to obtain all the attribute values according to some attribute subset selection.
 
@@ -465,13 +471,13 @@ following example:
 This allows user to select desired attributes when creating a query or a subcorpus in a more convenient way.
 
 <a name="plugin_conc_persistence"></a>
-conc_persistence
-----------------
+[conc_persistence]
+-----------------
 
 interface: **plugins.abstract.conc_persistence.AbstractConcPersistence**
 type: **required**
 
-Original Bonito 2 and older KonText versions keep all the parameters required to specify a concordance (i.e. original
+Original Bonito 2 and older KonText versions keep all the parameters specifying a concordance (i.e. original
 query, filters, samples etc.) in URL of a page. Although it is in general a good idea (links can be copied and accessed
 by anyone, HTTP method types are not misused), the problem arises with the limited length of URL (starting circa from
 2KB one cannot be sure that the application will work properly).
@@ -480,9 +486,44 @@ The *conc_persistence* plugin allows storing these parameters into a database an
 then passed via URL.
 
 
+<a name="conc_persistence.is_valid_id" href="#conc_persistence.is_valid_id">#</a> AbstractConcPersistence.<b>is_valid_id(data_id)</b>
+
+Returns True if data_id is a valid data identifier else False is returned
+
+**arguments:**
+
+* data_id -- identifier to be tested
+
+<a name="conc_persistence.open" href="#conc_persistence.open">#</a> <b>AbstractConcPersistence.open(data_id)</b>
+
+Loads operation data according to the passed data_id argument. The data are assumed to be public (as are URL parameters of a query).
+
+**arguments:**
+
+* data_id -- an unique ID of operation data
+
+**returns:**
+
+* a dictionary containing operation data or None if nothing is found
+
+<a name="conc_persistence.store" href="#conc_persistence.store">#</a> AbstractConcPersistence.<b>store(user_id, curr_data, prev_data=None)</b>
+
+Stores current operation (defined in curr_data) into the database. If also prev_date argument is provided then a comparison is performed and based on the result, new record is created and new ID is returned on nothing is done and current ID is returned.
+
+**arguments:**
+
+* user_id -- database ID of the current user
+* curr_data -- a dictionary containing operation data to be stored; currently at least 'q' entry must be present
+* prev_data -- optional dictionary with previous operation data; again, 'q' entry must be there
+
+**returns:**
+
+* new operation ID if a new record is created or current ID if no new operation is defined
+
+
 <a name="plugin_subc_restore"></a>
-subc_restore
-------------
+[subc_restore]
+--------------
 
 interface: **plugins.abstract.subc_restore.AbstractSubcRestore**
 type: **optional**
@@ -492,28 +533,179 @@ provide additional information in the subcorpus list page or to regenerate subco
 is CNC's specific need).
 
 
+<a name="subc_restore.store_query" href="#subc_restore.store_query">#</a> AbstractSubcRestore.<b>store_query(user_id, corpname, subcname, structname, condition)</b>
+
+Stores user's subcorpus query. Please note that the method should also:
+
+1. store a current UNIX timestamp
+2. generate and store unique (on its own, i.e. even without user_id) string ID for the record
+
+**arguments:**
+
+* user_id -- int, ID of a user
+* corpname -- a name of a corpus
+* subcname -- a name of a subcorpus
+* structname -- name of a structure used to define a subcorpus
+* condition -- a CQL-compatible conjunctive normal form describing required attribute values e.g.: *srclang="en" & (txtype="FAC" | txtype="IMA") & txtype_group="fiction"*
+
+
+<a name="subc_restore.delete_query" href="#subc_restore.delete_query">#</a> AbstractSubcRestore.<b>delete_query(user_id, corpname, subcname)</b>
+
+Removes a query from archive
+
+**arguments:**
+
+* user_id -- int, ID of a user
+* corpname -- a name of a corpus
+* subcname -- a name of a subcorpus
+
+
+
+<a name="subc_restore.list_queries" href="#subc_restore.list_queries">#</a> AbstractSubcRestore.<b>list_queries(user_id, from_idx, to_idx)</b>
+
+Lists all user subcorpus-creation queries from index from_idx to index to_idx (including both ends). The method is not expected to support negative indices (like Python does).
+
+**arguments:**
+
+* user_id -- int, ID of a user
+* from_idx -- values from 0 to num_of_user_queries - 1
+* to_idx -- values from 0 to num_of_user_queries - 1
+
+**returns:** 
+
+a list/tuple of dicts with following structure:
+
+```python
+{
+  'id': str,
+  'user_id': int,
+  'corpname': str,
+  'subcname': str,
+  'struct_name': str,
+  'condition': str,
+  'timestamp': int
+}
+```
+
+If nothing is found then an empty list/tuple is returned.
+
+
+<a name="subc_restore.get_query" href="#subc_restore.get_query">#</a> AbstractSubcRestore.<b>get_query(query_id)</b>
+
+Returns a query with ID == query_id
+
+**returns:**
+
+a dict with the following structure:
+
+```python
+{
+    'id': str,
+    'user_id': int,
+    'corpname': str,
+    'subcname': str,
+    'struct_name': str,
+    'condition': str,
+    'timestamp': int
+}
+```
+
+If nothing is found then None is returned.
+
+
+
 <a name="plugin_user_items"></a>
-user_items
-----------
+[user_items]
+------------
+
+:warning: the API is fresh and is likely to change
 
 interface: **plugins.abstract.user_items.AbstractUserItems**
 type: **required**
 
 This plug-in allows users to "bookmark" items (e.g. current corpus+subcorpus, aligned corpora etc.).
 
-:alien: In general this can be omitted as some *corptree* plug-in implementations may provide sufficient functionality to select any corpus/subcorpus. The current implementation is not finished yet.
+In general this can be omitted as some *corptree* plug-in implementations may provide sufficient functionality to select any corpus/subcorpus. The current implementation is not finished yet.
 
-<a name="plugin_menu_items"></a>
-menu items
-----------
 
-### get_items(menu_section, lang)
+<a name="user_items.from_dict" href="#user_items.from_dict">#</a> AbstractUserItems.<b>from_dict(data)</b>
 
-Allows you to add custom submenu items to individual menu blocks (e.g. *Query*, "Corpora", "Help"). Default items are always preserved (i.e. you cannot change e.g. Query->New query).
+According to provided data it returns a proper implementation of **plugins.abstract.user_items.GeneralItem**.
 
 **arguments:**
 
-* menu_section -- see *main_menu.MainMenu*
-* language -- a lang_region (e.g. *en_US*) or lang. (e.g. *cs*) code
+* data -- a dict
 
-**returns:** a list of *plugin.abstract.menu_items.MenuItem* instances
+<a name="user_items.to_json" href="#user_items.to_json">#</a> AbstractUserItems.<b>to_json(obj)</b>
+
+Exports a GeneralItem instance or a list of GeneralItem instances (both variants must be supported) to JSON
+
+<a name="user_items.get_user_items" href="#user_items.get_user_items">#</a> AbstractUserItems.<b>get_user_items(user_id)</b>
+
+Returns a list of user items (GeneralItem implementations)
+
+**arguments:**
+
+* user_id -- a database ID of a user
+
+**returns:**
+
+* a list or a compatible structure containing GeneralItem objects
+
+
+<a name="user_items.add_user_item" href="#user_items.add_user_item">#</a> AbstractUserItems.<b>add_user_item(user_id, item)</b>
+
+Adds (persistently) an item to user's list.
+
+**arguments:**
+
+* user_id -- a database ID of a user
+* item -- an instance of GeneralItem implementation
+
+<a name="user_items.delete_user_item" href="#user_items.delete_user_item">#</a> AbstractUserItems.<b>delete_user_item(user_id, item_id)</b>
+
+Removes (in a persistent way) an item from user's list.
+
+**arguments:**
+
+* user_id -- a databse ID of a user
+* item_id -- an ID of GeneralItem instance
+
+<a name="user_items.infer_item_key" href="#user_items.infer_item_key">#</a> AbstractUserItems.<b>infer_item_key(corpname, usesubcorp, aligned_corpora)</b>
+
+Infers a user_item key (~ id) from provided parameters (e.g. if usesubcorp is empty and so is aligned_corpora we know
+for sure that the unknown item is 'corpus' and the respective key will consist only from corpname.
+
+This is used to extract information about currently used (sub)corpus/aligned corpus.
+
+**arguments:**
+
+* corpname -- a canonical corpus name
+* usesubcorp -- a subcorpus name
+* aligned_corpora -- a list of canonical corpora names
+
+**returns:**
+
+* a string identifier of guessed object type
+
+
+<a name="plugin_menu_items"></a>
+[menu_items]
+------------
+
+interface: **plugins.abstract.menu_items.AbstractMenuItems**
+type: **required**
+
+<a name="menu_items.get_items" href="#menu_items.get_items">#</a> AbstractMenuItems.<b>get_items(menu_section, lang)</b>
+ 
+
+Returns custom menu items which will be appended to the existing ones. The method should never raise an exception when asked for non-existing undefined sections.
+
+**arguments:**
+
+* menu_section -- an identifier of a section (see main_menu module in lib)
+* lang -- a language+country (e.g. 'en_US') or language (eng. 'cs') code
+
+**returns:**
+
+* a list/tuple of  *plugin.abstract.menu_items.MenuItem*  instances
