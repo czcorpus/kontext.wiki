@@ -67,8 +67,7 @@ def foo(self, request):
   return out
 ```
 
-In fact, argument mapping object can be accessed even if a method does not declare its interest via the **argmapping** key. But in such case it recieves just a freshly created instance without HTTP request values
-mapping performed:
+In fact, argument mapping object can be accessed even if a method does not declare its interest via the **argmapping** key. But in such case it recieves just a freshly created instance without values mapped from HTTP request:
 
 ```python
 @exposed
@@ -76,6 +75,7 @@ def bar(self):
   # argmapping can be obtained even if the method does not register it
   # but the values will be empty/default ones
   argmapping = self.get_args_mapping(ConcArgsMapping)
+  x = argmapping.attr_allpos # x is now 'kw' which is the default value
   # you can also fetch just keys:
   keys = self.get_args_mapping_keys(ConcArgsMapping)
 ```
