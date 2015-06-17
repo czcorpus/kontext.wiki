@@ -3,4 +3,5 @@
   * [Plug-ins introduction](Plug-ins-introduction)
   * [Plug-in API](Plug-in-API)
   * [Action methods](Action-methods)
+  * [HTML templates](HTML-templates)
 * [Development Outlook](Development-Outlook)
