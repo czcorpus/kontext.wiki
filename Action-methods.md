@@ -26,6 +26,9 @@ if and how to run the method.
 
 * **values**: 0 (default), 1
 
+* 0 = public access
+* 1 = user must be logged-in to access the method
+
 <a name="annotation_skip_corpus_init" href=#annotation_skip_corpus_init">#</a> **skip_corpus_init**
 
 * **values**: False (default), True
