@@ -54,20 +54,41 @@ This was motivated by an attempt to move global-like HTTP-mapped attributes from
 
 But on the other side, there are certainly cases when several methods (this happens typically in the **actions.concordance** package) use the same argument subset again and again, pass them around etc. In such case it is quite error-prone to fetch the values manually form *request* instance in each action method, collect them in some way and pass them for further processing.
 
-KonText defines a package **argmappings** which contains several classes with defined attributes matching the subsets described in the previous paragraph. To avoid unnecessary initialization of all these objects (in addition - they cannot be applied to any request without being empty) an action method must explicitly specify argument mappings it wants to have available:
+KonText defines a package **argmappings** which contains several classes with defined attributes matching the subsets described in the previous paragraph. To avoid unnecessary initialization of all these objects (in addition - they cannot be applied to any request without being empty) an action method must explicitly specify argument mappings it wants to have available. In return, KonText injects these mappings as arguments of a respective action method:
 
 ```python
 @exposed(argmappings=(ConcArgsMapping,))
-def foo(self, request):
+def foo(self, request, conc_args):
   out = {}
   # do some stuff, update out
   # ...
   # pass current concordance keys and values to the template
-  out.update(self.get_args_mapping(ConcArgsMapping).to_dict())
+  corpus_id = conc_args.corpname
+  # ...
+  aligned_corpora = conc_args.getlist('sel_aligned')
+  # ...
   return out
 ```
 
-In fact, argument mapping object can be accessed even if a method does not declare its interest via the **argmapping** key. But in such case it recieves just a freshly created instance without values mapped from HTTP request:
+*KonText* also automatically updates template data using all requested argument mappings:
+
+```python
+class MyArgMapping(object):
+  foo = Parameter('default_value')
+  bar = Parameter([])
+
+# ... in action controller:
+@exposed(argmappings=(MyArgMapping,))
+def my_action(self, request, my_args):
+  # do some stuff
+```
+
+```html
+<p>Foo is $foo</p>
+<p>Bar is $bar</p>
+```
+
+In fact, argument mapping object can be accessed even if a method does not declare its interest via the **argmapping** key. But in such case it recieves just a freshly created instance without values mapped from HTTP request (*argmapping.AttrMappingInfoProxy*):
 
 ```python
 @exposed
