@@ -54,9 +54,9 @@ This value marks old-style (bonito2 adopted) actions methods.
 
 This was motivated by an attempt to move global-like HTTP-mapped attributes from the controller to some separated namespace. In *bonito2*/*bonito-open* all these attributes (there are tens of them) are thrown into a single pile and nobody actually knows where and when they are actually needed.
 
-But on the other side, there are certainly cases when several methods (this happens typically in the **actions.concordance** package) use the same argument subset again and again, pass them around etc. In such case it is quite error-prone to fetch the values manually form *request* instance in each action method, collect them in some way and pass them for further processing.
+On the other side, there are cases when several methods (this happens typically in the **actions.concordance** package) share same arguments, pass them around, export them to templates etc. In such case it is quite error-prone to handle them individually and manually.
 
-KonText defines a package **argmappings** which contains several classes with defined attributes matching the subsets described in the previous paragraph. To avoid unnecessary initialization of all these objects (in addition - they cannot be applied to any request without being empty) an action method must explicitly specify argument mappings it wants to have available. In return, KonText injects these mappings as arguments of a respective action method:
+KonText defines a package **argmappings** which contains several classes with reusable attributes sets. These sets match several typical repeated tasks (e.g. preserving a concordance, handling kwic detail,...). Argument mapping objects are not implicit - an action method must declare its interest in accessing (some of) them. KonText injects required mappings as arguments of the action:
 
 ```python
 @exposed(argmappings=(ConcArgsMapping,))
