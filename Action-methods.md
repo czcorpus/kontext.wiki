@@ -59,8 +59,8 @@ On the other side, there are cases when several methods (this happens typically 
 KonText defines a package **argmappings** which contains several classes with reusable attributes sets. These sets match several typical repeated tasks (e.g. preserving a concordance, handling kwic detail,...). Argument mapping objects are not implicit - an action method must declare its interest in accessing (some of) them. KonText injects required mappings as arguments of the action:
 
 ```python
-@exposed(argmappings=(ConcArgsMapping,))
-def foo(self, request, conc_args):
+@exposed(argmappings=(ConcArgsMapping,))  # here we define argument mapping we want to work with
+def foo(self, request, conc_args):  # and here we can expect a positional argument to be injected
   out = {}
   # do some stuff, update out
   # ...
