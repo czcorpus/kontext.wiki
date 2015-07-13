@@ -22,33 +22,33 @@ and KonText's controller will refuse to run them via HTTP request. If the decora
 KonText's controller checks whether their semantics matches with controller's state and and then decides
 if and how to run the method.
 
-<a name="annotation_access_level" href=#annotation_access_level">#</a> **access_level**
+<a name="annotation_access_level" href="#annotation_access_level">#</a> **access_level**
 
 * **values**: 0 (default), 1
   * 0 = public access
   * 1 = user must be logged-in to access the method
 
-<a name="annotation_skip_corpus_init" href=#annotation_skip_corpus_init">#</a> **skip_corpus_init**
+<a name="annotation_skip_corpus_init" href="#annotation_skip_corpus_init">#</a> **skip_corpus_init**
 
 * **values**: False (default), True
 
 If *True* then KonText does not initialize corpus object (which is typically expected to be initialized).
 
-<a name="annotation_return_type" href=#annotation_return_type">#</a> **return_type**
+<a name="annotation_return_type" href="#annotation_return_type">#</a> **return_type**
 
 * **values**: html (default), json
 
-<a name="annotation_template" href=#annotation_template">#</a> **template**
+<a name="annotation_template" href="#annotation_template">#</a> **template**
 
 * **values**: [a string value]
 
-<a name="annotation_legacy" href=#annotation_legacy">#</a> **legacy**
+<a name="annotation_legacy" href="#annotation_legacy">#</a> **legacy**
 
 * **values**: False (default), True
 
 This value marks old-style (bonito2 adopted) actions methods.
 
-<a name="annotation_argmappings" href=#annotation_argmappings">#</a> **argmappings**
+<a name="annotation_argmappings" href="#annotation_argmappings">#</a> **argmappings**
 
 * **values**: [a tuple of classes]
 
