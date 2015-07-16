@@ -1,6 +1,11 @@
 HTML templates
 ==============
 
+* [Filters](#filters)
+* [Useful classes and functions](#useful_functions)
+
+
+<a name="filters"></a>
 Filters
 -------
 
@@ -43,7 +48,7 @@ Converts a Python *datetime* object into a localized string.
 <li>created: #filter $Datetime#$a_datetime_object#end filter#</li>
 ```
 
-
+<a name="useful_functions"></a>
 Useful classes and functions
 ----------------------------
 
