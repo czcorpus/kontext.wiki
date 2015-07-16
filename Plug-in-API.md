@@ -384,8 +384,9 @@ Returns a subset of corplist matching provided query.
 *filter_dict -- a dict or werkzeug.datastructures.MultiDict containing additional
                        arguments of the search request; KonText just passes Request.args here
 
-        returns:
-        a JSON-serializable dictionary a concrete plug-in implementation understands
+**returns:**
+
+  * a JSON-serializable dictionary a concrete plug-in implementation understands
 
 
 <a name="corptree.initial_search_params" href="#corptree.initial_search_params">#</a> AbstractSearchableCorporaArchive.<b>initial_search_params(user_id, lang)</b>
