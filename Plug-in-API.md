@@ -717,6 +717,17 @@ This is used to extract information about currently used (sub)corpus/aligned cor
 * a string identifier of guessed object type
 
 
+<a name="plugin_taghelper"><a/>
+[taghelper]
+-----------
+
+The *taghelper* plug-in provides a data-driven, interactive way how to create a PoS tag query. Please note that this works only with tag formats with fixed positions for defined categories (e.g.: part of speech = character 0, gender = character 1, case = character 2,...).
+
+:warning:
+
+This plug-in is not currently stable in terms of its API. The current implementation is customized to fit needs of Czech National Corpus.
+
+
 <a name="plugin_menu_items"></a>
 [menu_items]
 ------------
