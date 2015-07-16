@@ -1,7 +1,7 @@
-React components
-================
+React components & Flux pattern
+===============================
 
-Starting from KonText version 0.7, React is a preferred way how to build dynamic components. Please avoid  creating components using concatenated HTML strings and/or jQuery objects.
+Starting from KonText version 0.7, [React](http://facebook.github.io/react/) (along with the [Flux pattern](https://facebook.github.io/flux/)) is a preferred way how to build dynamic components. Please avoid  creating components using concatenated HTML strings and/or jQuery objects.
 
 
 ```jsx
@@ -12,8 +12,31 @@ define(['vendor/react'], function (React) {
     var lib = {};
     lib.init = function (dispatcher, mixins, layoutViews, someStore, anotherStore) {       
        var MyComponent = React.createClass({
+           _changeHandler : function () {
+               this.setState(someStore.getData());
+           },
+           _handleClick : function () {
+               dispatcher.dispatch({
+                   actionType: 'RANDOM_CORPUS_REQUEST',
+                   props: {}
+               }
+           },
+           getInitialState : function () {
+               return someStore.getData();
+           },
+           componentDidMount : function () {
+               someStore.addChangeListener(this._changeHandler);
+           },
+           componentWillUnmount : function () {
+               someStore.removeChangeListener(this._changeHandler);
+           }
            render : function () {
-             return <p>hi!</p>;
+             return (
+               <div>
+                 <p><a onClick={this._handleClick}>Get random corpus</a></p>
+                 <p>{this.state.corpus}</p>
+               </div>
+             );
            }
        });
        return {
