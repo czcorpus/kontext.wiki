@@ -362,7 +362,9 @@ The *corptree* plug-in provides a way how to search and select corpora.
 
 <a name="corptree.get_corpus_info" href="#corptree.get_corpus_info">#</a> AbstractSearchableCorporaArchive.<b>get_corpus_info(corp_id, language=None)</b>
 
-Return **plugins.abstract.corpora.CorpusInfo**
+**Returns:**
+
+  * *plugins.abstract.corpora.CorpusInfo*
 
 <a name="corptree.get_list" href="#corptree.get_list">#</a> AbstractSearchableCorporaArchive.<b>get_list(user_allowed_corpora)</b>
 
