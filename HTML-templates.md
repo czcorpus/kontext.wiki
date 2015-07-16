@@ -65,6 +65,11 @@ In Bonito/KonText templates it is quite a common practice to update and combine 
 <a href="$join_params($Globals.items(), [('foo', 'bar'), ('foo', 'baz')], 'x1=a&amp;x2=b')">hit</a>
 ```
 
+**accepted argument types**:
+  * list of 2-tuples
+  * dictionary
+  * string (not escaped automatically :exclamation:)
+
 
 ### <a name="update_params" href="#update_params">#</a> $update_params
 
