@@ -364,6 +364,31 @@ The *corptree* plug-in provides a way how to search and select corpora.
 
 Return **plugins.abstract.corpora.CorpusInfo**
 
+<a name="corptree.get_list" href="#corptree.get_list">#</a> AbstractSearchableCorporaArchive.<b>get_list(user_allowed_corpora)</b>
+
+
+<a name="corptree.search" href="#corptree.search">#</a> AbstractSearchableCorporaArchive.<b>search(user_id, query, offset=0, limit=None, filter_dict=None)</b>
+
+Returns a subset of corplist matching provided query.
+
+**arguments:**
+
+* user_id -- a database ID of the user who triggered the search
+* query -- any search query the concrete plug-in implementation can understand
+                 (KonText itself just passes it around).
+* offset -- return a list starting from this index (zero-based; default is 0)
+* limit -- a maximum number of items to return (default is None; interpretation of None
+                 is up to the plug-in, i.e. it can be "no limit" or "default limit" etc.)
+*filter_dict -- a dict or werkzeug.datastructures.MultiDict containing additional
+                       arguments of the search request; KonText just passes Request.args here
+
+        returns:
+        a JSON-serializable dictionary a concrete plug-in implementation understands
+
+
+<a name="corptree.initial_search_params" href="#corptree.initial_search_params">#</a> AbstractSearchableCorporaArchive.<b>initial_search_params(user_id, lang)</b>
+
+
 
 <a name="plugin_hierarchical_archive"></a>
 hierarchical_archive (a corptree variant)
