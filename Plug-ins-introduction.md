@@ -33,15 +33,20 @@ Initial user data import is up to an administrator but KonText comes with a litt
 Server-side notes
 -----------------
 
-In general, a plug-in is a Python object defined in a Python module which provides a factory function
-*create_instance*
+From a programming point of view, a KonText plug-in is a Python object returned from a Python module via a factory function *create_instance()*. Plug-in object is expected to implement proper abstract specification. In some cases (e.g. sessions) the abstract specification may be 3rd party.
 
 ```python
-def create_instance(settings, *args, **kwargs):
-    return MyPluginImplementation()
+from abstract.query_storage import AbstractQueryStorage
+
+class MyQueryStorage(AbstractQueryStorage):
+    # implement all the methods
+    pass
+
+def create_instance(settings):
+    return MyQueryStorage()
 ```
 
-All the defined plug-ins can be accessed via *plugins.get([general_name])* function. Dependencies between plug-ins can be defined in a more convenient way - via *@plugins.inject* decorator. KonText will automatically inject them to the *create_instance* function as positional arguments. Please note that the *settings* object will be always injected as the first argument:
+All the defined plug-ins can be accessed via *plugins.get([general_name])* function. Dependencies between plug-ins can be defined in a more convenient way - via *@plugins.inject* decorator. KonText will automatically inject them to the *create_instance()* function as positional arguments. Please note that the *settings* object will be always injected as the first argument:
 
 ```python
 from plugins import inject
@@ -54,9 +59,9 @@ def create_instance(settings, db, sessions):
 
 ### Plug-in lifecycle
 
-The most important thing to consider is that plug-in's lifecycle is not driven by an HTTP request. Plug-ins are instantiated during KonText startup and will live as long as WSGI server runs. It means that any state they keep is shared between requests.
+An important thing to consider is that plug-ins are *singleton-like* objects instantiated during KonText startup and existing as long as WSGI server runs. It means that any state they keep is shared between requests.
 
-The best way to avoid problems is to keep plug-in object stateless. But sometimes it may be more convenient for a plug-in to have a state. In such case the *structures.ThreadLocalData* can be extended. This object, via its methods *setlocal*, *getlocal* and *haslocal* allows you to store and retrieve thread-local (= request-related in our case) data.
+The best way to avoid problems is to **keep plug-in object stateless**. But sometimes it may be more convenient for a plug-in to have a state. In such case the *structures.ThreadLocalData* can be extended. This object, via its methods *setlocal*, *getlocal* and *haslocal* allows you to store and retrieve thread-local (= request-related in our case) data.
 
 To set request-local data a plug-in must implement a method *setup*:
 
