@@ -168,7 +168,7 @@ While many plug-ins are server-only (i.e. implemented in Python running on serve
 These are required properties of a client-side module:
 
 1. source code must reside in its own directory within the *plugins* directory
-  * a name of the directory must be specified in config.xml as *<js_module>* element.
+  * a name of the directory must be specified in config.xml as *js_module* element.
 2. plugin's entry point module must be always *init* (i.e. the file must be *init.js* or *init.ts*)
 3. modules must be [AMD](https://github.com/amdjs/amdjs-api) compatible. 
 
