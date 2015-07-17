@@ -59,14 +59,15 @@ define(['vendor/react'], function (React) {
 Then we define a page logic:
 
 ```typescript
-
+import doc = require('path/to/document');
+import util = require('path/to/util');
 import myViews = require('myViews');
 
 export class StatusStore extends util.SimplePageStore {
   // ....
 }
 
-export class MyPage extends document.PageModel {
+export class MyPage extends doc.PageModel {
 
     someStore:utilSimplePageStore;
 
@@ -86,4 +87,3 @@ export class MyPage extends document.PageModel {
     }
 }
 ```
-
