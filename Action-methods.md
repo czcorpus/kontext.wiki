@@ -46,7 +46,7 @@ By default, an action *lib/actions/foo#say_hi()* is expected to have a *template
 
 ```python
 @exposed(template='view.tmpl')
-def sortx
+def sortx(request):
   pass
 ```
 
