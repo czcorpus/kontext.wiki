@@ -46,7 +46,7 @@ def create_instance(settings):
     return MyQueryStorage()
 ```
 
-All the defined plug-ins can be accessed via *plugins.get([general_name])* function. Dependencies between plug-ins can be defined in a more convenient way - via *@plugins.inject* decorator. KonText will automatically inject them to the *create_instance()* function as positional arguments. Please note that the *settings* object will be always injected as the first argument:
+All the defined plug-ins can be accessed via *plugins.get([general_name])* function. This is used in KonText core code on many places. To access other plug-ins a plug-in code may declare its dependencies in a more convenient way - via *@plugins.inject* decorator. KonText will automatically inject them to the *create_instance()* function as positional arguments. Please note that the *settings* object will be always injected as the first argument:
 
 ```python
 from plugins import inject
