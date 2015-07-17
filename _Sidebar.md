@@ -4,5 +4,6 @@
   * [Plug-in API](Plug-in-API)
   * [Action methods](Action-methods)
   * [HTML templates](HTML-templates)
+  * [KonText page logic](Page-logic)
   * [React components](React-components)
 * [Development Outlook](Development-Outlook)
