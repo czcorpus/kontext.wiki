@@ -1,6 +1,10 @@
 Custom themes
 =============
 
+* [What is a theme?](#what_is_a_theme)
+* [Configuration](#configuration)
+
+<a name="what_is_a_theme"></a>
 What is a theme?
 ----------------
 
@@ -10,6 +14,7 @@ As a KonText theme we understand:
 * a set of files (CSS, images,...) located in their own directory in *public/files/themes*,
 * a matching configuration located in KonText's main configuration file (see below)
 
+<a name="configuration"></a>
 Configuration
 -------------
 
