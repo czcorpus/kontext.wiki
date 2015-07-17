@@ -27,7 +27,7 @@ KonText comes with so called *default* plug-ins (located in *lib/plugins* direct
 * [sqlite3](http://www.sqlite.org/)-based (uses [pysqlite](https://pypi.python.org/pypi/pysqlite) library) for testing and small installations
 * [Redis](http://redis.io/)-based (uses [redis](https://pypi.python.org/pypi/redis/) library) for production installations
 
-Initial user data import is up to an administrator but KonText comes with a little helper script located in *scripts/plugins/default_query_storage*. See *userdb.sample.json* file to find out how to prepare initial user data for the import.
+Initial user data import is up to an administrator but KonText comes with a little helper script located in *scripts/plugins/default_auth/managedb.py*. See *userdb.sample.json* file to find out how to prepare initial user data for the import.
 
 <a name="server_side_notes"></a>
 Server-side notes
