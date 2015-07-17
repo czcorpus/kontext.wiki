@@ -77,7 +77,8 @@ export class MyPage extends doc.PageModel {
     }
      
     init():void {
-        var components = myViews.init(this.dispatcher, this.exportMixins(), this.someStore);
+        var components = myViews.init(
+            this.dispatcher, this.exportMixins(), this.someStore);
         var properties = {title: 'My component'};
         this.renderReactComponent(
             components.MyComponent, 
