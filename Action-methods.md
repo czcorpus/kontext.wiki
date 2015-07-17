@@ -42,6 +42,14 @@ If *True* then KonText does not initialize corpus object (which is typically exp
 
 * **values**: [a string value]
 
+By default, an action *lib/actions/foo#say_hi()* will be expected to have a *templates/foo/say_hi.tmpl* template defined. To attach a different template to the method use the 'template' key:
+
+```python
+@exposed(template='view.tmpl')
+def sortx
+  pass
+```
+
 <a name="annotation_legacy" href="#annotation_legacy">#</a> **legacy**
 
 * **values**: False (default), True
