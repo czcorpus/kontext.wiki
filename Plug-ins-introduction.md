@@ -5,6 +5,7 @@ Plug-ins introduction
 * [The fastest way to make the plug-ins work](#howto_make_plugins_work)
 * [Server-side notes](#server_side_notes)
 * [Client-side notes](#client_side_notes)
+* [Code guidelines](#code_guidelines)
 
 <a name="#motivation"></a>
 Motivation
@@ -40,7 +41,16 @@ def create_instance(settings, *args, **kwargs):
     return MyPluginImplementation()
 ```
 
-Based on a configured plug-in name (see [plug-in configuration](#plugin_configuration)), KonText will make the plug-in available via the *plugins* package (e.g. *plugins.auth*).
+All the defined plug-ins can be accessed via *plugins.get([general_name])* function. Dependencies between plug-ins can be defined in a more convenient way - via *@plugins.inject* decorator. KonText will automatically inject them to the *create_instance* function as positional arguments. Please note that the *settings* object will be always injected as the first argument:
+
+```python
+from plugins import inject
+
+@inject('db', 'sessions')
+def create_instance(settings, db, sessions):
+   return MyPlugin(db, sessions)
+```
+
 
 ### Plug-in lifecycle
 
@@ -94,7 +104,7 @@ model:
 
 ```js
 // within a page model
-require(['tpl/document', 'plugins/foo'], function (LayoutModel, fooPlugin) {
+require(['tpl/document', 'plugins/foo/init'], function (LayoutModel, fooPlugin) {
     'use strict';
 
     var lib = {};
@@ -110,58 +120,37 @@ require(['tpl/document', 'plugins/foo'], function (LayoutModel, fooPlugin) {
 <a name="plugin_configuration"></a>
 ### Plug-in configuration
 
-Plug-ins are configured in *config.xml* under */kontext/global/plugins*. Although three different names for different
-contexts can be used for a single plug-in in theory:
+Plug-ins are configured in *config.xml* under */kontext/global/plugins*. KonText uses a set of predefined names for the plug-ins throughout the application (see function *setup_plugins()* in *public/app.py*).
 
-1. a name of a module/file containing the plug-in implementation
-2. a dynamically created module attached to the *plugins* package (see *app.py*)
-3. a name of a tag in *config.xml*
+A concrete implementation of a plug-in can have any name but it is better to follow these rules:
 
-it is a good practice to use a single name/id. E.g. if you implement a module
-*corpus_enhancer* then:
+1. A name should be composed of a custom prefix followed by the general plug-in name (e.g. *acme_sessions*)
+  * KonText's default plug-ins use prefix *default_*
+2. Client-side code (JavaScript, TypeScript) plug-in directory should have the same name only using camel case (e.g. *acmeSessions*)
 
-1. your respective Python file should be *lib/plugins/corpus_enhancer.py*
-2. plug-in configuration should look like this:
+Example:
+
 ```xml
 <kontext>
   <global>
     <plugins>
-      <corpus_enhancer>
-        <module>corpus_enhancer</module>
+      <live_attributes>
+        <module>acme_live_attributes</module>
+        <js_module>acmeLiveAttributes</js_module>
         ... additional configuration ...
-      </corpus_enhancer>
+      </live_attributes>
       ...
     </plugins>
     ...
   </global>
 </kontext>
 ```
-3. And the registration (which defines a dynamically created module) in *app.py* will look like this:
-```python
-optional_plugins = (
-    # ... existing KonText plug-ins ...
-    ('corpus_enhancer', (dependency1, dependency2,...))
-)
-```
 
-When implementing an optional plug-in, you can make it dependent on both default and optional plug-ins. These dependencies
-are passed as arguments to your *factory function*. The only thing to be aware of is that optional plug-in dependencies
-in *optional_plugins* (file *app.py*) must be specified using strings (i.e. you cannot directly use the package *plugins*)
-because when Python interpreter executes the optional plug-ins configuration no optional plug-in is instantiated yet.
+<a name="code_guidelines"></a>
+Code guidelines
+---------------
 
-In the following example we define *my_plugin* with two dependencies:
- 1. *settings* is a required plug-in (=> it is already instantiated and we can refer it as any other module)
- 2. *some_optional_plugin* is an optional plug-in (=> it cannot be guaranteed to be loaded yet and must refer it via a string).
-
-```python
-optional_plugins = (
-        # ...
-        ('my_plugin', ('some_optional_plugin', settings)),
-        # ...
-)
-```
-
-It is also recommended to add at least following information to plug-in's module docstring:
+It is recommended to add at least following information to plug-in's module docstring:
 
 * 3rd party libraries needed to run the plug-in
 * required config.xml entries to properly configure the plug-in
@@ -174,10 +163,28 @@ It is also recommended to add at least following information to plug-in's module
 Client-side notes
 -----------------
 
-While most plug-ins are server-only (i.e. implemented in Python), there are exceptions where it is necessary to implement a client-side interfaces too. The client-side logic may just manipulate/analyze page's contents or it may generate most of the contents by itself (see e.g. the implementation of default corplist plugin - *defaultCorplist.ts* and *defaultCorplistView.jsx*). In an extreme case KonText just passes data between server-side and client-side of the plug-in. 
+While many plug-ins are server-only (i.e. implemented in Python running on server), there are exceptions where it is necessary to implement a client-side interfaces too. The client-side logic may just manipulate/analyze page's contents or it may generate most of the contents by itself (see e.g. the implementation of default corplist plugin - *defaultCorplist/init.ts* and *defaultCorplist/view.jsx*). In an extreme case KonText just passes data between server-side and client-side of the plug-in which means all the interpretation of the data is up to the plug-in. 
+
+These are required properties of a client-side module:
+
+1. source code must reside in its own directory within the *plugins* directory
+  * a name of the directory must be specified in config.xml as *<js_module>* element.
+2. plugin's entry point module must be always *init* (i.e. the file must be *init.js* or *init.ts*)
+3. modules must be [AMD](https://github.com/amdjs/amdjs-api) compatible. 
+
+### Plug-in name remapping
+
+:exclamation: Please note that no matter how you name your plug-in directory modules will be always referred via plugin general name. E.g. if you implement your own implementation of the *corparch* plugin and install it in *public/files/js/plugins/mySuperCoolPlugIn* KonText will still be expecting you to use *corparch* identifier:
+
+```js
+define(['plugins/corparch/init'], function (plugin) {
+   // plugin variable will actually point to your 
+   // public/files/js/plugins/mySuperCoolPlugIn/init.js module
+});
+```
 
 
-Client-side plug-in must be defined as an [AMD](https://github.com/amdjs/amdjs-api) compatible module. A sample implementation may look like this:
+A sample implementation may look like this:
 
 ```js
 define(['jquery'], function ($) {
@@ -197,77 +204,7 @@ var lib = {};
 });
 ```
 
-Because KonText is slowly moving towards [React](http://facebook.github.io/react/)-based components and [Flux](https://facebook.github.io/flux/)-based architecture we strongly recommend to implement any new functionality as React views with appropriate Flux Stores. Such plug-ins will be likely implemented as a view module:
-
-```jsx
-define(['vendor/react'], function (React) {
-	'use strict';
-
-	var lib = {};
-
-	lib.init = function (dispatcher, mixins, storeProvider) {
-		var ButtonComponent = React.createClass({
-            changeListener : function () {
-                console.log('well, things have changed...');
-            },
-            componentDidMount : function () {
-				storeProvider.helloStore.addChangeListener(this.changeListener);
-            },
-            componentWillUnmount : function () {
-                storeProvider.helloStore.removeChangeListener(this.changeListener); 
-			},
-            handleClick : function () {
-                dispatcher.dispatch({
-                    actionType: 'HELLO_BUTTON_CLICKED'
-                });
-            },
-            render : function ()  {
-                return <button onClick={this.handleClick}>say hello</button>;
-            }
-        });
-
-        return {
-            ButtonComponent: ButtonComponent
-        }
-    }
-});
-```
-
-and a "model" module which is loaded by a page model (details depend on how the plug-in is integrated to KonText):
-
-```typescript
-
-class HelloStore extends util.SimplePageStore {
-    // ... attributes ...
-
-    constructor(pluginApi:Kontext.PluginApi) {
-        super();
-        var self = this;
-        this.pluginApi = pluginApi;
-        this.pluginApi.dispatcher().register(function (payload:Kontext.DispatcherPayload) {
-			switch (payload.actionType) {
-				case 'HELLO_BUTTON_CLICKED':
-                // do something
-                self.notifyChangeListeners();
-				break;
-		});
-
-    }
-    // ...
-}
-
-class MyPluginLogic {
-    helloStore:HelloStore;
-    // ... etc.
-}
-
-// exported initialization (name may differ) function is the only thing
-// KonText actually knows about
-export function init(...) {  thing 
- 
-}
-
-```
+Because KonText is slowly moving towards [React](http://facebook.github.io/react/)-based components and [Flux](https://facebook.github.io/flux/)-based architecture we strongly recommend to implement any new functionality as React views with appropriate Flux Stores. Please see [React-components](React-components) for more information.
 
 
 ### Additional notes for the client-side
