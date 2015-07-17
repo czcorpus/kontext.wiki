@@ -5,7 +5,7 @@ Plug-in API
 * [auth](#plugin_auth)
 * [conc_cache](#plugin_conc_cache)
 * [conc_persistence](#plugin_conc_persistence) 
-* [corptree](#plugin_corptree)
+* [corparch](#plugin_corparch)
   * [hierarchical_archive](#plugin_hierarchical_archive)
 * [db](#plugin_db)
 * [export](#plugin_export)
@@ -19,7 +19,6 @@ Plug-in API
 * [subc_restore](#plugin_subc_restore)
 * [taghelper](#plugin_taghelper)
 * [user_items](#plugin_user_items)
-
 
 
 
@@ -348,28 +347,28 @@ Currently we recommend to use default configuration and modules. But in case you
 
 <a name="export.writeheading" href="#export.writeheading">#</a> AbstractExport.<b>writeheading(data)</b>
 
-<a name="plugin_corptree"></a>
-[corptree]
+<a name="plugin_corparch"></a>
+[corparch]
 ----------
 
 interface: **plugins.abstract.corpora.AbstractSearchableCorporaArchive**
 type: **required**
 client-side: **yes**
 
-The *corptree* plug-in provides a way how to search and select corpora.
+The *corparch* plug-in provides a way how to search and select corpora.
 
-:alien: Please note that currently there are some hidden dependencies between this plug-in and other plug-ins (taghelper, live_attributes). We are working to resolve this.
+:warning: Please note that currently there are some hidden dependencies between this plug-in and other plug-ins (taghelper, live_attributes). We are working to resolve this.
 
-<a name="corptree.get_corpus_info" href="#corptree.get_corpus_info">#</a> AbstractSearchableCorporaArchive.<b>get_corpus_info(corp_id, language=None)</b>
+<a name="corparch.get_corpus_info" href="#corparch.get_corpus_info">#</a> AbstractSearchableCorporaArchive.<b>get_corpus_info(corp_id, language=None)</b>
 
 **Returns:**
 
   * *plugins.abstract.corpora.CorpusInfo*
 
-<a name="corptree.get_list" href="#corptree.get_list">#</a> AbstractSearchableCorporaArchive.<b>get_list(user_allowed_corpora)</b>
+<a name="corparch.get_list" href="#corparch.get_list">#</a> AbstractSearchableCorporaArchive.<b>get_list(user_allowed_corpora)</b>
 
 
-<a name="corptree.search" href="#corptree.search">#</a> AbstractSearchableCorporaArchive.<b>search(user_id, query, offset=0, limit=None, filter_dict=None)</b>
+<a name="corparch.search" href="#corparch.search">#</a> AbstractSearchableCorporaArchive.<b>search(user_id, query, offset=0, limit=None, filter_dict=None)</b>
 
 Returns a subset of corplist matching provided query.
 
@@ -389,12 +388,12 @@ Returns a subset of corplist matching provided query.
   * a JSON-serializable dictionary a concrete plug-in implementation understands
 
 
-<a name="corptree.initial_search_params" href="#corptree.initial_search_params">#</a> AbstractSearchableCorporaArchive.<b>initial_search_params(user_id, lang)</b>
+<a name="corparch.initial_search_params" href="#corparch.initial_search_params">#</a> AbstractSearchableCorporaArchive.<b>initial_search_params(user_id, lang)</b>
 
 
 
 <a name="plugin_hierarchical_archive"></a>
-hierarchical_archive (a corptree variant)
+hierarchical_archive (a corparch variant)
 -----------------------------------------
 
 
@@ -433,7 +432,7 @@ Attributes for the **corpus** element:
 | tagset          | (optional) tagset used by this corpus                              |
 | web             | (optional) external link containing information about the corpus   |
 
-Please note that you do not have to put the *corplist* subtree into the *config.xml* file. *Corptree* can be configured to load any XML file and search for the tree node anywhere you want.
+Please note that you do not have to put the *corplist* subtree into the *config.xml* file. *corparch* can be configured to load any XML file and search for the tree node anywhere you want.
 
 
 <a name="plugin_getlang"></a>
@@ -653,7 +652,7 @@ type: **required**
 
 This plug-in allows users to "bookmark" items (e.g. current corpus+subcorpus, aligned corpora etc.).
 
-In general this can be omitted as some *corptree* plug-in implementations may provide sufficient functionality to select any corpus/subcorpus. The current implementation is not finished yet.
+In general this can be omitted as some *corparch* plug-in implementations may provide sufficient functionality to select any corpus/subcorpus. The current implementation is not finished yet.
 
 
 <a name="user_items.from_dict" href="#user_items.from_dict">#</a> AbstractUserItems.<b>from_dict(data)</b>
