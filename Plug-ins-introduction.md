@@ -146,19 +146,6 @@ Example:
 </kontext>
 ```
 
-<a name="code_guidelines"></a>
-Code guidelines
----------------
-
-It is recommended to add at least following information to plug-in's module docstring:
-
-* 3rd party libraries needed to run the plug-in
-* required config.xml entries to properly configure the plug-in
-* required database schema if any
-
-
-
-
 <a name="client_side_notes"></a>
 Client-side notes
 -----------------
@@ -184,29 +171,6 @@ define(['plugins/corparch/init'], function (plugin) {
 ```
 
 
-A sample implementation may look like this:
-
-```js
-define(['jquery'], function ($) {
-var lib = {};
-
-    lib.init = function () {
-        var button = $(document.createElement('button'));
-
-        button.text('say hello')
-        	.on('click', function () {
-            	console.log('hello');
-        	 });
-        $('#mainform').append(button);
-    };
-
-    return lib;
-});
-```
-
-Because KonText is slowly moving towards [React](http://facebook.github.io/react/)-based components and [Flux](https://facebook.github.io/flux/)-based architecture we strongly recommend to implement any new functionality as React views with appropriate Flux Stores. Please see [React-components](React-components) for more information.
-
-
 ### Additional notes for the client-side
 
 * Available 3rd party libraries include:
@@ -221,3 +185,16 @@ Because KonText is slowly moving towards [React](http://facebook.github.io/react
 * Plug-ins are located in *public/files/js/plugins/pluginNameCamelCase*
 * New client-side libraries and plug-ins can be written in [TypeScript](http://www.typescriptlang.org/) - KonText's Gruntfile takes care of TypeScript compilation automatically
 * Currently there is no solution how to add a CSS file to a plug-in but you can use your custom [theme](/czcorpus/kontext/wiki/Custom-themes) to configure plug-in's visuals.
+
+
+<a name="code_guidelines"></a>
+Code guidelines
+---------------
+
+It is recommended to add at least following information to plug-in's module docstring:
+
+* 3rd party libraries needed to run the plug-in
+* required config.xml entries to properly configure the plug-in
+* required database schema if any
+
+Because KonText is slowly moving towards [React](http://facebook.github.io/react/)-based components and [Flux](https://facebook.github.io/flux/)-based architecture we strongly recommend to implement any new functionality as React views with appropriate Flux Stores. Please see [React-components](React-components) for more information.
