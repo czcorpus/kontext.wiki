@@ -397,7 +397,7 @@ hierarchical_archive (a corparch variant)
 -----------------------------------------
 
 
-:exclamation: Latest KonText version (0.7.x - currently in development) does not support this variant yet (we are working on it). 
+:warning: Latest KonText version (0.7.x - currently in development) does not support this variant yet (we are working on it). 
 
 This plug-in reads a hierarchical list of corpora from an XML file (it can be part of *config.xml* but not necessarily). A corpus is described and placed in a hierarchy in the following way:
 
