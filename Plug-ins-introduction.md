@@ -196,10 +196,10 @@ define(['plugins/corparch/init'], function (plugin) {
 Code guidelines
 ---------------
 
-It is recommended to add at least following information to plug-in's module docstring:
+It is recommended to add at least the following information to plug-in's module docstring:
 
 * 3rd party libraries needed to run the plug-in
 * required config.xml entries to properly configure the plug-in
-* required database schema if any
+* required data model (custom database schema, change in existing records etc.)
 
 Because KonText is slowly moving towards [React](http://facebook.github.io/react/)-based components and [Flux](https://facebook.github.io/flux/)-based architecture we strongly recommend to implement any new functionality as React views with appropriate Flux Stores. Please see [React-components](React-components) for more information.
