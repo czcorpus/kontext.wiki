@@ -176,8 +176,10 @@ import actions.user
 
 @exposed(return_type='json')
 def my_custom_action(ctrl, request):
-   # do the stuff
-   return {}
+   """
+   'ctrl' argument refers to a controller instance
+   """
+   return do_stuff()
 
 
 class MyPlugin(SomeKonTextAbstractPlugin):
