@@ -4,7 +4,12 @@ Plug-ins introduction
 * [Motivation](#motivation)
 * [The fastest way to make the plug-ins work](#howto_make_plugins_work)
 * [Server-side notes](#server_side_notes)
+  * [Plug-in lifecycle](#server_side_notes__plugin_lifecycle)
+  * [Passing general data to the client-side](#server_side_notes__passing_general_data_to_the_client_side)
+  * [Plug-in configuration](#server_side_notes__plugin_configuration)
+  * [Exporting custom actions](#server_side_notes__exporting_custom_actions)
 * [Client-side notes](#client_side_notes)
+  * [Additional notes for the client-side](#client_side_notes__additional_notes_for_the_client_side)
 * [Code guidelines](#code_guidelines)
 
 <a name="#motivation"></a>
@@ -56,7 +61,7 @@ def create_instance(settings, db, sessions):
    return MyPlugin(db, sessions)
 ```
 
-
+<a name="server_side_notes__plugin_lifecycle"></a>
 ### Plug-in lifecycle
 
 An important thing to consider is that plug-ins are *singleton-like* objects instantiated during KonText startup and existing as long as WSGI server runs. It means that any state they keep is shared between requests.
@@ -89,6 +94,7 @@ class ExtendedTutorialPlugin(structures.ThreadLocalData):
 
 It should be noted that in case of KonText core plug-ins, a stateless solution (i.e. the one without need for calling plugin.setup()) can be usually found.
 
+<a name="server_side_notes__passing_general_data_to_the_client_side"></a>
 ### Passing general data to the client-side
 
 If your plug-in requires some data (besides the ones passed via defined interface methods) the plug-in may implement method *export*:
@@ -122,7 +128,7 @@ require(['tpl/document', 'plugins/foo/init'], function (LayoutModel, fooPlugin) 
 });
 ```
 
-<a name="plugin_configuration"></a>
+<a name="server_side_notes__plugin_configuration"></a>
 ### Plug-in configuration
 
 Plug-ins are configured in *config.xml* under */kontext/global/plugins*. KonText uses a set of predefined names for the plug-ins throughout the application (see function *setup_plugins()* in *public/app.py*).
@@ -151,6 +157,35 @@ Example:
 </kontext>
 ```
 
+<a name="server_side_notes__exporting_custom_actions"></a>
+### Exporting custom actions
+
+A plug-in can export custom actions to different controller objects to allow specific functionality
+to be implemented without affecting the core code. The following requirements must be met:
+
+  * Plug-in cannot overwrite existing actions
+  * action cannot be defined as an instance method (i.e. either a function or a *@classmethod* should be used)
+  * Plug-in object provides a method *export_actions* which returns a dictionary where keys are controller classes (not names) and values are lists of functions (not names) to be exported
+
+```python
+"""
+my plug-in module
+"""
+from controller import exposed
+import actions.user
+
+@exposed(return_type='json')
+def my_custom_action(ctrl, request):
+   # do the stuff
+   return {}
+
+
+class MyPlugin(SomeKonTextAbstractPlugin):
+    def export_actions(self):
+        return {actions.user.User: [my_custom_action]}
+
+```        
+
 <a name="client_side_notes"></a>
 Client-side notes
 -----------------
@@ -175,7 +210,7 @@ define(['plugins/corparch/init'], function (plugin) {
 });
 ```
 
-
+<a name="client_side_notes__additional_notes_for_the_client_side"></a>
 ### Additional notes for the client-side
 
 * Available 3rd party libraries include:

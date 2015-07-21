@@ -13,6 +13,9 @@ Action methods are controller's (= **kontext.Kontext** class) methods mapped to 
 | **/admin/**[method_name] | **actions.admin** | administration (currently not used much) | 
 | **/corpora/**[method_name] | **actions.corpora** | corpus-related (list corpora, info about,...) |
 
+In case your plug-in implementation requires a specific action KonText does not provide 
+it is possible to [define custom action(s) within your plug-in module](Plug-ins-introduction#server_side_notes__exporting_custom_actions).
+
 Annotation
 ----------
 
