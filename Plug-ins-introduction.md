@@ -163,9 +163,11 @@ Example:
 A plug-in can export custom actions to different controller objects to allow specific functionality
 to be implemented without affecting the core code. The following requirements must be met:
 
-  * Plug-in cannot overwrite existing actions
-  * action cannot be defined as an instance method (i.e. either a function or a *@classmethod* should be used)
-  * Plug-in object provides a method *export_actions* which returns a dictionary where keys are controller classes (not names) and values are lists of functions (not names) to be exported
+  1. Plug-in cannot overwrite existing actions
+  2. action cannot be defined as an instance method (i.e. either a function or a *@classmethod* should be used)
+  3. Plug-in object provides a method *export_actions* which returns a dictionary where keys are controller classes (not names) and values are lists of functions (not names) to be exported
+
+Custom action names have no restrictions (as long as they do not conflict with the first rule mentioned above) but to prevent future name collisions, KonText guarantees that it will not be using actions with prefix *plugin_*.
 
 ```python
 """
