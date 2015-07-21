@@ -1,6 +1,15 @@
 Action methods
 ==============
 
+* [Annotation](#annotation)
+  * [access_level](#annotation_access_level)
+  * [skip_corpus_init](#annotation_skip_corpus_init)
+  * [return_type](#annotation_return_type)
+  * [http_method](#annotation_http_method)
+  * [template](#annotation_template)
+  * [legacy](#annotation_legacy)      
+  * [argmappings](#annotation_argmappings)
+
 Action methods are controller's (= **kontext.Kontext** class) methods mapped to HTTP requests. Currently there is no configurable/dynamic routing which means the mapping is partially hardcoded in **public/app.py**.
 
 | URL pattern | controller package       | notes |
@@ -16,6 +25,7 @@ Action methods are controller's (= **kontext.Kontext** class) methods mapped to 
 In case your plug-in implementation requires a specific action KonText does not provide 
 it is possible to [define custom action(s) within your plug-in module](Plug-ins-introduction#server_side_notes__exporting_custom_actions).
 
+<a name="annotation"></a>
 Annotation
 ----------
 
@@ -40,6 +50,13 @@ If *True* then KonText does not initialize corpus object (which is typically exp
 <a name="annotation_return_type" href="#annotation_return_type">#</a> **return_type**
 
 * **values**: html (default), json
+
+<a name="annotation_http_method" href="#annotation_http_method">#</a> **http_method**
+
+* **values**: POST, GET
+
+Makes KonText to test whether the action's respective HTTP request matches defined type. If methods
+do not match then the request is refused.
 
 <a name="annotation_template" href="#annotation_template">#</a> **template**
 
