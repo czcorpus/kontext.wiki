@@ -36,7 +36,7 @@ This plug-in allows injecting a custom HTML code into KonText layout heading. It
 
 <a name="aab.fallback_content" href="#aab.fallback_content">#</a> AbstractApplicationBar.<b>get_fallback_content()</b>
 
-Returns an alternative content for situations when KonText decides it cannot obtain the regular contents via *get_contents* method.
+Returns an alternative content for situations when KonText cannot fetch the regular contents via *get_contents()* method. For example, a client-side script trying to fetch the contents via AJAX can be injected here.
 
 <a name="aab.get_contents" href="#aab.get_contents">#</a> AbstractApplicationBar.<b>get_contents(cookies, curr_lang, return_url, use_fallback, timeout)</b>
 
