@@ -6,5 +6,5 @@
   * [Plug-ins introduction](Plug-ins-introduction)
   * [Plug-in API](Plug-in-API)
   * [React components](React-components)
-  * [UI translation][UI-translation)
+  * [UI translation](UI-translation)
 * [Development Outlook](Development-Outlook)
