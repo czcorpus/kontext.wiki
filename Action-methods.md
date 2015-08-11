@@ -74,7 +74,7 @@ def sortx(request):
 
 * **values**: False (default), True
 
-This value marks old-style (bonito2 adopted) actions methods.
+This value marks old-style (bonito2 adopted) actions methods. While new style methods use *request* as their first argument with optional argument mapping helpers (see [argmappings](#annotation_argmappings)) legacy methods use directly mapped (form/URL -> method args) arguments and controller's *args* (bonito-open maps these directly to *self*) attribute as a source of passed parameters.
 
 <a name="annotation_argmappings" href="#annotation_argmappings">#</a> **argmappings**
 
