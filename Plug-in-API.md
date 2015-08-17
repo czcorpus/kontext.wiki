@@ -177,7 +177,14 @@ Returns a URL of the *login* action (because in general, it may be outside the a
     
 Returns a URL of the *logout* action (because in general, it may be outside the application)
    
-<a name="auth.revalidate" href="#auth.revalidate">#</a> AbstractAuth.<b>revalidate(cookies, session, query_string)</b>
+<a name="auth.revalidate" href="#auth.revalidate">#</a> AbstractAuth.<b>revalidate(cookies, session, query_string, refresh_sid_fn)</b>
+
+**arguments**:
+ 
+ * cookies -- a *controller.KonTextCookie* instance
+ * session -- a *werkzeug.contrib.Session* instance
+ * query_string -- raw URL query string
+ * refresh_sid_fn -- calling this function causes KonText to regenerate session ID
     
 KonText calls this method (if it is provided by your plug-in) during session initialization. If an external service responds that remote session ticket is invalid (= outdated, incorrect), method *revalidate* should change user's session data to an "anonymous user". The method does not necessarily have to check the ticket each time it is called. Once you validate new user session, you can keep user logged-in as long as KonText's own session is valid (then revalidation is performed again).
 
