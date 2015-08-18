@@ -21,7 +21,7 @@ Because it is practically impossible to implement KonText in such a way that it 
 For example, if you have an existing user database or if you do not want to bother with user authentication at all
 you can easily implement your own version of the *auth* plug-in. If you want for example to store user session data to files instead of a database, all you have to do is to rewrite the *sessions* plug-in appropriately.
 
-You can start by exploring prepackaged plug-ins located in the *lib/plugins* directory. To make clear which methods are required it is advisable to explore and inherit from abstract plug-in classes in *lib/plugins/abstract* directory.
+You can start by exploring prepackaged plug-ins located in the *lib/plugins* directory. Please note that when writing your custom plug-in you should always inherit from predefined abstract plug-in classes (located in *lib/plugins/abstract*) because KonText may test which class the plug-in belongs to.
 
 <a name="howto_make_plugins_work"></a>
 The fastest way to make the plug-ins work
