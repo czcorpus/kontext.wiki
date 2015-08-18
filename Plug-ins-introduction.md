@@ -16,7 +16,7 @@ Plug-ins introduction
 Motivation
 ----------
 
-Because it is practically impossible to implement KonText in such a way that it mets all the possible requirements in terms of integrability into existing information systems and servers, some parts of the application are implemented as replaceable components (plug-ins) with predefined interface.
+Because it is practically impossible to implement KonText in such a way that it meets all the possible requirements in terms of integrability into existing information systems and servers, some parts of the application are implemented as replaceable components (plug-ins) with predefined interface.
 
 For example, if you have an existing user database or if you do not want to bother with user authentication at all
 you can easily implement your own version of the *auth* plug-in. If you want for example to store user session data to files instead of a database, all you have to do is to rewrite the *sessions* plug-in appropriately.
