@@ -1,6 +1,8 @@
 Plug-ins specification
 ======================
 
+![Plug-in vs. controller](https://github.com/czcorpus/kontext/wiki/images/plugin-struct.png)
+
 * [Plug-in API](#plugin_api)
 * Plug-in objects interfaces
     * [application_bar](#plugin_application_bar)
