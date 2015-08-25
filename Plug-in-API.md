@@ -1,8 +1,6 @@
 Plug-ins specification
 ======================
 
-![Plug-in vs. controller](https://github.com/czcorpus/kontext/wiki/images/plugin-struct.png)
-
 * [Plug-in API](#plugin_api)
 * Plug-in objects interfaces
     * [application_bar](#plugin_application_bar)
@@ -29,6 +27,8 @@ Plug-ins specification
 <a name="plugin_api"></a>
 Plug-in API
 -----------
+
+![Plug-in vs. controller](https://github.com/czcorpus/kontext/wiki/images/plugin-struct.png)
 
 By the term "Plug-in API" we understand a proxy object providing access to KonText's controller and
 related objects. This should prevent too tight coupling between plug-ins and controller.
