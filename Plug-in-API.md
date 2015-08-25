@@ -1,30 +1,62 @@
+Plug-ins specification
+======================
+
+* [Plug-in API](#plugin_api)
+* Plug-in objects interfaces
+    * [application_bar](#plugin_application_bar)
+    * [auth](#plugin_auth)
+    * [conc_cache](#plugin_conc_cache)
+    * [conc_persistence](#plugin_conc_persistence) 
+    * [corparch](#plugin_corparch)
+      * [hierarchical_archive](#plugin_hierarchical_archive)
+    * [db](#plugin_db)
+    * [export](#plugin_export)
+    * [getlang](#plugin_getlang)
+    * [live_attributes](#plugin_live_attributes)
+    * [locking](#plugin_locking)
+    * [menu_items](#plugin_menu_items)
+    * [query_storage](#plugin_query_storage)
+    * [sessions](#plugin_sessions)
+    * [settings_storage](#plugin_settings_storage)
+    * [subc_restore](#plugin_subc_restore)
+    * [taghelper](#plugin_taghelper)
+    * [user_items](#plugin_user_items)
+
+
+
+<a name="plugin_api"></a>
 Plug-in API
-===========
+-----------
 
-* [application_bar](#plugin_application_bar)
-* [auth](#plugin_auth)
-* [conc_cache](#plugin_conc_cache)
-* [conc_persistence](#plugin_conc_persistence) 
-* [corparch](#plugin_corparch)
-  * [hierarchical_archive](#plugin_hierarchical_archive)
-* [db](#plugin_db)
-* [export](#plugin_export)
-* [getlang](#plugin_getlang)
-* [live_attributes](#plugin_live_attributes)
-* [locking](#plugin_locking)
-* [menu_items](#plugin_menu_items)
-* [query_storage](#plugin_query_storage)
-* [sessions](#plugin_sessions)
-* [settings_storage](#plugin_settings_storage)
-* [subc_restore](#plugin_subc_restore)
-* [taghelper](#plugin_taghelper)
-* [user_items](#plugin_user_items)
+By the term "Plug-in API" we understand a proxy object providing access to KonText's controller and
+related objects. This should prevent too tight coupling between plug-ins and controller.
+
+<a name="plugin_api_cookies">#</a> PluginApi.<b>cookies</b> (property)
+
+Refers to the controller's KonTextCookie instance.
+
+<a name="plugin_api_session">#</a> PluginApi.<b>session</b> (property)
+
+Refers to the "session" object (see [Werkzeug sessions](http://werkzeug.pocoo.org/docs/0.10/contrib/sessions/)).
+
+<a name="plugin_api_refresh_session_id">#</a> PluginApi.<b>refresh_session_id()</b>
+
+Registers a request to change session_id. This is typically done once a user changes status (logged-in/logged-out) 
+etc. The actual change is done after an action is processed.
+
+<a name="plugin_api_user_lang">#</a> PluginApi.<b>user_lang</b> (property)
+
+Contains current user's language (languge + region form - e.g. en_US, cs_CZ)
 
 
+
+<a name="plugin_objects_interfaces"></a>
+Plug-in objects interfaces
+--------------------------
 
 <a name="plugin_application_bar"></a>
-[application_bar]
----------------
+### [application_bar]
+
 
 * type: **optional**
 * interface: **plugins.abstract.appbar.AbstractApplicationBar**
@@ -38,15 +70,20 @@ This plug-in allows injecting a custom HTML code into KonText layout heading. It
 
 Returns an alternative content for situations when KonText cannot fetch the regular contents via *get_contents()* method. For example, a client-side script trying to fetch the contents via AJAX can be injected here.
 
-<a name="aab.get_contents" href="#aab.get_contents">#</a> AbstractApplicationBar.<b>get_contents(cookies, curr_lang, return_url, use_fallback, timeout)</b>
+<a name="aab.get_contents" href="#aab.get_contents">#</a> AbstractApplicationBar.<b>get_contents(plugin_api, return_url)</b>
+
+**arguments**:
+ 
+ * plugin_api -- a *controller.PluginApi* instance
+ * return_url -- where should application bar's linked pages return the user (if they can)
 
 Obtains an HTML content to be injected into KonText layout.
 
 
 <a name="plugin_db"></a>
 
-[db]
-----
+### [db]
+
 
 * type: **required**
 * interface: **plugins.abstract.general_storage.KeyValueStorage**
@@ -101,8 +138,8 @@ Default plug-ins rely on the following *db* plug-in interface which is heavily i
 
 
 <a name="plugin_auth"></a>
-[auth]
-------
+### [auth]
+
 
 * type: **required**
 * interface: **plugins.abstract.auth.AbstractAuth**
@@ -118,7 +155,10 @@ Default plug-ins rely on the following *db* plug-in interface which is heavily i
 ```    
 
 
-<a name="auth.is_administrator" href="#auth.is_administrator">#</a> AbstractAuth.<b>is_administrator()</b>
+<a name="auth.is_administrator" href="#auth.is_administrator">#</a> AbstractAuth.<b>is_administrator(user_id)</b>
+
+**arguments**:
+ * user_id -- user database ID
     
 **returns** True if the current user has administrator's privileges else False.
 
@@ -177,18 +217,17 @@ Returns a URL of the *login* action (because in general, it may be outside the a
     
 Returns a URL of the *logout* action (because in general, it may be outside the application)
    
-<a name="auth.revalidate" href="#auth.revalidate">#</a> AbstractAuth.<b>revalidate(cookies, session, query_string, refresh_sid_fn)</b>
+<a name="auth.revalidate" href="#auth.revalidate">#</a> AbstractAuth.<b>revalidate(plugin_api)</b>
 
 **arguments**:
  
- * cookies -- a *controller.KonTextCookie* instance
- * session -- a *werkzeug.contrib.Session* instance
- * query_string -- raw URL query string
- * refresh_sid_fn -- calling this function causes KonText to regenerate session ID
+ * plugin_api -- a *controller.PluginApi* instance
     
-KonText calls this method (if it is provided by your plug-in) during session initialization. If an external service responds that remote session ticket is invalid (= outdated, incorrect), method *revalidate* should change user's session data to an "anonymous user". The method does not necessarily have to check the ticket each time it is called. Once you validate new user session, you can keep user logged-in as long as KonText's own session is valid (then revalidation is performed again).
+KonText calls this method (if it is provided by your plug-in) during session initialization. If an external service responds that remote session ticket is invalid (= outdated, incorrect), method *revalidate* should change user's session data to an "anonymous user".
 
-To be able to revalidate anonymous user once she returns from a remote authentication server with updated credentials, KonText redirects to the authentication server with parameter *remote=1*. The plug-in then may check for it and force revalidation. The slight problem is that during the phase the method is called there are no parsed request parameters available yet. For that reason KonText passes argument *query_string* to the method to allow the plug-in custom parameter processing.
+Please note that in case this method raises an exception, KonText automatically sets the current user as 'anonymous' to 
+prevent security issues.
+
 
 <a name="auth.uses_internal_user_pages" href="#auth.uses_internal_user_pages">#</a> AbstractAuth.<b>uses_internal_user_pages()</b>
 
@@ -196,8 +235,8 @@ To be able to revalidate anonymous user once she returns from a remote authentic
 
 
 <a name="plugin_sessions"></a>
-[sessions]
-----------
+### [sessions]
+
 
 * type: **required**
 * interfaces: 
@@ -243,8 +282,8 @@ Creates a new session. Returns *werkzeug.contrib.Session*
 
 
 <a name="plugin_settings_storage"></a>
-[settings_storage]
-------------------
+### [settings_storage]
+
 
 * type: **required**
 * interface: **plugins.abstract.settings_storage.AbstractSettingsStorage**
@@ -268,8 +307,8 @@ Loads user data from storage.
     
 
 <a name="plugin_locking"></a>
-[locking]
----------
+### [locking]
+
 
 * type: **required**
 * interface: **plugins.abstract.locking.AbstractLock**
@@ -287,8 +326,8 @@ Enters a critical section.
 Exits a critical section.
 
 <a name="plugin_conc_cache"></a>
-[conc_cache]
-------------
+### [conc_cache]
+
 
 * type: **required**
 * interface: **plugins.abstract.conc_cache.AbstractConcCache**
@@ -308,17 +347,16 @@ The safest way here is to stick with the *default_conc_cache*.
 
 <a name="conc_cache.del_full_entry" href="#conc_cache.del_full_entry">#</a> AbstractConcCache.<b>del_full_entry(entry_key)</b>
 
-### Factory function
-
-* interface: **plugins.abstract.conc_cache.AbstractCacheMappingFactory**
 
 <a name="conc_cache.get_mapping" href="#conc_cache.get_mapping">#</a> AbstractCacheMappingFactory.<b>get_mapping(corpus)</b>
+
+(**plugins.abstract.conc_cache.AbstractCacheMappingFactory**)
 
 Returns an instance of **AbstractConcCache**
 
 <a name="plugin_export"></a>
-[export]
---------
+### [export]
+
 
 * type: **required**
 * interface: **plugins.abstract.export.AbstractExport**
@@ -355,8 +393,8 @@ Currently we recommend to use default configuration and modules. But in case you
 <a name="export.writeheading" href="#export.writeheading">#</a> AbstractExport.<b>writeheading(data)</b>
 
 <a name="plugin_corparch"></a>
-[corparch]
-----------
+### [corparch]
+
 
 interface: **plugins.abstract.corpora.AbstractSearchableCorporaArchive**
 type: **required**
@@ -400,8 +438,7 @@ Returns a subset of corplist matching provided query.
 
 
 <a name="plugin_hierarchical_archive"></a>
-hierarchical_archive (a corparch variant)
------------------------------------------
+### hierarchical_archive (a corparch variant)
 
 
 :warning: Latest KonText version (0.7.x - currently in development) does not support this variant yet (we are working on it). 
@@ -443,8 +480,8 @@ Please note that you do not have to put the *corplist* subtree into the *config.
 
 
 <a name="plugin_getlang"></a>
-[getlang]
----------
+### [getlang]
+
 
 interface: **plugins.abstract.getlang.AbstractGetLang**
 type: **optional**
@@ -467,8 +504,8 @@ Optionally, a method to get a fallback language can be implemented. It is used i
 
 
 <a name="plugin_live_attributes"></a>
-[live_attributes]
------------------
+### [live_attributes]
+
 
 interface: **plugins.abstract.live_attributes.AbstractLiveAttributes**
 type: **optional**
@@ -505,8 +542,8 @@ following example:
 This allows user to select desired attributes when creating a query or a subcorpus in a more convenient way.
 
 <a name="plugin_conc_persistence"></a>
-[conc_persistence]
------------------
+### [conc_persistence]
+
 
 interface: **plugins.abstract.conc_persistence.AbstractConcPersistence**
 type: **required**
@@ -556,8 +593,8 @@ Stores current operation (defined in curr_data) into the database. If also prev_
 
 
 <a name="plugin_subc_restore"></a>
-[subc_restore]
---------------
+### [subc_restore]
+
 
 interface: **plugins.abstract.subc_restore.AbstractSubcRestore**
 type: **optional**
@@ -649,8 +686,8 @@ If nothing is found then None is returned.
 
 
 <a name="plugin_user_items"></a>
-[user_items]
-------------
+### [user_items]
+
 
 :warning: the API is fresh and is likely to change
 
@@ -724,8 +761,8 @@ This is used to extract information about currently used (sub)corpus/aligned cor
 
 
 <a name="plugin_taghelper"><a/>
-[taghelper]
------------
+### [taghelper]
+
 
 The *taghelper* plug-in provides a data-driven, interactive way how to create a PoS tag query. Please note that this works only with tag formats with fixed positions for defined categories (e.g.: part of speech = character 0, gender = character 1, case = character 2,...).
 
@@ -735,8 +772,8 @@ This plug-in is not currently stable in terms of its API. The current implementa
 
 
 <a name="plugin_menu_items"></a>
-[menu_items]
-------------
+### [menu_items]
+
 
 interface: **plugins.abstract.menu_items.AbstractMenuItems**
 type: **required**
