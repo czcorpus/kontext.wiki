@@ -6,13 +6,8 @@ In general, each page has its own JavaScript module counterpart which manages al
 ```js
 // this is how the first_form page is initialized
 require(['tpl/firstForm', 'conf'], function (firstForm, conf) {
-    conf.labelStdQuery = 'Std. Query';
-    conf.labelErrorQuery = 'Error Query';
-    conf.messages.too_long_condition = 'The selection condition you have specified is too long. Please create a subcorpus instead.';
-    conf.messages.cancel = 'Cancel';
-    conf.messages.open_the_subcorpus_form = 'Open the subcorpus form';
-    conf.messages.click_to_expand = 'Click to expand';
-    conf.messages.click_to_hide = 'Click to hide';
+    conf.somePageSpecificConf = 'foo';
+    conf.anotherConf = {...};
     firstForm.init(conf);
 });
 ```
