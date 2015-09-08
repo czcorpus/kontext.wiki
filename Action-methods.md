@@ -45,7 +45,7 @@ if and how to run the method.
 
 * **values**: False (default), True
 
-If *True* then KonText does not initialize corpus object (which is typically expected to be initialized).
+If *True* then KonText does not initialize corpus object which is typically expected to be initialized (*Bonito* hardcoded this behavior). Otherwise KonText will try to initialize the current corpus (based on URL args and session state), check for the access rights etc.
 
 <a name="annotation_return_type" href="#annotation_return_type">#</a> **return_type**
 
