@@ -23,14 +23,14 @@ Please do get in touch with us in case you are thinking about similar functional
 
   * motivation: to make the tag builder usable on wider range of tagsets, e.g. for the InterCorp or other foreign-language corpora
   * current status: tag builder requires a positional tagset where every combination of character & position is guaranteed to have the same meaning
-  * properties: to be discussed, as there is a trade-off between general usability of the tag-builder and work needed both in terms of programming and complex configuration during the deployment
+  * properties: to be discussed, as there is a trade-off between general usability of the tag-builder and work needed both in terms of programming and complex configuration during the deployment; optimal strategy for InterCorp as a conceptual foundation - mapping between language-specific tagsets and a mediating taxonomy (OLiA, Universal Dependencies)
 
 ### Support for syntactically annotated corpora
 
   * motivation: obvious
   * current status: no such functionality; large syntactically annotated corpora do exist, but in experimental version only
   * properties: on the interface level dependence trees only; KonText would create a complex CQL query based on a subtree the user has constructed and display the result as a dependency tree
-  * notice: functionality already implemented in KorAP
+  * notice: functionality already implemented in KorAP and PML-TQ
 
 ## User corpora and subcorpora
 
