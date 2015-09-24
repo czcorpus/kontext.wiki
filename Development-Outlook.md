@@ -23,7 +23,7 @@ Please do get in touch with us in case you are thinking about similar functional
 
   * motivation: to make the tag builder usable on wider range of tagsets, e.g. for the InterCorp or other foreign-language corpora
   * current status: tag builder requires a positional tagset where every combination of character & position is guaranteed to have the same meaning
-  * properties: to be discussed, as there is a trade-off between general usability of the tag-builder and work needed both in terms of programming and complex configuration during the deployment; optimal strategy for InterCorp as a conceptual foundation - mapping between language-specific tagsets and a mediating taxonomy (OLiA, Universal Dependencies)
+  * properties: to be discussed, as there is a trade-off between general usability of the tag-builder and work needed both in terms of programming and complex configuration during the deployment; conceptual foundation for InterCorp - mapping between language-specific tagsets and a mediating taxonomy (OLiA, Universal Dependencies) as an optimal strategy
 
 ### Support for syntactically annotated corpora
 
