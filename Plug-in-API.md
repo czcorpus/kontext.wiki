@@ -415,12 +415,13 @@ The *corparch* plug-in provides a way how to search and select corpora.
 <a name="corparch.get_list" href="#corparch.get_list">#</a> AbstractSearchableCorporaArchive.<b>get_list(user_allowed_corpora)</b>
 
 
-<a name="corparch.search" href="#corparch.search">#</a> AbstractSearchableCorporaArchive.<b>search(user_id, query, offset=0, limit=None, filter_dict=None)</b>
+<a name="corparch.search" href="#corparch.search">#</a> AbstractSearchableCorporaArchive.<b>search(plugin_api, user_id, query, offset=0, limit=None, filter_dict=None)</b>
 
 Returns a subset of corplist matching provided query.
 
 **arguments:**
 
+* plugin_api -- a controller.PluginApi instance
 * user_id -- a database ID of the user who triggered the search
 * query -- any search query the concrete plug-in implementation can understand
                  (KonText itself just passes it around).
