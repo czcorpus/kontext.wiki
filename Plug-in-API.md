@@ -33,6 +33,8 @@ Plug-in API
 By the term "Plug-in API" we understand a proxy object providing access to KonText's controller and
 related objects. This should prevent too tight coupling between plug-ins and controller.
 
+Please note that the **PluginApi object lifetime is delimited by a single request**. It means that there can be no permanent 1:1 relationship between plug-in object and *PluginApi* object. *PluginApi* objects are typically injected via plug-in's exposed methods used by the controller.
+
 <a name="plugin_api_cookies">#</a> PluginApi.<b>cookies</b> (property)
 
 Refers to the controller's KonTextCookie instance.
@@ -49,6 +51,10 @@ etc. The actual change is done after an action is processed.
 <a name="plugin_api_user_lang">#</a> PluginApi.<b>user_lang</b> (property)
 
 Contains current user's language (languge + region form - e.g. en_US, cs_CZ)
+
+<a name="plugin_api_user_is_anonymous">#</a>PluginApi.<b>user_is_anonymous</b> (property)
+
+A *bool* attribute telling whether the current user is anonymous or not.
 
 
 
