@@ -203,6 +203,14 @@ Example: let's say we have *syn2010* and *spec/syn2010* corpora where the latter
 
 Provides corpora identifiers user can access.
 
+<a name="auth.get_user_info" href="#auth.get_user_info">#</a> AbstractAuth.<b>get_user_info(user_id)</b>
+
+Provides a dictionary containing all the data about a user. Sensitive information like password hashes, recovery questions etc. are not expected/required to be present there.
+
+**returns** a dict *user_info_key => value*
+
+
+
 <a name="auth.validate_new_password" href="#auth.validate_new_password">#</a> AbstractAuth.<b>validate_new_password(password)</b>
 
 **returns** True if the password is OK else False
