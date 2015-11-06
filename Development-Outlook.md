@@ -1,3 +1,11 @@
+* [Overall appearance](#overall_appearance)
+* [Query construction](#query_construction)
+* [User corpora and subcorpora](#user_corpora_and_subc)
+* [Frequency data](#frequency_data)
+
+
+***
+
 
 This page briefly describes major features of KonText planned to be implemented in the distant future.
 
@@ -5,14 +13,14 @@ Important notice: the list is tentative and very likely to change.
 
 Please do get in touch with us in case you are thinking about similar functionality.
 
-## Overall appearance
+## Overall appearance <a name="overall_appearance"></a>
 
 ### Beginner mode
   * motivation: people new to corpus linguistics may feel confused by the full functionality of KonText, especially considering its planned enhancements
   * current status: expert mode only
   * properties: KonText would have two basic modes of operation: beginner and expert mode; its current appearance will serve as the expert mode, while the beginner mode will have to be created as its simplified version which should be designed with mobile devices in mind
 
-## Query construction
+## Query construction <a name="query_construction"></a>
 
 ### Intuitive graphical query construction (GQC)
   * motivation: enabling users with limited knowledge of CQL to use more sophisticated queries by means of an intuitive graphical widget (full CQL will not be supported, though)
@@ -38,7 +46,7 @@ An example of one GQC tool that includes an abstraction of morphology is impleme
     * however: PML-TQ is complex and can only handle small datasets (a few milion tokens). It cannot easily output concordances. KorAP is so far impossible to test. I (Pavel S.) asked authors, they say it is running, but I cannot get access.
     * We have started with *different, simplistic approach*, but it just may be good enough: http://ufal.mff.cuni.cz/lindat-kontext. This may be sufficient for simple queries. Ideally we would add *visualisation of the syntactic tree*. Again, the simplest solution would be just (SVG) pictures of the trees prepared ahead, e.g. by TrEd, and stored on the server.
 
-## User corpora and subcorpora
+## User corpora and subcorpora <a name="user_corpora_and_subc"></a>
 
 ### General mechanism for creation and management of (sub)corpora
   * motivation: user requests as well as easy administration of available (sub)corpora
@@ -56,7 +64,7 @@ An example of one GQC tool that includes an abstraction of morphology is impleme
   * properties: given the set of constraints and ratios, the module would select a suitable subset of documents (this is a computationally demanding task, but sufficient solution can presumably be found in real time)
   * dependencies: corpus sharing required for maximum usability
 
-## Frequency data
+## Frequency data <a name="frequency_data"></a>
 
 ### Statistical module
   * motivation: helping users with limited statistical background to make valid judgements
