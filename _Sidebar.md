@@ -7,4 +7,6 @@
   * [Plug-in API](Plug-in-API)
   * [React components](React-components)
   * [UI translation](UI-translation)
-* [Development Outlook](Development-Outlook)
+* Future
+  * [Development Outlook](Development-Outlook)
+  * [Upcoming release (0.8)](Upcoming-release)
