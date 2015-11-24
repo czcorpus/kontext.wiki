@@ -1,6 +1,7 @@
 * [Development and Customization](Development-and-customization)
-  * [Action methods](Action-methods)
+  * [Application configuration](Application-configuration)
   * [Custom Themes](Custom-themes)
+  * [Action methods](Action-methods)
   * [HTML templates](HTML-templates)
   * [KonText page logic](Page-logic)
   * [Plug-ins introduction](Plug-ins-introduction)
