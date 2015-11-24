@@ -74,7 +74,7 @@ An example of one GQC tool that includes an abstraction of morphology is impleme
 ### Multidimensional frequency distribution with visualisation
   * motivation: enabling two-(or more-)dimensional frequency distributions, e.g. for a combination of txtype and publication year OR education and genre
   * current status: one-dimensional frequency distributions only
-  * properties: structural attributes only; attractive visualisations; related with statistical module (contingency tables, correlations); possibly n dimensions
+  * properties: structural attributes only; attractive visualisations; related with statistical module (contingency tables, correlations); possibly n dimensions; inspiration e.g. [here](http://webpivottable.com/)
   * notice: Manatee API seems to provide basic support, but this is definitely worth checking
 
 ### Advanced collocational module(s)
