@@ -3,7 +3,9 @@ Notes for the upcoming release 0.8
 
 The 0.8 release is planned to follow soon after 0.7 but the transition is expected to be much easier than from 0.6 to 0.7. API changes will be negligible at worst and changes in configuration will be auto-upgradeable.
 
-## Asynchronous concordance calculation 
+## Asynchronous calculations
+
+(concordance, wordlist and collocations auxiliary data)
 
 * new alternative backend based on the [Celery](http://www.celeryproject.org/) project
   * it will finally detach the calculation from KonText's process tree
