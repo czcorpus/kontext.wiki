@@ -8,6 +8,7 @@ Plug-ins introduction
   * [Passing general data to the client-side](#server_side_notes__passing_general_data_to_the_client_side)
   * [Plug-in configuration](#server_side_notes__plugin_configuration)
   * [Exporting custom actions](#server_side_notes__exporting_custom_actions)
+  * [Exporting custom periodic tasks](#server_side_notes__exporting_custom_periodic_tasks)
 * [Client-side notes](#client_side_notes)
   * [Additional notes for the client-side](#client_side_notes__additional_notes_for_the_client_side)
 * [Code guidelines](#code_guidelines)
@@ -190,6 +191,23 @@ class MyPlugin(SomeKonTextAbstractPlugin):
         return {actions.user.User: [my_custom_action]}
 
 ```        
+
+<a name="server_side_notes__exporting_custom_periodic_tasks"></a>
+### Exporting custom periodic tasks
+
+```python
+class MyPlugin(SomeAbstractPlugin):
+    def export_tasks(self):
+        def foo():
+            return "foo"
+        def sum(a, b):
+            return a + b
+
+    return (export_tasks, sum)
+```
+
+:construction_worker: TODO
+
 
 <a name="client_side_notes"></a>
 Client-side notes
