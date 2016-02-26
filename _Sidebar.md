@@ -10,4 +10,4 @@
   * [UI translation](UI-translation)
 * Future
   * [Development Outlook](Development-Outlook)
-  * [Upcoming release (0.8)](Upcoming-release)
+  * [Upcoming release (0.8)](Upcoming-release-0.8)
