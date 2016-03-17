@@ -12,6 +12,7 @@ Internals
 
 ### General server-side issues
 
+* make KonText+Celery run in *json* mode (instead of *pickle*)
 * decide what to do with the 'legacy' vs. 'new' action methods in terms of argument mappings
 
 
