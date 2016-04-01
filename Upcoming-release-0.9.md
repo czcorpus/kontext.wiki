@@ -4,13 +4,18 @@ Upcoming release 0.9
 Internals
 ---------
 
+### End-user functions
+
+* allow creating a sub-corpus with respect to aligned languages for parallel corpora
+* add optional line numbers to the concordance view
+* enable renaming/dropping line-groups
+
 ### Server-side
 
 * get rid of concordance cache mapping files and replace them by application wide key-value storage (*db* plug-in)
 * make KonText+Celery run in *json* mode (instead of *pickle*)
 * implement a cache for frequency distribution pages to prevent repeated calculation of a (potentially large) dataset
 * implement an asynchronous alternative for creating a sub-corpus (Celery/multiprocessing-based)
-* allow creating a sub-corpus with respect to aligned languages for parallel corpora
 
 
 ### Client-side
