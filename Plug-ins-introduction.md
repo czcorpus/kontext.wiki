@@ -101,12 +101,10 @@ It should be noted that in case of KonText core plug-ins, a stateless solution (
 If your plug-in requires some data (besides the ones passed via defined interface methods) the plug-in may implement method *export*:
 
 ```python
-def export(self, plugin_api, user_id, lang):
+def export(self, plugin_api):
     """
     arguments:
     plugin_api -- a controller.PluginApi instance
-    user_id -- a database ID of a user
-    lang -- xx_YY (country and region)
     """
     return { '...JSON serializable data...'}
 ```
