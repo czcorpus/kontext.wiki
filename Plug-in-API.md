@@ -19,6 +19,7 @@ Plug-ins specification
       * [hierarchical_archive](#plugin_hierarchical_archive)
     * [db](#plugin_db)
     * [export](#plugin_export)
+    * [footer_bar](Plug-in-API---Footer-Bar)
     * [getlang](#plugin_getlang)
     * [live_attributes](#plugin_live_attributes)
     * [locking](#plugin_locking)
