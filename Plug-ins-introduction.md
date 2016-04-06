@@ -113,19 +113,23 @@ The optional *export* method is called by KonText after an action is processed. 
 to return a JSON-serializable data which are then passed to the current template's client-side
 model:
 
-```js
+```ts
 // within a page model
-require(['tpl/document', 'plugins/foo/init'], function (LayoutModel, fooPlugin) {
-    'use strict';
 
-    var lib = {};
+import LayoutModel = require('tpl/document');
+import fooPlugin = require('plugins/foo/init');
 
-    lib.init = function (conf) {
-        var layoutModel = new LayoutModel.LayoutModel(conf);
-        fooPlugin.init(layoutModel.getConf('pluginData')['fooPlugin']);
-    };
-    return lib;
-});
+export class MyPageModel {
+    private layoutModel:LayoutModel.PageModel;
+
+    constructor(layoutModel:LayoutModel.PageModel) {
+        this.layoutModel = layoutModel;
+    }
+
+    init(conf):void {
+        fooPlugin.init(this.layoutModel.getConf<any>('pluginData')['fooPlugin']);
+    }
+}
 ```
 
 <a name="server_side_notes__plugin_configuration"></a>
