@@ -215,9 +215,9 @@ class MyPlugin(SomeAbstractPlugin):
 Client-side notes
 -----------------
 
-While many plug-ins are server-only (i.e. implemented in Python running on server), there are exceptions where it is necessary to implement a client-side interfaces too. The client-side logic may just manipulate/analyze page's contents or it may generate most of the contents by itself (see e.g. the implementation of default corplist plugin - *defaultCorplist/init.ts* and *defaultCorplist/view.jsx*). In an extreme case KonText just passes data between server-side and client-side of the plug-in which means all the interpretation of the data is up to the plug-in. 
+Although some plug-ins are server-only (i.e. implemented in Python and running on server), there are many cases where it is necessary to implement a client-side functionalities too. The client-side logic may just manipulate/analyze page's contents or it may generate most of the content by itself (see e.g. the implementation of default *corparch* plugin - *public/files/js/plugins/defaultCorparch/**). In an extreme case, KonText just passes data between server-side and client-side of the plug-in and does not know anything about it. 
 
-These are required properties of a client-side module:
+These are the required properties of a client-side module:
 
 1. source code must reside in its own directory within the *plugins* directory
   * a name of the directory must be specified in config.xml as *js_module* element.
@@ -226,7 +226,7 @@ These are required properties of a client-side module:
 
 ### Plug-in name remapping
 
-:exclamation: Please note that no matter how you name your plug-in directory modules will be always referred via plugin general name. E.g. if you implement your own implementation of the *corparch* plugin and install it in *public/files/js/plugins/mySuperCoolPlugIn* KonText will still be expecting you to use *corparch* identifier:
+:exclamation: Please note that no matter how you name your plug-in directory, modules will be always referred via plugin general name. E.g. if you implement your own implementation of the *corparch* plugin and install it in *public/files/js/plugins/mySuperCoolPlugIn* KonText will still be expecting you to use *corparch* identifier:
 
 ```js
 define(['plugins/corparch/init'], function (plugin) {
@@ -239,17 +239,21 @@ define(['plugins/corparch/init'], function (plugin) {
 ### Additional notes for the client-side
 
 * Available 3rd party libraries include:
-	* [React](https://facebook.github.io/react/)
-	* [RSVP](https://github.com/tildeio/rsvp.js/)
+        * [D3.js](https://d3js.org/)
+        * [Immutable.js](https://facebook.github.io/immutable-js/)
 	* [jQuery](http://jquery.com/)
 	* [jQuery-cookies](https://github.com/carhartl/jquery-cookie) (a jQuery plug-in)
+	* [React](https://facebook.github.io/react/)
+	* [RSVP](https://github.com/tildeio/rsvp.js/)
 	* [Soundmanager2](http://www.schillmania.com/projects/soundmanager2/)
-	* [Typeahead + Bloodhound](http://twitter.github.io/typeahead.js/)
+	* [Typeahead + Bloodhound](http://twitter.github.io/typeahead.js/) (deprecated; no new code should rely on this)
 	* [virtual-keyboard](http://www.greywyvern.com/code/javascript/keyboard).
 * JavaScript code related to a concrete page can be found in *public/files/js/tpl/page_name*.
 * Plug-ins are located in *public/files/js/plugins/pluginNameCamelCase*
 * New client-side libraries and plug-ins can be written in [TypeScript](http://www.typescriptlang.org/) - KonText's Gruntfile takes care of TypeScript compilation automatically
-* Currently there is no solution how to add a CSS file to a plug-in but you can use your custom [theme](/czcorpus/kontext/wiki/Custom-themes) to configure plug-in's visuals.
+* User interface components should be implemented in React using [Flux pattern](https://facebook.github.io/flux/)
+* Plug-in's custom CSS should be located inside plug-in's directory; Grunt script will merge it automatically to the main CSS file
+* Any custom 3rd party JavaScript files should be also in plug-in's directory
 
 
 <a name="code_guidelines"></a>
