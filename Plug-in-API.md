@@ -2,6 +2,14 @@ Plug-ins specification
 ======================
 
 * [Plug-in API](#plugin_api)
+    * [cookies](#plugin_api_cookies)
+    * [session](#plugin_api_session)
+    * [refresh_session_id](#plugin_api_refresh_session_id)
+    * [user_lang](#plugin_api_user_lang)
+    * [user_id](#plugin_api_user_id)
+    * [user_is_anonymous](#plugin_api_user_is_anonymous)
+    * [current_corpus](#plugin_api_current_corpus)
+    * [text_types](#plugin_api_text_types)
 * Plug-in objects interfaces
     * [application_bar](#plugin_application_bar)
     * [auth](#plugin_auth)
@@ -52,10 +60,22 @@ etc. The actual change is done after an action is processed.
 
 Contains current user's language (languge + region form - e.g. en_US, cs_CZ)
 
+<a name="plugin_api_user_id">#</a>PluginApi.<b>user_id</b> (property)
+
+Contains a database ID of the current user
+
 <a name="plugin_api_user_is_anonymous">#</a>PluginApi.<b>user_is_anonymous</b> (property)
 
 A *bool* attribute telling whether the current user is anonymous or not.
 
+<a name="plugin_api_current_corpus">#</a>PluginApi.<b>current_corpus</b> (property)
+
+Contains the current corpus (= *manatee.Corpus*) instance
+
+<a name="plugin_api_text_types">#</a>PluginApi.<b>text_types</b> (property)
+
+Contains all the text types (= structural attributes and their respective values) for
+the current corpus.
 
 
 <a name="plugin_objects_interfaces"></a>
