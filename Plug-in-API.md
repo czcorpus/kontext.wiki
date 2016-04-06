@@ -25,7 +25,7 @@ Plug-ins specification
     * [locking](#plugin_locking)
     * [menu_items](#plugin_menu_items)
     * [query_storage](#plugin_query_storage)
-    * [sessions](#plugin_sessions)
+    * [sessions](Plug-in-API---Sessions)
     * [settings_storage](#plugin_settings_storage)
     * [subc_restore](#plugin_subc_restore)
     * [taghelper](#plugin_taghelper)
@@ -81,31 +81,6 @@ the current corpus.
 <a name="plugin_objects_interfaces"></a>
 Plug-in objects interfaces
 --------------------------
-
-<a name="plugin_settings_storage"></a>
-### [settings_storage]
-
-
-* type: **required**
-* interface: **plugins.abstract.settings_storage.AbstractSettingsStorage**
-* client-side code: **-**
-* purpose: user settings persistence
-
-This plug-in allows users to store their application settings (e.g. concordance view options).
-
-<a name="settings_storage.save" href="#settings_storage.save">#</a> AbstractSettingsStorage.<b>save(user_id, data)</b>
-
-Saves user settings.
-
-**arguments:**
-
-* user_id -- database user id
-* data -- a JSON-serializable *dict*
-
-<a name="settings_storage.load" href="#settings_storage.load">#</a> AbstractSettingsStorage.<b>load(user_id, current_settings=None)</b>
-
-Loads user data from storage.
-    
 
 <a name="plugin_locking"></a>
 ### [locking]
