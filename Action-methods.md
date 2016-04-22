@@ -78,19 +78,20 @@ This value marks old-style (bonito2 adopted) actions methods. While new style me
 Please note that in both cases, *self.args* always contains mapped "core" attributes.
 
 ```python
-@exposed(legacy=True)
-def foo(my_arg1='', my_arg2=0):
-  out = dict(
-    msg='Legacy method maps URL/form args to method arguments, my_arg1: %s, my_arg2: %s' % (my_arg1, my_arg2),
-    msg2='*self.args* is ready. See the current corp: %s' % self.args.corpname
-  )
+class MyActionClass(Kontext):
+  @exposed(self, legacy=True)
+  def foo(my_arg1='', my_arg2=0):
+    out = dict(
+      msg='Legacy action maps URL/form args to method args, my_arg1: %s' % (my_arg1,),
+      msg2='*self.args* is ready. See the current corp: %s' % self.args.corpname
+    )
 
-@exposed()
-def bar(request):
-  out = dict(
-    msg='New style method uses *request* object to access form and URL args, my_arg1: %s' % request.args['my_arg1'],
-    msg2='But *self.args* is available too. See the current corp: %s' % self.args.corpname
-  )
+  @exposed()
+  def bar(self, request):
+    out = dict(
+      msg='New style action uses *request* object to access form and URL args, my_arg1: %s' % request.args['my_arg1'],
+      msg2='But *self.args* is available too. See the current corp: %s' % self.args.corpname
+    )
 ```
 
 ### Examples
