@@ -8,7 +8,6 @@ Action methods
   * [http_method](#annotation_http_method)
   * [template](#annotation_template)
   * [legacy](#annotation_legacy)      
-  * [argmappings](#annotation_argmappings)
 
 Action methods are controller's (= **kontext.Kontext** class) methods mapped to HTTP requests. Currently there is no configurable/dynamic routing which means the mapping is partially hardcoded in **public/app.py**.
 
@@ -74,64 +73,25 @@ def sortx(request):
 
 * **values**: False (default), True
 
-This value marks old-style (bonito2 adopted) actions methods. While new style methods use *request* as their first argument with optional argument mapping helpers (see [argmappings](#annotation_argmappings)) legacy methods use directly mapped (form/URL -> method args) arguments and controller's *args* (bonito-open maps these directly to *self*) attribute as a source of passed parameters.
+This value marks old-style (bonito2 adopted) actions methods. While new style methods use *request* as their first argument, legacy methods use directly mapped (form/URL -> method args) arguments with types guessed from the default values of method args.
 
-<a name="annotation_argmappings" href="#annotation_argmappings">#</a> **argmappings**
-
-* **values**: [a tuple of classes]
-
-This was motivated by an attempt to move global-like HTTP-mapped attributes from the controller to some separated namespace. In *bonito2*/*bonito-open* all these attributes (there are tens of them) are thrown into a single pile and nobody actually knows where and when they are actually needed.
-
-On the other side, there are cases when several methods (this happens typically in the **actions.concordance** package) share same arguments, pass them around, export them to templates etc. In such case it is quite error-prone to handle them individually and manually.
-
-KonText defines a package **argmappings** which contains several classes with reusable attributes sets. These sets match several typical repeated tasks (e.g. preserving a concordance, handling kwic detail,...). Argument mapping objects are not implicit - an action method must declare its interest in accessing (some of) them. KonText injects required mappings as arguments of the action:
+Please note that in both cases, *self.args* always contains mapped "core" attributes.
 
 ```python
-@exposed(argmappings=(ConcArgsMapping,))  # here we define argument mapping we want to work with
-def foo(self, request, conc_args):  # and here we can expect a positional argument to be injected
-  out = {}
-  # do some stuff, update out
-  # ...
-  # pass current concordance keys and values to the template
-  corpus_id = conc_args.corpname
-  # ...
-  aligned_corpora = conc_args.getlist('sel_aligned')
-  # ...
-  return out
+@exposed(legacy=True)
+def foo(my_arg1='', my_arg2=0):
+  out = dict(
+    msg='Legacy method maps URL/form args to method arguments, my_arg1: %s, my_arg2: %s' % (my_arg1, my_arg2),
+    msg2='*self.args* is ready. See the current corp: %s' % self.args.corpname
+  )
+
+@exposed()
+def bar(request):
+  out = dict(
+    msg='New style method uses *request* object to access form and URL args, my_arg1: %s' % request.args['my_arg1'],
+    msg2='But *self.args* is available too. See the current corp: %s' % self.args.corpname
+  )
 ```
-
-*KonText* also automatically updates template data using all requested argument mappings:
-
-```python
-class MyArgMapping(object):
-  foo = Parameter('default_value')
-  bar = Parameter([])
-
-# ... in action controller:
-@exposed(argmappings=(MyArgMapping,))
-def my_action(self, request, my_args):
-  # do some stuff
-```
-
-```html
-<p>Foo is $foo</p>
-<p>Bar is $bar</p>
-```
-
-In fact, argument mapping object can be accessed even if a method does not declare its interest via the **argmapping** key. But in such case it recieves just a freshly created instance without values mapped from HTTP request (*argmapping.AttrMappingInfoProxy*):
-
-```python
-@exposed
-def bar(self):
-  # argmapping can be obtained even if the method does not register it
-  # but the values will be empty/default ones
-  argmapping = self.get_args_mapping(ConcArgsMapping)
-  x = argmapping.attr_allpos # x is now 'kw' which is the default value
-  # you can also fetch just keys:
-  keys = self.get_args_mapping_keys(ConcArgsMapping)
-```
-
-
 
 ### Examples
 
