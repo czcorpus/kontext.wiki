@@ -1,4 +1,4 @@
-# [corparch]
+# [Plug-ins](Plug-in-API#kontext_extensions_modifications) / [corparch]
 
 
 interface: **plugins.abstract.corpora.AbstractSearchableCorporaArchive**
