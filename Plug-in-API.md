@@ -94,8 +94,3 @@ Contains the current corpus (= *manatee.Corpus*) instance
 Contains all the text types (= structural attributes and their respective values) for
 the current corpus.
 
-
-<a name="plugin_objects_interfaces"></a>
-Plug-in objects interfaces
---------------------------
-
