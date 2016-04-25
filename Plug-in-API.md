@@ -23,7 +23,7 @@ Plug-ins specification
     * [export](Plug-in-API---Export)
     * [footer_bar](Plug-in-API---Footer-Bar)
     * [getlang](Plug-in-API---Get-Language)
-    * [live_attributes](#plugin_live_attributes)
+    * [live_attributes](Plug-in-API---Live-Attributes)
     * [locking](Plug-in-API---Locking)
     * [menu_items](#plugin_menu_items)
     * [query_storage](#plugin_query_storage)
@@ -100,15 +100,6 @@ Plug-in objects interfaces
 --------------------------
 
 
-<a name="plugin_live_attributes"></a>
-### [live_attributes]
-
-
-interface: **plugins.abstract.live_attributes.AbstractLiveAttributes**
-type: **optional**
-client-side code: **yes**
-
-:exclamation: currently in development :exclamation:
 <a name="plugin_conc_persistence"></a>
 ### [conc_persistence]
 
