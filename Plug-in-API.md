@@ -25,7 +25,7 @@ Plug-ins specification
     * [getlang](Plug-in-API---Get-Language)
     * [live_attributes](Plug-in-API---Live-Attributes)
     * [locking](Plug-in-API---Locking)
-    * [menu_items](#plugin_menu_items)
+    * [menu_items](Plug-in-API---Menu-Items)
     * [query_storage](#plugin_query_storage)
     * [sessions](Plug-in-API---Sessions)
     * [settings_storage](Plug-in-API---Settings-Storage)
@@ -358,23 +358,3 @@ The *taghelper* plug-in provides a data-driven, interactive way how to create a 
 This plug-in is not currently stable in terms of its API. The current implementation is customized to fit needs of Czech National Corpus.
 
 
-<a name="plugin_menu_items"></a>
-### [menu_items]
-
-
-interface: **plugins.abstract.menu_items.AbstractMenuItems**
-type: **required**
-
-<a name="menu_items.get_items" href="#menu_items.get_items">#</a> AbstractMenuItems.<b>get_items(menu_section, lang)</b>
- 
-
-Returns custom menu items which will be appended to the existing ones. The method should never raise an exception when asked for non-existing undefined sections.
-
-**arguments:**
-
-* menu_section -- an identifier of a section (see main_menu module in lib)
-* lang -- a language+country (e.g. 'en_US') or language (eng. 'cs') code
-
-**returns:**
-
-* a list/tuple of  *plugin.abstract.menu_items.MenuItem*  instances
