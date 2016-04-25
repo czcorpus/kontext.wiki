@@ -1,4 +1,4 @@
-# [auth]
+# [Plug-ins](Plug-in-API#kontext_extensions_modifications) / [auth]
 
 
 * type: **required**
@@ -18,7 +18,7 @@
 <a name="auth.is_administrator" href="#auth.is_administrator">#</a> AbstractAuth.<b>is_administrator(user_id)</b>
 
 **arguments**:
- * user_id -- user database ID
+ * *user_id* -- user database ID
     
 **returns** True if the current user has administrator's privileges else False.
 
@@ -89,7 +89,7 @@ Returns a URL of the *logout* action (because in general, it may be outside the 
 
 **arguments**:
  
- * plugin_api -- a *controller.PluginApi* instance
+ * *plugin_api* -- a *controller.PluginApi* instance
     
 KonText calls this method (if it is provided by your plug-in) during session initialization. If an external service responds that remote session ticket is invalid (= outdated, incorrect), method *revalidate* should change user's session data to an "anonymous user".
 
