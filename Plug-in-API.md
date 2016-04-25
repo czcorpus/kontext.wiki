@@ -22,7 +22,7 @@ Plug-ins specification
     * [db](Plug-in-API---DB)
     * [export](Plug-in-API---Export)
     * [footer_bar](Plug-in-API---Footer-Bar)
-    * [getlang](#plugin_getlang)
+    * [getlang](Plug-in-API---Get-Language)
     * [live_attributes](#plugin_live_attributes)
     * [locking](Plug-in-API---Locking)
     * [menu_items](#plugin_menu_items)
@@ -98,30 +98,6 @@ the current corpus.
 <a name="plugin_objects_interfaces"></a>
 Plug-in objects interfaces
 --------------------------
-
-
-<a name="plugin_getlang"></a>
-### [getlang]
-
-
-interface: **plugins.abstract.getlang.AbstractGetLang**
-type: **optional**
-client-side: **-**
-
-This optional plug-in allows you to implement your own way how to detect user's language settings. By default,
-KonText tries to detect the language from browser settings (*Accept-Language*) and offers also a UI element to switch languages manually. But you may require a different way how to to this (e.g. by detecting the language from IP address or from an API of some information system KonText will be part of).
-
-
-<a name="getlang.fetch_current_language" href="#getlang.fetch_current_language">#</a> AbstractGetLang.<b>fetch_current_language(source)</b>
-
-**arguments:**
-
-* source -- a *Cookie.BaseCookie* compatible object
-
-
-<a name="getlang.get_fallback_language" href="#getlang.get_fallback_language">#</a> AbstractGetLang.<b>get_fallback_language()</b>
-
-Optionally, a method to get a fallback language can be implemented. It is used in case your "other application" (or central authority via *application_bar*) sets some language your version of KonText does not support.
 
 
 <a name="plugin_live_attributes"></a>
