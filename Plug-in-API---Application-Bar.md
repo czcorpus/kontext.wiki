@@ -1,4 +1,4 @@
-# [application_bar]
+# [Plug-ins](Plug-in-API#kontext_extensions_modifications)[application_bar]
 
 * type: **optional**
 * interface: **plugins.abstract.appbar.AbstractApplicationBar**
