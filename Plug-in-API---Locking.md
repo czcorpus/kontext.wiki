@@ -7,7 +7,7 @@
 
 This plug-in is used to access resources exclusively - currently only as a service for [conc_cache](#plugin_conc_cache). Please note that the implementation of a correct locking mechanism can be quite tricky. If you are not sure about locking issues and plan to use KonText in a high load environment we recommend you to stick with the *redis_locking* implementation.
 
-:exclamation: Please note that the only plug-in using *locking* is *default_conc_cache*. Starting from the version *0.9* KonText offers an alternative caching solution *redis_conc_cache* which does NOT need *locking* plug-in. In such cache you can make the plug-in configuration empty:
+:exclamation: Please note that the only plug-in using *locking* is *default_conc_cache*. Starting from the version *0.9*, KonText offers an alternative caching solution *redis_conc_cache* which does NOT need *locking* plug-in. In such cache you can make the plug-in configuration empty:
 
 ```xml
 <plugins>
