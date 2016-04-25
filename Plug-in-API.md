@@ -30,7 +30,7 @@ Plug-ins specification
     * [sessions](Plug-in-API---Sessions)
     * [settings_storage](Plug-in-API---Settings-Storage)
     * [subc_restore](#plugin_subc_restore)
-    * [taghelper](Plugin-in-API---Tag-Helper)
+    * [taghelper](Plug-in-API---Tag-Helper)
     * [user_items](#plugin_user_items)
 
 
