@@ -1,4 +1,4 @@
-# [conc_cache]
+# [Plug-ins](Plug-in-API#kontext_extensions_modifications) / [conc_cache]
 
 * type: **required**
 * interface: **plugins.abstract.conc_cache.AbstractConcCache**
