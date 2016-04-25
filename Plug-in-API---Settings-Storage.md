@@ -1,4 +1,4 @@
-# [settings_storage]
+# [Plug-ins](Plug-in-API#kontext_extensions_modifications) / [settings_storage]
 
 
 * type: **required**
