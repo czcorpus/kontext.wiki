@@ -2,9 +2,12 @@ Plug-ins specification
 ======================
 
 * [Plug-in API](#plugin_api)
+    * [set_shared()](#plugin_api_set_shared)
+    * [get_shared()](#plugin_api_get_shared)
+    * [redirect()](#plugin_api_redirect)
     * [cookies](#plugin_api_cookies)
     * [session](#plugin_api_session)
-    * [refresh_session_id](#plugin_api_refresh_session_id)
+    * [refresh_session_id()](#plugin_api_refresh_session_id)
     * [user_lang](#plugin_api_user_lang)
     * [user_id](#plugin_api_user_id)
     * [user_is_anonymous](#plugin_api_user_is_anonymous)
@@ -41,6 +44,21 @@ By the term "Plug-in API" we understand a proxy object providing access to KonTe
 related objects. This should prevent too tight coupling between plug-ins and controller.
 
 Please note that the **PluginApi object lifetime is delimited by a single request**. It means that there can be no permanent 1:1 relationship between plug-in object and *PluginApi* object. *PluginApi* objects are typically injected via plug-in's exposed methods used by the controller.
+
+<a name="plugin_api_set_shared">#</a> PluginApi.<b>set_shared(key, value)</b>
+
+Puts a data item into a request-scope shared storage. This actually presents the only way how a plug-in can 
+pass data to other plug-in within a request scope (remember - plug-ins' instances themselves are global).
+Example: *ucnk_remote_auth3* loads a response from authentication service where the response contains not only user's credentials but also an HTML snippet to be displayed on pages. But the HTML handling task is actually performed by *ucnk_toolbar3* plug-in. To prevent it from calling the API for the second time, *auth* plugin stores the HTML into the shared space and makes it available for *application_bar* plug-in.
+
+<a name="plugin_api_get_shared">#</a> PluginApi.<b>get_shared(key)</b>
+
+Gets data from a request-scope shared storage. See *set_shared* for more details.
+
+<a name="plugin_api_redirect">#</a> PluginApi.<b>redirect(url, code=303)</b>
+
+Adds a request for redirect. Please note that calling this method will not make KonText
+stop processing current action.
 
 <a name="plugin_api_cookies">#</a> PluginApi.<b>cookies</b> (property)
 
@@ -82,7 +100,6 @@ Plug-in objects interfaces
 --------------------------
 
 
-
 <a name="plugin_getlang"></a>
 ### [getlang]
 
@@ -91,9 +108,9 @@ interface: **plugins.abstract.getlang.AbstractGetLang**
 type: **optional**
 client-side: **-**
 
+This optional plug-in allows you to implement your own way how to detect user's language settings. By default,
+KonText tries to detect the language from browser settings (*Accept-Language*) and offers also a UI element to switch languages manually. But you may require a different way how to to this (e.g. by detecting the language from IP address or from an API of some information system KonText will be part of).
 
-
-This optional plug-in allows you to obtain language settings set by some other application (i.e. you want to have a shared toolbar with centralized authentication and user interface settings).
 
 <a name="getlang.fetch_current_language" href="#getlang.fetch_current_language">#</a> AbstractGetLang.<b>fetch_current_language(source)</b>
 
