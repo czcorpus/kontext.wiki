@@ -17,7 +17,7 @@ Plug-ins specification
     * [application_bar](Plug-in-API---Application-Bar)
     * [auth](Plug-in-API---Auth)
     * [conc_cache](Plug-in-API---Concordance-Cache)
-    * [conc_persistence](#plugin_conc_persistence) 
+    * [conc_persistence](Plug-in-API--Concordance-Persistence) 
     * [corparch](Plug-in-API---Corpora-Archive)
     * [db](Plug-in-API---DB)
     * [export](Plug-in-API---Export)
@@ -133,35 +133,6 @@ type: **optional**
 client-side code: **yes**
 
 :exclamation: currently in development :exclamation:
-
-This is an optional plug-in allowing to obtain all the attribute values according to some attribute subset selection.
-
-Let's say you have the following structural element defined in your corpus::
-
-```xml
-<doc translated="[true|false]" author="[name of the author]" type="[poetry|fiction]">
-```
-
-Let's also assume you have no translated fiction works in your corpus and you pass a query:
-
-```json
-{"doc.type": "fiction"}
-```
-
-The plug-in should return valid values of all other attributes as found in structural elements
-where *doc.type == 'fiction'* (your passed values should be included too). Your answer may look like the
-following example:
-
-```json
-{
-    "doc.type": ["fiction"],
-    "doc.translated": ["false"],
-    "doc.author": ["Isaac Asimov", ..., "Émile Zola"]
-}
-```
-
-This allows user to select desired attributes when creating a query or a subcorpus in a more convenient way.
-
 <a name="plugin_conc_persistence"></a>
 ### [conc_persistence]
 
@@ -213,6 +184,35 @@ Stores current operation (defined in curr_data) into the database. If also prev_
 * new operation ID if a new record is created or current ID if no new operation is defined
 
 
+This is an optional plug-in allowing to obtain all the attribute values according to some attribute subset selection.
+
+Let's say you have the following structural element defined in your corpus::
+
+```xml
+<doc translated="[true|false]" author="[name of the author]" type="[poetry|fiction]">
+```
+
+Let's also assume you have no translated fiction works in your corpus and you pass a query:
+
+```json
+{"doc.type": "fiction"}
+```
+
+The plug-in should return valid values of all other attributes as found in structural elements
+where *doc.type == 'fiction'* (your passed values should be included too). Your answer may look like the
+following example:
+
+```json
+{
+    "doc.type": ["fiction"],
+    "doc.translated": ["false"],
+    "doc.author": ["Isaac Asimov", ..., "Émile Zola"]
+}
+```
+
+This allows user to select desired attributes when creating a query or a subcorpus in a more convenient way.
+
+
 <a name="plugin_subc_restore"></a>
 ### [subc_restore]
 
@@ -250,7 +250,6 @@ Removes a query from archive
 * user_id -- int, ID of a user
 * corpname -- a name of a corpus
 * subcname -- a name of a subcorpus
-
 
 
 <a name="subc_restore.list_queries" href="#subc_restore.list_queries">#</a> AbstractSubcRestore.<b>list_queries(user_id, from_idx, to_idx)</b>
