@@ -60,11 +60,11 @@ Gets data from a request-scope shared storage. See *set_shared* for more details
 Adds a request for redirect. Please note that calling this method will not make KonText
 stop processing current action.
 
-<a name="plugin_api_cookies">#</a> PluginApi.<b>cookies</b> (property)
+<a name="plugin_api_cookies">#</a> PluginApi.<b>cookies</b> (@property)
 
 Refers to the controller's KonTextCookie instance.
 
-<a name="plugin_api_session">#</a> PluginApi.<b>session</b> (property)
+<a name="plugin_api_session">#</a> PluginApi.<b>session</b> (@property)
 
 Refers to the "session" object (see [Werkzeug sessions](http://werkzeug.pocoo.org/docs/0.10/contrib/sessions/)).
 
@@ -73,23 +73,23 @@ Refers to the "session" object (see [Werkzeug sessions](http://werkzeug.pocoo.or
 Registers a request to change session_id. This is typically done once a user changes status (logged-in/logged-out) 
 etc. The actual change is done after an action is processed.
 
-<a name="plugin_api_user_lang">#</a> PluginApi.<b>user_lang</b> (property)
+<a name="plugin_api_user_lang">#</a> PluginApi.<b>user_lang</b> (@property)
 
 Contains current user's language (languge + region form - e.g. en_US, cs_CZ)
 
-<a name="plugin_api_user_id">#</a>PluginApi.<b>user_id</b> (property)
+<a name="plugin_api_user_id">#</a>PluginApi.<b>user_id</b> (@property)
 
 Contains a database ID of the current user
 
-<a name="plugin_api_user_is_anonymous">#</a>PluginApi.<b>user_is_anonymous</b> (property)
+<a name="plugin_api_user_is_anonymous">#</a>PluginApi.<b>user_is_anonymous</b> (@property)
 
 A *bool* attribute telling whether the current user is anonymous or not.
 
-<a name="plugin_api_current_corpus">#</a>PluginApi.<b>current_corpus</b> (property)
+<a name="plugin_api_current_corpus">#</a>PluginApi.<b>current_corpus</b> (@property)
 
 Contains the current corpus (= *manatee.Corpus*) instance
-#plugin_taghelper
-<a name="plugin_api_text_types">#</a>PluginApi.<b>text_types</b> (property)
+
+<a name="plugin_api_text_types">#</a>PluginApi.<b>text_types</b> (@property)
 
 Contains all the text types (= structural attributes and their respective values) for
 the current corpus.
