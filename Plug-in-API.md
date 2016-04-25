@@ -13,7 +13,7 @@ Plug-ins specification
     * [user_is_anonymous](#plugin_api_user_is_anonymous)
     * [current_corpus](#plugin_api_current_corpus)
     * [text_types](#plugin_api_text_types)
-* Plug-in objects interfaces (KonText extensions/modifications)
+* Plug-in objects interfaces (KonText extensions/modifications) <a name="plugin_objects_interfaces"></a>
     * [application_bar](Plug-in-API---Application-Bar)
     * [auth](Plug-in-API---Auth)
     * [conc_cache](Plug-in-API---Concordance-Cache)
