@@ -30,7 +30,7 @@ Plug-ins specification
     * [sessions](Plug-in-API---Sessions)
     * [settings_storage](Plug-in-API---Settings-Storage)
     * [subc_restore](#plugin_subc_restore)
-    * [taghelper](#plugin_taghelper)
+    * [taghelper](Plugin-in-API---Tag-Helper)
     * [user_items](#plugin_user_items)
 
 
@@ -88,7 +88,7 @@ A *bool* attribute telling whether the current user is anonymous or not.
 <a name="plugin_api_current_corpus">#</a>PluginApi.<b>current_corpus</b> (property)
 
 Contains the current corpus (= *manatee.Corpus*) instance
-
+#plugin_taghelper
 <a name="plugin_api_text_types">#</a>PluginApi.<b>text_types</b> (property)
 
 Contains all the text types (= structural attributes and their respective values) for
@@ -266,16 +266,3 @@ This is used to extract information about currently used (sub)corpus/aligned cor
 **returns:**
 
 * a string identifier of guessed object type
-
-
-<a name="plugin_taghelper"><a/>
-### [taghelper]
-
-
-The *taghelper* plug-in provides a data-driven, interactive way how to create a PoS tag query. Please note that this works only with tag formats with fixed positions for defined categories (e.g.: part of speech = character 0, gender = character 1, case = character 2,...).
-
-:warning:
-
-This plug-in is not currently stable in terms of its API. The current implementation is customized to fit needs of Czech National Corpus.
-
-
