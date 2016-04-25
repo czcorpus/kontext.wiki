@@ -1,0 +1,1 @@
+# Plug-in API object (kontext.PluginApi)
