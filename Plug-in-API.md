@@ -17,7 +17,7 @@ Plug-ins specification
     * [application_bar](Plug-in-API---Application-Bar)
     * [auth](Plug-in-API---Auth)
     * [conc_cache](Plug-in-API---Concordance-Cache)
-    * [conc_persistence](Plug-in-API--Concordance-Persistence) 
+    * [conc_persistence](Plug-in-API---Concordance-Persistence) 
     * [corparch](Plug-in-API---Corpora-Archive)
     * [db](Plug-in-API---DB)
     * [export](Plug-in-API---Export)
