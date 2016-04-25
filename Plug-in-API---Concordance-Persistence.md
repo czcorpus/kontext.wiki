@@ -1,4 +1,4 @@
-# [conc_persistence]
+# [Plug-ins](Plug-in-API#kontext_extensions_modifications) / [conc_persistence]
 
 interface: **plugins.abstract.conc_persistence.AbstractConcPersistence**
 type: **required**
