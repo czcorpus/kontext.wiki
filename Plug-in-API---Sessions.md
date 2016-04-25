@@ -1,4 +1,4 @@
-# [sessions]
+# [Plug-ins](Plug-in-API#kontext_extensions_modifications) / [sessions]
 
 * type: **required**
 * interfaces: 
