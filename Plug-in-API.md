@@ -1,96 +1,49 @@
 Plug-ins specification
 ======================
 
-* [Plug-in API](#plugin_api)
-    * [set_shared()](#plugin_api_set_shared)
-    * [get_shared()](#plugin_api_get_shared)
-    * [redirect()](#plugin_api_redirect)
-    * [cookies](#plugin_api_cookies)
-    * [session](#plugin_api_session)
-    * [refresh_session_id()](#plugin_api_refresh_session_id)
-    * [user_lang](#plugin_api_user_lang)
-    * [user_id](#plugin_api_user_id)
-    * [user_is_anonymous](#plugin_api_user_is_anonymous)
-    * [current_corpus](#plugin_api_current_corpus)
-    * [text_types](#plugin_api_text_types)
-* <a name="kontext_extensions_modifications"></a>KonText extensions/modifications (Plug-in objects interfaces)
-    * [application_bar](Plug-in-API---Application-Bar)
-    * [auth](Plug-in-API---Auth)
-    * [conc_cache](Plug-in-API---Concordance-Cache)
-    * [conc_persistence](Plug-in-API---Concordance-Persistence) 
-    * [corparch](Plug-in-API---Corpora-Archive)
-    * [db](Plug-in-API---DB)
-    * [export](Plug-in-API---Export)
-    * [footer_bar](Plug-in-API---Footer-Bar)
-    * [getlang](Plug-in-API---Get-Language)
-    * [live_attributes](Plug-in-API---Live-Attributes)
-    * [locking](Plug-in-API---Locking)
-    * [menu_items](Plug-in-API---Menu-Items)
-    * [query_storage](#plugin_query_storage)
-    * [sessions](Plug-in-API---Sessions)
-    * [settings_storage](Plug-in-API---Settings-Storage)
-    * [subc_restore](Plug-in-API---Subcorpus-Restore)
-    * [taghelper](Plug-in-API---Tag-Helper)
-    * [user_items](Plug-in-API---User-Items)
-
-
 <a name="plugin_api"></a>
 Plug-in API
 -----------
 
+When talking about plug-ins, KonText documentation and source code uses two similar terms which must be clarified first:
+
+* **Plug-in API** is a proxy object providing access to KonText's controller and related objects. This prevents too tight coupling between plug-ins and controller. I.e. it is a service plug-ins may use to access KonText general functions.
+* **Plug-in interface** is an interface of a specific plug-in type (*sessions*, *db*, *taghelper*,...). This is important for developers of alternative solutions to existing KonText plug-ins.
+
 ![Plug-in vs. controller](https://github.com/czcorpus/kontext/wiki/images/plugin-struct.png)
 
-By the term "Plug-in API" we understand a proxy object providing access to KonText's controller and
-related objects. This should prevent too tight coupling between plug-ins and controller.
+### Plug-in API (kontext.PluginApi class)
 
-Please note that the **PluginApi object lifetime is delimited by a single request**. It means that there can be no permanent 1:1 relationship between plug-in object and *PluginApi* object. *PluginApi* objects are typically injected via plug-in's exposed methods used by the controller.
+  * [set_shared()](Plug-in-API-Object#plugin_api_set_shared)
+  * [get_shared()](Plug-in-API-Object#plugin_api_get_shared)
+  * [redirect()](Plug-in-API-Object#plugin_api_redirect)
+  * [cookies](Plug-in-API-Object#plugin_api_cookies)
+  * [session](Plug-in-API-Object#plugin_api_session)
+  * [refresh_session_id()](Plug-in-API-Object#plugin_api_refresh_session_id)
+  * [user_lang](Plug-in-API-Object#plugin_api_user_lang)
+  * [user_id](Plug-in-API-Object#plugin_api_user_id)
+  * [user_is_anonymous](Plug-in-API-Object#plugin_api_user_is_anonymous)
+  * [current_corpus](Plug-in-API-Object#plugin_api_current_corpus)
+  * [text_types](Plug-in-API-Object#plugin_api_text_types)
 
-<a name="plugin_api_set_shared">#</a> PluginApi.<b>set_shared(key, value)</b>
+<a name="kontext_extensions_modifications"></a>
+### KonText extensions/modifications (Plug-in objects' interfaces)
 
-Puts a data item into a request-scope shared storage. This actually presents the only way how a plug-in can 
-pass data to other plug-in within a request scope (remember - plug-ins' instances themselves are global).
-Example: *ucnk_remote_auth3* loads a response from authentication service where the response contains not only user's credentials but also an HTML snippet to be displayed on pages. But the HTML handling task is actually performed by *ucnk_toolbar3* plug-in. To prevent it from calling the API for the second time, *auth* plugin stores the HTML into the shared space and makes it available for *application_bar* plug-in.
-
-<a name="plugin_api_get_shared">#</a> PluginApi.<b>get_shared(key)</b>
-
-Gets data from a request-scope shared storage. See *set_shared* for more details.
-
-<a name="plugin_api_redirect">#</a> PluginApi.<b>redirect(url, code=303)</b>
-
-Adds a request for redirect. Please note that calling this method will not make KonText
-stop processing current action.
-
-<a name="plugin_api_cookies">#</a> PluginApi.<b>cookies</b> (@property)
-
-Refers to the controller's KonTextCookie instance.
-
-<a name="plugin_api_session">#</a> PluginApi.<b>session</b> (@property)
-
-Refers to the "session" object (see [Werkzeug sessions](http://werkzeug.pocoo.org/docs/0.10/contrib/sessions/)).
-
-<a name="plugin_api_refresh_session_id">#</a> PluginApi.<b>refresh_session_id()</b>
-
-Registers a request to change session_id. This is typically done once a user changes status (logged-in/logged-out) 
-etc. The actual change is done after an action is processed.
-
-<a name="plugin_api_user_lang">#</a> PluginApi.<b>user_lang</b> (@property)
-
-Contains current user's language (languge + region form - e.g. en_US, cs_CZ)
-
-<a name="plugin_api_user_id">#</a>PluginApi.<b>user_id</b> (@property)
-
-Contains a database ID of the current user
-
-<a name="plugin_api_user_is_anonymous">#</a>PluginApi.<b>user_is_anonymous</b> (@property)
-
-A *bool* attribute telling whether the current user is anonymous or not.
-
-<a name="plugin_api_current_corpus">#</a>PluginApi.<b>current_corpus</b> (@property)
-
-Contains the current corpus (= *manatee.Corpus*) instance
-
-<a name="plugin_api_text_types">#</a>PluginApi.<b>text_types</b> (@property)
-
-Contains all the text types (= structural attributes and their respective values) for
-the current corpus.
-
+  * [application_bar](Plug-in-API---Application-Bar)
+  * [auth](Plug-in-API---Auth)
+  * [conc_cache](Plug-in-API---Concordance-Cache)
+  * [conc_persistence](Plug-in-API---Concordance-Persistence) 
+  * [corparch](Plug-in-API---Corpora-Archive)
+  * [db](Plug-in-API---DB)
+  * [export](Plug-in-API---Export)
+  * [footer_bar](Plug-in-API---Footer-Bar)
+  * [getlang](Plug-in-API---Get-Language)
+  * [live_attributes](Plug-in-API---Live-Attributes)
+  * [locking](Plug-in-API---Locking)
+  * [menu_items](Plug-in-API---Menu-Items)
+  * [query_storage](#plugin_query_storage)
+  * [sessions](Plug-in-API---Sessions)
+  * [settings_storage](Plug-in-API---Settings-Storage)
+  * [subc_restore](Plug-in-API---Subcorpus-Restore)
+  * [taghelper](Plug-in-API---Tag-Helper)
+  * [user_items](Plug-in-API---User-Items)
