@@ -1,4 +1,4 @@
-# Plug-in API object (kontext.PluginApi)
+# # [Plug-ins](Plug-in-API#kontext_extensions_modifications) / Plug-in API object (kontext.PluginApi)
 
 Please note that the **PluginApi object lifetime is delimited by a single request**. It means that there can be no permanent 1:1 relationship between plug-in object and *PluginApi* object. *PluginApi* objects are typically injected via plug-in's exposed methods used by the controller.
 
