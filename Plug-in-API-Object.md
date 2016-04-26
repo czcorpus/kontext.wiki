@@ -51,3 +51,7 @@ Contains the current corpus (= *manatee.Corpus*) instance
 Contains all the text types (= structural attributes and their respective values) for
 the current corpus.
 
+<a name="plugin_api_current_url">#</a>PluginApi.<b>current_url</b> (@property)
+
+Contains current URL (including correct protocol and application path prefix).
+
