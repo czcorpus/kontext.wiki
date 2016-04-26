@@ -24,7 +24,7 @@ When talking about plug-ins, KonText documentation and source code uses two simi
   * [user_id](Plug-in-API-Object#plugin_api_user_id)
   * [user_is_anonymous](Plug-in-API-Object#plugin_api_user_is_anonymous)
   * [current_corpus](Plug-in-API-Object#plugin_api_current_corpus)
-  * [current_url](Plugin-in-API-Object#plugin_api_current_url)
+  * [current_url](Plug-in-API-Object#plugin_api_current_url)
   * [text_types](Plug-in-API-Object#plugin_api_text_types)
 
 <a name="kontext_extensions_modifications"></a>
