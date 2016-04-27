@@ -16,6 +16,7 @@ When talking about plug-ins, KonText documentation and source code uses two simi
 
   * [set_shared()](Plug-in-API-Object#plugin_api_set_shared)
   * [get_shared()](Plug-in-API-Object#plugin_api_get_shared)
+  * [get_environ()](Plug-in-API-Object#plugin_api_get_environ)
   * [redirect()](Plug-in-API-Object#plugin_api_redirect)
   * [cookies](Plug-in-API-Object#plugin_api_cookies)
   * [session](Plug-in-API-Object#plugin_api_session)
