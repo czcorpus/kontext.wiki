@@ -12,6 +12,10 @@ Example: *ucnk_remote_auth3* loads a response from authentication service where 
 
 Gets data from a request-scope shared storage. See *set_shared* for more details.
 
+<a name="plugin_api_get_environ">#</a> PluginApi.<b>get_environ(key, default=None)</b>
+
+Returns a request environment variable.
+
 <a name="plugin_api_redirect">#</a> PluginApi.<b>redirect(url, code=303)</b>
 
 Adds a request for redirect. Please note that calling this method will not make KonText
