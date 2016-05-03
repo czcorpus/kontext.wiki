@@ -14,7 +14,7 @@ Internals
 
 * get rid of concordance cache mapping files and replace them by application wide key-value storage (*db* plug-in)
 * make KonText+Celery run in *json* mode (instead of *pickle*)
-* implement a cache for frequency distribution pages to prevent repeated calculation of a (potentially large) dataset
+* implement a cache for _frequency distribution_ and _collocation_ pages to prevent repeated calculation of a (potentially large) dataset
 * implement an asynchronous alternative for creating a sub-corpus (Celery/multiprocessing-based)
 
 
