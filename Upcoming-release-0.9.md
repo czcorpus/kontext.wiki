@@ -13,6 +13,7 @@ Internals
 ### Server-side
 
 * get rid of concordance cache mapping files and replace them by application wide key-value storage (*db* plug-in)
+  * no need for the *locking* plug-in i such a configuration
 * make KonText+Celery run in *json* mode (instead of *pickle*)
 * implement a cache for _frequency distribution_ and _collocation_ pages to prevent repeated calculation of a (potentially large) dataset
 * implement an asynchronous alternative for creating a sub-corpus (Celery/multiprocessing-based)
@@ -20,4 +21,4 @@ Internals
 
 ### Client-side
 
-* allow plug-ins to bring some custom CSS with them and make Grunt to pack all the stuff together
+* allow plug-ins to include custom CSSs and make _Gruntfile.js_ able to pack all the stuff together
