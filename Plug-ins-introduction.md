@@ -10,6 +10,7 @@ Plug-ins introduction
   * [Exporting custom actions](#server_side_notes__exporting_custom_actions)
   * [Exporting custom periodic tasks](#server_side_notes__exporting_custom_periodic_tasks)
 * [Client-side notes](#client_side_notes)
+  * [Mixing internal and external dependencies](#client_side_notes__mixing_external_and_internal_deps)
   * [Additional notes for the client-side](#client_side_notes__additional_notes_for_the_client_side)
 * [Code guidelines](#code_guidelines)
 
@@ -235,6 +236,7 @@ define(['plugins/corparch/init'], function (plugin) {
 });
 ```
 
+<a name="client_side_notes__mixing_external_and_internal_deps"></a>
 ### Mixing external and internal dependencies
 
 In case you have a local JS/TS file depending on one or more external files loaded by browser
