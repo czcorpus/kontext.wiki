@@ -235,6 +235,23 @@ define(['plugins/corparch/init'], function (plugin) {
 });
 ```
 
+### Mixing external and internal dependencies
+
+In case you have a local JS/TS file depending on one or more external files loaded by browser
+on the fly, Grunt (the build tool) must be informed that these dependencies should be excluded
+from the *production* build process (in the *devel* build process, this is not an issue since there 
+is no JS optimization/merging present). To achieve that, create a file called *build.json* within
+your plug-in directory (*public/files/js/plugins/your-plugin*) and create an *ignoreModules* entry:
+
+```json
+{
+    "ignoreModules": ["external-vendor/auth", "visit-counter"]
+}
+```
+
+Please note that this expects you to export proper URLs and module identifiers via 
+*get_scripts(self, plugin_api)* method. This currently works only for the *application_bar* plug-in.
+
 <a name="client_side_notes__additional_notes_for_the_client_side"></a>
 ### Additional notes for the client-side
 
