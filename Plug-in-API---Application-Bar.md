@@ -7,6 +7,7 @@
 
 This plug-in allows injecting a custom HTML code into KonText layout heading. It is typically used to present some kind of a common toolbar shared accross multiple applications provided by an organization.
 
+## Server-side
 
 <a name="aab.fallback_content" href="#aab.fallback_content">#</a> AbstractApplicationBar.<b>get_fallback_content()</b>
 
@@ -20,3 +21,18 @@ Returns an alternative content for situations when KonText cannot fetch the regu
  * return_url -- where should application bar's linked pages return the user (if they can)
 
 Obtains an HTML content to be injected into KonText layout.
+
+## Client-side
+
+```ts
+declare module 'plugins/applicationBar/init' {
+
+    export interface Toolbar extends Kontext.Plugin {
+        openLoginDialog():void;
+    }
+
+    export function create(pluginApi:Kontext.PluginApi):RSVP.Promise<Toolbar>;
+
+    export function openLoginDialog():void;
+}
+```
