@@ -22,3 +22,4 @@ Internals
 ### Client-side
 
 * allow plug-ins to include custom CSSs and make _Gruntfile.js_ able to pack all the stuff together
+* more UI elements transformed into React components (concordance view, text types,...)
