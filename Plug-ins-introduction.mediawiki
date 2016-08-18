@@ -198,6 +198,9 @@ class MyPlugin(SomeKonTextAbstractPlugin):
 <a name="server_side_notes__exporting_custom_periodic_tasks"></a>
 ### Exporting custom periodic tasks
 
+A typical KonText installation uses a lot of caching (concordance, frequency distribution, collocations) and archiving (subcorpora queries, shortened queries,...) which requires some regular maintenance. Although you can define a bunch of cron scripts, KonText offers a way how to register such tasks via [Celery Beat](http://docs.celeryproject.org/en/latest/userguide/periodic-tasks.html). In case your plug-in requires some
+specific maintenance, you can export tasks which will be registered automatically and performed according to *beat* settings (see code example in the *conf/beatconfig.sample.py*).
+
 ```python
 class MyPlugin(SomeAbstractPlugin):
     def export_tasks(self):
@@ -206,7 +209,7 @@ class MyPlugin(SomeAbstractPlugin):
         def sum(a, b):
             return a + b
 
-    return (export_tasks, sum)
+    return (foo, sum)
 ```
 
 :construction_worker: TODO
@@ -216,24 +219,25 @@ class MyPlugin(SomeAbstractPlugin):
 Client-side notes
 -----------------
 
-Although some plug-ins are server-only (i.e. implemented in Python and running on server), there are many cases where it is necessary to implement a client-side functionalities too. The client-side logic may just manipulate/analyze page's contents or it may generate most of the content by itself (see e.g. the implementation of default *corparch* plugin - *public/files/js/plugins/defaultCorparch/**). In an extreme case, KonText just passes data between server-side and client-side of the plug-in and does not know anything about it. 
+Although some plug-ins are server-only (i.e. implemented in Python and running on server), there are many cases where it is necessary to implement a client-side functionality too. The client-side logic may just manipulate/analyze page's contents or it may generate most of the content by itself (see e.g. the implementation of default *corparch* plugin - *public/files/js/plugins/defaultCorparch/**). In an extreme case, KonText just passes data between server-side and client-side of the plug-in having no clue about details.
 
 These are the required properties of a client-side module:
 
 1. source code must reside in its own directory within the *plugins* directory
   * a name of the directory must be specified in config.xml as *js_module* element.
 2. plugin's entry point module must be always named *init* (i.e. the file must be *init.js* or *init.ts*)
+  * each plug-in type must have its *init* function described in *js/types/plugins/abstract.d.ts*
 3. modules must be [AMD](https://github.com/amdjs/amdjs-api) compatible. 
 
 ### Plug-in name remapping
 
 :exclamation: Please note that no matter how you name your plug-in directory, modules will be always referred via plugin general name. E.g. if you implement your own implementation of the *corparch* plugin and install it in *public/files/js/plugins/mySuperCoolPlugIn* KonText will still be expecting you to use *corparch* identifier:
 
-```js
-define(['plugins/corparch/init'], function (plugin) {
-   // plugin variable will actually point to your 
-   // public/files/js/plugins/mySuperCoolPlugIn/init.js module
-});
+```typescript
+import * as plugin from 'plugins/corparch/init';
+
+// plugin variable will actually point to your 
+// public/files/js/plugins/mySuperCoolPlugIn/init.js module
 ```
 
 <a name="client_side_notes__mixing_external_and_internal_deps"></a>
