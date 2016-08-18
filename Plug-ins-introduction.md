@@ -1,5 +1,4 @@
-Plug-ins introduction
-=====================
+# Plug-ins introduction
 
 * [Motivation](#motivation)
 * [The fastest way to make the plug-ins work](#howto_make_plugins_work)
