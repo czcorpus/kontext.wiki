@@ -10,6 +10,7 @@
   * [UI translation](UI-translation)
 * Future
   * [Development Outlook](Development-Outlook)
-  * [Upcoming release 0.9](Upcoming-release-0.9)
+  * [Upcoming release 0.10](Upcoming-release-0.10)
   * Previous roadmaps
+    * [Release 0.9](Upcoming-release-0.9)
     * [Release 0.8](Upcoming-release-0.8)
