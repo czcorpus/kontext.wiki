@@ -10,11 +10,11 @@ Example: *ucnk_remote_auth3* loads a response from authentication service where 
 
 <a name="plugin_api_get_shared">#</a> PluginApi.<b>get_shared(key)</b>
 
-Gets data from a request-scope shared storage. See *set_shared* for more details.
+Get data from a request-scope shared storage. See *set_shared* for more details.
 
 <a name="plugin_api_get_environ">#</a> PluginApi.<b>get_environ(key, default=None)</b>
 
-Returns a request environment variable.
+Return a WSGI environment variable.
 
 <a name="plugin_api_redirect">#</a> PluginApi.<b>redirect(url, code=303)</b>
 
@@ -48,7 +48,11 @@ A *bool* attribute telling whether the current user is anonymous or not.
 
 <a name="plugin_api_current_corpus">#</a>PluginApi.<b>current_corpus</b> (@property)
 
-Contains the current corpus (= *manatee.Corpus*) instance
+Contains a current corpus (= *manatee.Corpus*) instance
+
+<a name="plugin_api_get_canonical_corpname">#</a>PluginApi.<b>get_canonical_corpname(c)</b>
+
+Transform a general corpus name into a canonical one (e.g. *public/europarl* to *europarl*).
 
 <a name="plugin_api_text_types">#</a>PluginApi.<b>text_types</b> (@property)
 
