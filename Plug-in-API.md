@@ -5,19 +5,21 @@ Plug-ins specification
 Plug-in API
 -----------
 
-When talking about plug-ins, KonText documentation and source code uses two similar terms which must be clarified first:
+When talking about plug-ins, both KonText documentation and source code use two similar terms which must be clarified first:
 
-* **Plug-in API** is a proxy object providing access to KonText's controller and related objects. This prevents too tight coupling between plug-ins and controller. I.e. it is a service plug-ins may use to access KonText general functions.
-* **Plug-in interface** is an interface of a specific plug-in type (*sessions*, *db*, *taghelper*,...). This is important for developers of alternative solutions to existing KonText plug-ins.
+* **PluginApi** is a proxy object providing access to functions related to a currently processed request/action. It is typically passed as the first argument of plug-in interface methods.
+* **Plug-in interface** is an interface of a specific plug-in type (*sessions*, *db*, *taghelper*,...).
 
 ![Plug-in vs. controller](https://github.com/czcorpus/kontext/wiki/images/plugin-struct.png)
 
 ### Plug-in API (kontext.PluginApi class)
 
-  * [set_shared()](Plug-in-API-Object#plugin_api_set_shared)
-  * [get_shared()](Plug-in-API-Object#plugin_api_get_shared)
-  * [get_environ()](Plug-in-API-Object#plugin_api_get_environ)
-  * [redirect()](Plug-in-API-Object#plugin_api_redirect)
+The *PluginApi* is instantiated "per request".
+
+  * [set_shared(key, value)](Plug-in-API-Object#plugin_api_set_shared)
+  * [get_shared(key, default=None)](Plug-in-API-Object#plugin_api_get_shared)
+  * [get_environ(key, default=None)](Plug-in-API-Object#plugin_api_get_environ)
+  * [redirect(url, code=303)](Plug-in-API-Object#plugin_api_redirect)
   * [cookies](Plug-in-API-Object#plugin_api_cookies)
   * [session](Plug-in-API-Object#plugin_api_session)
   * [refresh_session_id()](Plug-in-API-Object#plugin_api_refresh_session_id)
@@ -25,11 +27,12 @@ When talking about plug-ins, KonText documentation and source code uses two simi
   * [user_id](Plug-in-API-Object#plugin_api_user_id)
   * [user_is_anonymous](Plug-in-API-Object#plugin_api_user_is_anonymous)
   * [current_corpus](Plug-in-API-Object#plugin_api_current_corpus)
+  * [get_canonical_corpname(c)](Plug-in-API-Object#plugin_api_get_canonical_corpname)
   * [current_url](Plug-in-API-Object#plugin_api_current_url)
   * [text_types](Plug-in-API-Object#plugin_api_text_types)
 
 <a name="kontext_extensions_modifications"></a>
-### KonText extensions/modifications (Plug-in objects' interfaces)
+### KonText plug-ins interfaces
 
   * [application_bar](Plug-in-API---Application-Bar)
   * [auth](Plug-in-API---Auth)
