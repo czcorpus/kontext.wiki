@@ -1,17 +1,17 @@
 ## New features
 
-# Spoken corpora
+### Spoken corpora
 
 * support for displaying speeches instead of the default text flow
 
-# Subcorpora
+### Subcorpora
 
 * new *subcmixer* plug-in (based on [https://github.com/TheMua/kBlender](a custom optimization module)) providing a way how to create subcorpora with customized text types proportions
 
-# User interface
+### User interface
 
 * minor tweaks
 
-# Internals
+### Internals
 
 * Query input and filter forms rewritten to React+Flux
