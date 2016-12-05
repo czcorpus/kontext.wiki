@@ -6,7 +6,7 @@
 
 ### Subcorpora
 
-* new *subcmixer* plug-in (based on [https://github.com/TheMua/kBlender](a custom optimization module)) providing a way how to create subcorpora with customized text types proportions
+* new *subcmixer* plug-in (based on [a custom optimization module](https://github.com/TheMua/kBlender)) providing a way how to create subcorpora with customized text types proportions
 
 ### User interface
 
