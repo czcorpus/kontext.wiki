@@ -4,9 +4,10 @@ Please note that the **PluginApi object lifetime is delimited by a single reques
 
 <a name="plugin_api_set_shared">#</a> PluginApi.<b>set_shared(key, value)</b>
 
-Puts a data item into a request-scope shared storage. This actually presents the only way how a plug-in can 
-pass data to other plug-in within a request scope (remember - plug-ins' instances themselves are global).
-Example: *ucnk_remote_auth3* loads a response from authentication service where the response contains not only user's credentials but also an HTML snippet to be displayed on pages. But the HTML handling task is actually performed by *ucnk_toolbar3* plug-in. To prevent it from calling the API for the second time, *auth* plugin stores the HTML into the shared space and makes it available for *application_bar* plug-in.
+Put a data item into a request-scope shared storage. This is the only way how plug-ins can exchange data between
+themselves (remember - plug-in attributes/state cannot be used for this).
+
+**Example:** *ucnk_remote_auth3* loads a response from authentication service where the response contains not only user's credentials but also an HTML snippet to be displayed on pages. But the HTML handling task is actually performed by *ucnk_toolbar3* plug-in. To prevent it from calling the API for the second time, *auth* plugin stores the HTML into the shared space and makes it available for *application_bar* plug-in.
 
 <a name="plugin_api_get_shared">#</a> PluginApi.<b>get_shared(key)</b>
 
@@ -18,8 +19,8 @@ Return a WSGI environment variable.
 
 <a name="plugin_api_redirect">#</a> PluginApi.<b>redirect(url, code=303)</b>
 
-Adds a request for redirect. Please note that calling this method will not make KonText
-stop processing current action.
+Set an HTTP redirect. Calling this method does not interrupt current action
+processing - it just defines an additional HTTP response header.
 
 <a name="plugin_api_cookies">#</a> PluginApi.<b>cookies</b> (@property)
 
