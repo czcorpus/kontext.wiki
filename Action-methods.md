@@ -70,19 +70,18 @@ Please note that in both cases, *self.args* always contains mapped "core" attrib
 
 ```python
 class MyActionClass(Kontext):
+
   @exposed(self, legacy=True)
   def foo(my_arg1='', my_arg2=0):
-    out = dict(
+    return dict(
       msg='Legacy action maps URL/form args to method args, my_arg1: %s' % (my_arg1,),
-      msg2='*self.args* is ready. See the current corp: %s' % self.args.corpname
-    )
+      msg2='*self.args* is ready. See the current corp: %s' % self.args.corpname)
 
   @exposed()
   def bar(self, request):
-    out = dict(
+    return dict(
       msg='New style action uses *request* object to access form and URL args, my_arg1: %s' % request.args['my_arg1'],
-      msg2='But *self.args* is available too. See the current corp: %s' % self.args.corpname
-    )
+      msg2='But *self.args* is available too. See the current corp: %s' % self.args.corpname)
 ```
 
 <a name="annotation_return_type" href="#annotation_return_type">#</a> **return_type**
