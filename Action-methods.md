@@ -94,7 +94,7 @@ Forces a defined return type for an action. By default, the return type can be s
 
 * **values**: False (default), True
 
-If *True* then KonText does not initialize corpus object which is typically expected to be initialized (*Bonito* hardcoded this behavior). Otherwise KonText will try to initialize the current corpus (based on URL args and session state), check for the access rights etc.
+If *True* then KonText does not initialize corpus object which is typically expected to be initialized (*Bonito* hardcoded this behavior). Otherwise KonText will try to initialize the current corpus (based on URL args and stored semi-persistent arguments).
 
 
 <a name="annotation_template" href="#annotation_template">#</a> **template**
