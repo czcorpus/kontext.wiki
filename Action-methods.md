@@ -49,6 +49,8 @@ if and how to run the method.
   * False = do not apply stored semi-persistent values
   * True = do apply the values
 
+Some action arguments are marked as "semi-persistent" which means they are stored in user's session and reused if needed. Typically in case there is an undefined argument (e.g. missing *corpname*). But this must be done only on demand as in many cases a missing argument means we actually do not want it to be set to any value (e.g. when submitting values).
+
 <a name="annotation_http_method" href="#annotation_http_method">#</a> **http_method**
 
 * **values**: POST, GET
