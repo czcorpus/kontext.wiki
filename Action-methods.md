@@ -1,14 +1,17 @@
 Action methods
 ==============
 
-* [Annotation](#annotation)
+* [Intro](#intro)
+* [Annotations](#annotations)
   * [access_level](#annotation_access_level)
-  * [skip_corpus_init](#annotation_skip_corpus_init)
-  * [return_type](#annotation_return_type)
+  * [apply_semi_persist_args](#annotation_apply_semi_persist_args)
   * [http_method](#annotation_http_method)
-  * [template](#annotation_template)
   * [legacy](#annotation_legacy)      
+  * [return_type](#annotation_return_type)
+  * [skip_corpus_init](#annotation_skip_corpus_init)
+  * [template](#annotation_template)
 
+<a name="intro"></a>
 Action methods are controller's (= **kontext.Kontext** class) methods mapped to HTTP requests. Currently there is no configurable/dynamic routing which means the mapping is partially hardcoded in **public/app.py**.
 
 | URL pattern | controller package       | notes |
@@ -24,8 +27,8 @@ Action methods are controller's (= **kontext.Kontext** class) methods mapped to 
 In case your plug-in implementation requires a specific action KonText does not provide 
 it is possible to [define custom action(s) within your plug-in module](Plug-ins-introduction#server_side_notes__exporting_custom_actions).
 
-<a name="annotation"></a>
-Annotation
+<a name="annotations"></a>
+Annotations
 ----------
 
 Action methods must be annotated via **@controller.exposed** decorator which writes respective
@@ -40,15 +43,11 @@ if and how to run the method.
   * 0 = public access
   * 1 = user must be logged-in to access the method
 
-<a name="annotation_skip_corpus_init" href="#annotation_skip_corpus_init">#</a> **skip_corpus_init**
+<a name="annotation_apply_semi_persist_args" href="#annotation_apply_semi_persist_args">#</a> **apply_semi_persist_args**
 
 * **values**: False (default), True
-
-If *True* then KonText does not initialize corpus object which is typically expected to be initialized (*Bonito* hardcoded this behavior). Otherwise KonText will try to initialize the current corpus (based on URL args and session state), check for the access rights etc.
-
-<a name="annotation_return_type" href="#annotation_return_type">#</a> **return_type**
-
-* **values**: html (default), json
+  * False = do not apply stored semi-persistent values
+  * True = do apply the values
 
 <a name="annotation_http_method" href="#annotation_http_method">#</a> **http_method**
 
@@ -57,17 +56,7 @@ If *True* then KonText does not initialize corpus object which is typically expe
 Makes KonText to test whether the action's respective HTTP request matches defined type. If methods
 do not match then the request is refused.
 
-<a name="annotation_template" href="#annotation_template">#</a> **template**
 
-* **values**: [a string value]
-
-By default, an action *lib/actions/foo#say_hi()* is expected to have a *templates/foo/say_hi.tmpl* template defined. To attach a different template to the method use the 'template' key:
-
-```python
-@exposed(template='view.tmpl')
-def sortx(request):
-  pass
-```
 
 <a name="annotation_legacy" href="#annotation_legacy">#</a> **legacy**
 
@@ -93,6 +82,32 @@ class MyActionClass(Kontext):
       msg2='But *self.args* is available too. See the current corp: %s' % self.args.corpname
     )
 ```
+
+<a name="annotation_return_type" href="#annotation_return_type">#</a> **return_type**
+
+* **values**: html (default), json
+
+Forces a defined return type for an action. By default, the return type can be switched by a URL argument **format**. But in some cases it makes sense to specify a forced return type (e.g. for most AJAX actions we expect JSON and not HTML).
+
+<a name="annotation_skip_corpus_init" href="#annotation_skip_corpus_init">#</a> **skip_corpus_init**
+
+* **values**: False (default), True
+
+If *True* then KonText does not initialize corpus object which is typically expected to be initialized (*Bonito* hardcoded this behavior). Otherwise KonText will try to initialize the current corpus (based on URL args and session state), check for the access rights etc.
+
+
+<a name="annotation_template" href="#annotation_template">#</a> **template**
+
+* **values**: [a string value]
+
+By default, an action *lib/actions/foo#say_hi()* is expected to have a *templates/foo/say_hi.tmpl* template defined. To attach a different template to the method use the 'template' key:
+
+```python
+@exposed(template='view.tmpl')
+def sortx(request):
+  pass
+```
+
 
 ### Examples
 
