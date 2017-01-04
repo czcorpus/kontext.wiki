@@ -6,7 +6,8 @@ Action methods
   * [access_level](#annotation_access_level)
   * [apply_semi_persist_args](#annotation_apply_semi_persist_args)
   * [http_method](#annotation_http_method)
-  * [legacy](#annotation_legacy)      
+  * [legacy](#annotation_legacy)     
+  * [page_model](#page_model) 
   * [return_type](#annotation_return_type)
   * [skip_corpus_init](#annotation_skip_corpus_init)
   * [template](#annotation_template)
@@ -82,6 +83,21 @@ class MyActionClass(Kontext):
     return dict(
       msg='New style action uses *request* object to access form and URL args, my_arg1: %s' % request.args['my_arg1'],
       msg2='But *self.args* is available too. See the current corp: %s' % self.args.corpname)
+```
+
+<a name="annotation_page_model">#</a> **page_model**
+
+* **values** (file names from *public/files/js/tpl* without prefix)
+
+Specifies a custom client-side page model used along with the current page template.
+
+### Example
+
+```python
+@exposed(page_model='view')
+def my_conc_view(self, request):
+  # do a special stuff here
+  self.view()
 ```
 
 <a name="annotation_return_type" href="#annotation_return_type">#</a> **return_type**
