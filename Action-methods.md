@@ -13,7 +13,7 @@ Action methods
   * [template](#annotation_template)
 
 <a name="intro"></a>
-Action methods are controller's (= **kontext.Kontext** class) methods mapped to HTTP requests. Currently there is no configurable/dynamic routing which means the mapping is partially hardcoded in **public/app.py**.
+Action methods are controller's (= classed derived from *kontext.Kontext*) methods mapped to HTTP requests. Currently there is no configurable/dynamic routing which means the mapping is partially hardcoded in **public/app.py**.
 
 | URL pattern | controller package       | notes |
 |-------------|--------------------------|-------|
