@@ -91,7 +91,7 @@ class MyActionClass(Kontext):
 
 Specifies a custom client-side page model used along with the current page template.
 
-### Example
+Example:
 
 ```python
 @exposed(page_model='view')
