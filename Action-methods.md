@@ -7,7 +7,7 @@ Action methods
   * [apply_semi_persist_args](#annotation_apply_semi_persist_args)
   * [http_method](#annotation_http_method)
   * [legacy](#annotation_legacy)     
-  * [page_model](#page_model) 
+  * [page_model](#annotation_page_model) 
   * [return_type](#annotation_return_type)
   * [skip_corpus_init](#annotation_skip_corpus_init)
   * [template](#annotation_template)
