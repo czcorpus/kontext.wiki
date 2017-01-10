@@ -6,7 +6,6 @@ Action methods
   * [access_level](#annotation_access_level)
   * [apply_semi_persist_args](#annotation_apply_semi_persist_args)
   * [http_method](#annotation_http_method)
-  * [json_add_deferred](#annotation_json_add_deferred)
   * [legacy](#annotation_legacy)     
   * [page_model](#annotation_page_model) 
   * [return_type](#annotation_return_type)
@@ -59,23 +58,6 @@ Some action arguments are marked as "semi-persistent" which means they are store
 
 Makes KonText to test whether the action's respective HTTP request matches defined type. If methods
 do not match then the request is refused.
-
-<a name="annotation_json_add_deferred" href="#annotation_json_add_deferred">#</a> **json_add_deferred**
-
-Normally, when using *json* output mode the layout template data (aka *globals*) is not included in the result (i.e. only the values returned by the called method are included). In case the client requires data generated during the final phase of request processing (when *globals* are constructed) a custom function can be attached
-to the action method. A dictionary it returns is merged into the result right before it is returned to the client.
-
-```python
-def add_query_code(ctrl):
-  return dict(new_query_code=getattr(ctrl, '_q_code', None))
-
-# ...
-class Actions(Querying):
-  @exposed(template='view.tmpl', page_model='view', json_add_deferred=add_query_code)
-  def first(self, request):
-    # ...
-    pass
-```
 
 <a name="annotation_legacy" href="#annotation_legacy">#</a> **legacy**
 
