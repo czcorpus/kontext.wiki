@@ -26,3 +26,5 @@
   ident="ORAL2008" 
   tagset="pp_tagset" />
 ```
+Please note the dot in *sp.* asigned to *speech_segment*. It tells KonText
+that there are speeches defined but there are attributes defining speech audio.
