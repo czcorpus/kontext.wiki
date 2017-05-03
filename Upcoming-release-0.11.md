@@ -14,6 +14,6 @@
 
 ### transparent ones
 
-* rewrite *wordlist* form and result to React+Flux
-* rewrite ucnk/default corparch to React+Flux
-  * get rid of *bloodhound* + *typeahead*
+* Rewrite frequency distribution result page to React+Flux
+* simplified asynchronous concordance processing (a first step in longer rewrite, actually)
+  * get rid of *pidfile* and store the calculation status within a respective cache record in Redis
