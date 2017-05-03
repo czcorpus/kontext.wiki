@@ -16,4 +16,4 @@
 
 * Rewrite frequency distribution result page to React+Flux
 * simplified asynchronous concordance processing (a first step in longer rewrite, actually)
-  * get rid of *pidfile* and store the calculation status within a respective cache record in Redis
+  * get rid of *pidfile* and store the calculation status within a respective cache record in Redis (this should apply for both *Celery* and *multiprocessing* variants)
