@@ -220,13 +220,32 @@ Client-side notes
 
 Although some plug-ins are server-only (i.e. implemented in Python and running on server), there are many cases where it is necessary to implement a client-side functionality too. The client-side logic may just manipulate/analyze page's contents or it may generate most of the content by itself (see e.g. the implementation of default *corparch* plugin - *public/files/js/plugins/defaultCorparch/**). In an extreme case, KonText just passes data between server-side and client-side of the plug-in having no clue about details.
 
-These are the required properties of a client-side module:
+### Plug-in structure and initialization
 
-1. source code must reside in its own directory within the *plugins* directory
-  * a name of the directory must be specified in config.xml as *js_module* element.
-2. plugin's entry point module must be always named *init* (i.e. the file must be *init.js* or *init.ts*)
-  * each plug-in type must have its *init* function described in *js/types/plugins/abstract.d.ts*
-3. modules must be [AMD](https://github.com/amdjs/amdjs-api) compatible. 
+Source code must reside in its own directory within the *plugins* directory. A name of the directory must be specified in config.xml as *js_module* element. Plugin's entry point module must be always named *init* (i.e. the file must be *init.js* or *init.ts*)
+
+In case of optional plug-ins the *init.ts* module should provide a default export of its initialization function:
+
+```ts
+
+export class MyPluginClass {
+// some implementation
+}
+
+export default function initMyPlugin(pluginApi:Kontext.PluginApi):RSVP.Promise<MyPluginClass> {
+    return new RSVP.Promise<MyPluginClass>((resolve:(v)=>void, reject:(err)=>void) => {
+        resolve(new MyPluginClass());
+    });
+}
+```
+
+Please note that a *Promise* is expected to be returned. This ensures that all the initialization is done properly even if there are some asynchronous actions involved. While possible, it is not recommended to include a time consuming initialization actions in the function above as plug-ins may wait one for another. It is always a better way to e.g. load server data as late as possible (e.g. once user opens a widget).
+
+Some plug-in objects are required to implement an interface. For more details see *js/types/plugins.d.ts*.
+
+Due to the architecture used by KonText (React+Flux), most of the communication is performed via actions send by components to stores.
+
+
 
 ### Plug-in name remapping
 
@@ -245,7 +264,7 @@ import * as plugin from 'plugins/corparch/init';
 In case you have a local JS/TS file depending on one or more external files loaded by browser
 on the fly, Grunt (the build tool) must be informed that these dependencies should be excluded
 from the *production* build process (in the *devel* build process, this is not an issue since there 
-is no JS optimization/merging present). To achieve that, create a file called *build.json* within
+is no JS optimization/merging involved). To achieve that, create a file called *build.json* within
 your plug-in directory (*public/files/js/plugins/your-plugin*) and create an *ignoreModules* entry:
 
 ```json
@@ -263,13 +282,12 @@ Please note that this expects you to export proper URLs and module identifiers v
 * Available 3rd party libraries include:
   * [D3.js](https://d3js.org/)
   * [Immutable.js](https://facebook.github.io/immutable-js/)
-  * [jQuery](http://jquery.com/)
-  * [jQuery-cookies](https://github.com/carhartl/jquery-cookie) (a jQuery plug-in)
+  * [jQuery](http://jquery.com/) - **this will be removed in KonText 1.0**
+  * [jQuery-cookies](https://github.com/carhartl/jquery-cookie) (a jQuery plug-in)  - **this will be removed in KonText 1.0**
   * [React](https://facebook.github.io/react/)
   * [RSVP](https://github.com/tildeio/rsvp.js/)
-  * [Soundmanager2](http://www.schillmania.com/projects/soundmanager2/)
-  * [Typeahead + Bloodhound](http://twitter.github.io/typeahead.js/) (deprecated; no new code should rely on this)
-  * [virtual-keyboard](http://www.greywyvern.com/code/javascript/keyboard).
+  * [Soundmanager2](http://www.schillmania.com/projects/soundmanager2/)this)
+
 * JavaScript code related to a concrete page can be found in *public/files/js/tpl/page_name*.
 * Plug-ins are located in *public/files/js/plugins/pluginNameCamelCase*
 * New client-side libraries and plug-ins can be written in [TypeScript](http://www.typescriptlang.org/) - KonText's Gruntfile takes care of TypeScript compilation automatically
