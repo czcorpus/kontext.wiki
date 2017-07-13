@@ -58,7 +58,7 @@ An example of one GQC tool that includes an abstraction of morphology is impleme
   * current status: no such functionality
   * dependencies: corpus sharing required for maximum usability
   
-### Subcorpus blending module
+### Subcorpus blending module :heavy_check_mark:  
   * description: selection of documents not only according to the given constraints, but also user-selected ratios (e.g. newspaper subcorpus that would contain 30 % title_A, 30 % title_B, 30 % title_C and 10 % other newspapers)
   * current status: no such functionality
   * properties: given the set of constraints and ratios, the module would select a suitable subset of documents (this is a computationally demanding task, but sufficient solution can presumably be found in real time)
@@ -71,7 +71,7 @@ An example of one GQC tool that includes an abstraction of morphology is impleme
   * current status: being implemented in the CNC
   * properties: comparison of two frequencies in the same corpus/between two corpora; lexical richness; statistical confidence based on random samples
 
-### Multidimensional frequency distribution with visualisation
+### Multidimensional frequency distribution with visualisation :construction:
   * motivation: enabling two-(or more-)dimensional frequency distributions, e.g. for a combination of txtype and publication year OR education and genre
   * current status: one-dimensional frequency distributions only
   * properties: structural attributes only; attractive visualisations; related with statistical module (contingency tables, correlations); possibly n dimensions; inspiration e.g. [here](http://webpivottable.com/)
