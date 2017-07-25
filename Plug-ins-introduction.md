@@ -276,6 +276,21 @@ your plug-in directory (*public/files/js/plugins/your-plugin*) and create an *ig
 Please note that this expects you to export proper URLs and module identifiers via 
 *get_scripts(self, plugin_api)* method. This currently works only for the *application_bar* plug-in.
 
+
+To use custom modules with specific import paths (e.g. typical production *JQuery* file defines a *jquery* import), you can use *remapModules* entry in *build.json*:
+
+```json
+{
+    "remapModules": {
+        "jquery": "plugins/myTagBuilderPlugin/jquery-3.2.1.min"
+    }
+}
+```
+
+Please note that the path is relative to *public/files/js* and there is no suffix (*js*) in the module path.
+
+
+
 <a name="client_side_notes__additional_notes_for_the_client_side"></a>
 ### Additional notes for the client-side
 
