@@ -67,33 +67,24 @@ def create_instance(settings, db, sessions):
 
 An important thing to consider is that plug-ins are *singleton-like* objects instantiated during KonText startup and existing as long as WSGI server runs. It means that any state they keep is shared between requests.
 
-The best way to avoid problems is to **keep plug-in object stateless**. But sometimes it may be more convenient for a plug-in to have a state. In such case the *structures.ThreadLocalData* can be extended. This object, via its methods *setlocal*, *getlocal* and *haslocal* allows you to store and retrieve thread-local (= request-related in our case) data.
-
-To set request-local data a plug-in must implement a method *setup*:
+The best way to avoid problems is to **keep plug-in object stateless**. In case it is needed to store some data per-user for later (re)use, the *kontext.PluginApi* object can be used. Most plug-in interface methods contain a *pluginApi* argument of type *kontext.PluginApi*. Its scope is "per-request" and it allows storing custom data via its methods *set_shared(key, value)*, *get_shared(key, default=None)*.
 
 ```python
-def setup(self, controller_obj):
-    # ask Controller something as it is already initialized
-    pass
+# ... auth plug-in ....
+def validate_user(self, plugin_api, username, password):
+    ans = my_auth_module.log_in(username, password)
+    if ans:
+        plugin_api.set_shared('user_info', ans['user'])
+    # etc...
+
+# ... application bar plug-in ....
+def get_contents(self, plugin_api, return_url):
+    # we know that auth's validate_user is called before this
+    # which means we can fetch stored info about a user
+    user_info = plugin_api.get_shared('user_info', {})
+    # etc...
 ```
 
-A simple example using thread-local data and the *setup* method may look like this:
-
-```python
-class ExtendedTutorialPlugin(structures.ThreadLocalData):
-  def __init__(self):
-    super(MyPlugin, self).__init__(('prefetch_job',))  # we have to specify thread-local value(s) explicitly here
-
-  def setup(self, controller_obj):
-    self.setlocal('prefetch_job', self.preload_user_tutorial(controller_obj.session_get('user', 'id')))
-
-  def get_tutorial_info(self, chapter_id):
-    job = self.getlocal('prefetch_job')
-    job.join()
-    return job.value
-```
-
-It should be noted that in case of KonText core plug-ins, a stateless solution (i.e. the one without need for calling plugin.setup()) can be usually found.
 
 <a name="server_side_notes__passing_general_data_to_the_client_side"></a>
 ### Passing general data to the client-side
