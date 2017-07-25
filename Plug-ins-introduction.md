@@ -295,17 +295,15 @@ Please note that the path is relative to *public/files/js* and there is no suffi
 ### Additional notes for the client-side
 
 * Available 3rd party libraries include:
-  * [D3.js](https://d3js.org/)
-  * [Immutable.js](https://facebook.github.io/immutable-js/)
-  * [jQuery](http://jquery.com/) - **this will be removed in KonText 1.0**
-  * [jQuery-cookies](https://github.com/carhartl/jquery-cookie) (a jQuery plug-in)  - **this will be removed in KonText 1.0**
   * [React](https://facebook.github.io/react/)
+  * [Immutable.js](https://facebook.github.io/immutable-js/)
   * [RSVP](https://github.com/tildeio/rsvp.js/)
   * [Soundmanager2](http://www.schillmania.com/projects/soundmanager2/)this)
+  * [D3.js](https://d3js.org/)
 
 * JavaScript code related to a concrete page can be found in *public/files/js/tpl/page_name*.
 * Plug-ins are located in *public/files/js/plugins/pluginNameCamelCase*
-* New client-side libraries and plug-ins can be written in [TypeScript](http://www.typescriptlang.org/) - KonText's Gruntfile takes care of TypeScript compilation automatically
+* New client-side libraries and plug-ins should be written in [TypeScript](http://www.typescriptlang.org/) - KonText's Gruntfile takes care of TypeScript compilation automatically
 * User interface components should be implemented in React using [Flux pattern](https://facebook.github.io/flux/)
 * Plug-in's custom CSS should be located inside plug-in's directory; Grunt script will merge it automatically to the main CSS file
 * Any custom static 3rd party JavaScript files should be also in plug-in's directory
