@@ -258,6 +258,8 @@ import * as plugin from 'plugins/corparch/init';
 // public/files/js/plugins/mySuperCoolPlugIn/init.js module
 ```
 
+Inside a plug-in, it is possible to add a custom module path remapping - see. [Mixing external and internal dependencies](#mixing-external-and-internal-dependencies)
+
 <a name="client_side_notes__mixing_external_and_internal_deps"></a>
 ### Mixing external and internal dependencies
 
