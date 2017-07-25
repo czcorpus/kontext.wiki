@@ -300,7 +300,7 @@ Please note that the path is relative to *public/files/js* and there is no suffi
   * [React](https://facebook.github.io/react/)
   * [Immutable.js](https://facebook.github.io/immutable-js/)
   * [RSVP](https://github.com/tildeio/rsvp.js/)
-  * [Soundmanager2](http://www.schillmania.com/projects/soundmanager2/)this)
+  * [Soundmanager2](http://www.schillmania.com/projects/soundmanager2/)
   * [D3.js](https://d3js.org/)
 
 * JavaScript code related to a concrete page can be found in *public/files/js/tpl/page_name*.
