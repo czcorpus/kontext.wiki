@@ -9,6 +9,7 @@
   * [Plug-in API](Plug-in-API)
   * [React components](React-components)
   * [UI translation](UI-translation)
+  * [General code guide](General-code-guide)
 * Future
   * [Development Outlook](Development-Outlook)
   * [Upcoming release 0.11](Upcoming-release-0.11)
