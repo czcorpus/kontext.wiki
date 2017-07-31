@@ -1,0 +1,40 @@
+# General code and architecture guide [work in progress...]
+
+## Client-side
+
+### Used technologies
+
+* core UI functionality and plug-ins for general use should be implemented as [React](https://facebook.github.io/react/) components along with the [Flux](https://facebook.github.io/flux/) architectural pattern
+  * use functional components if possible; state should present in components representing some high level UI blocks (e.g. a form, result data list etc.).
+  * generate state by fetching data from stores' getters
+    * sometimes this is not necessary (e.g. simple flags like "hintVisible?")
+* at least non-jsx code should be written in TypeScript avoiding *any* type as much as possible
+* use Immutable.js for store collections
+
+
+### Code
+
+*Make dependencies between objects explicit and as concrete as possible*
+
+```ts
+class Foo {
+
+  two:Two;
+  
+  constructor(one:One) {
+    this.two = one.getTwo(); // unless you need "one" for other purposes here, this is not recommended    
+  }
+}
+```
+
+```ts
+
+class Foo {
+
+  two:Two;
+
+  constructor() {
+    this.two = new Two(); // this is not recommended; inject Two instance via constructor
+  }
+}
+```
