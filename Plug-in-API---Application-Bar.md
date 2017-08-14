@@ -24,15 +24,4 @@ Obtains an HTML content to be injected into KonText layout.
 
 ## Client-side
 
-```ts
-declare module 'plugins/applicationBar/init' {
-
-    export interface Toolbar extends Kontext.Plugin {
-        openLoginDialog():void;
-    }
-
-    export function create(pluginApi:Kontext.PluginApi):RSVP.Promise<Toolbar>;
-
-    export function openLoginDialog():void;
-}
-```
+See [public/files/js/types/plugins.d.ts](https://github.com/czcorpus/kontext/blob/master/public/files/js/types/plugins.d.ts) for details
