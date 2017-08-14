@@ -64,3 +64,7 @@ the current corpus.
 
 Contains current URL (including correct protocol and application path prefix).
 
+<a name="plugin_api_root_url">#</a>PluginApi.<b>root_url</b> (@property)
+
+Contains application's root URL (including correct protocol and application path prefix).
+
