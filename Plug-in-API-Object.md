@@ -39,32 +39,32 @@ etc. The actual change is done after an action is processed.
 
 Contains current user's language (languge + region form - e.g. en_US, cs_CZ)
 
-<a name="plugin_api_user_id">#</a>PluginApi.<b>user_id</b> (@property)
+<a name="plugin_api_user_id">#</a> PluginApi.<b>user_id</b> (@property)
 
 Contains a database ID of the current user
 
-<a name="plugin_api_user_is_anonymous">#</a>PluginApi.<b>user_is_anonymous</b> (@property)
+<a name="plugin_api_user_is_anonymous">#</a> PluginApi.<b>user_is_anonymous</b> (@property)
 
 A *bool* attribute telling whether the current user is anonymous or not.
 
-<a name="plugin_api_current_corpus">#</a>PluginApi.<b>current_corpus</b> (@property)
+<a name="plugin_api_current_corpus">#</a> PluginApi.<b>current_corpus</b> (@property)
 
 Contains a current corpus (= *manatee.Corpus*) instance
 
-<a name="plugin_api_get_canonical_corpname">#</a>PluginApi.<b>get_canonical_corpname(c)</b>
+<a name="plugin_api_get_canonical_corpname">#</a> PluginApi.<b>get_canonical_corpname(c)</b>
 
 Transform a general corpus name into a canonical one (e.g. *public/europarl* to *europarl*).
 
-<a name="plugin_api_text_types">#</a>PluginApi.<b>text_types</b> (@property)
+<a name="plugin_api_text_types">#</a> PluginApi.<b>text_types</b> (@property)
 
 Contains all the text types (= structural attributes and their respective values) for
 the current corpus.
 
-<a name="plugin_api_current_url">#</a>PluginApi.<b>current_url</b> (@property)
+<a name="plugin_api_current_url">#</a> PluginApi.<b>current_url</b> (@property)
 
 Contains current URL (including correct protocol and application path prefix).
 
-<a name="plugin_api_root_url">#</a>PluginApi.<b>root_url</b> (@property)
+<a name="plugin_api_root_url">#</a> PluginApi.<b>root_url</b> (@property)
 
 Contains application's root URL (including correct protocol and application path prefix).
 
