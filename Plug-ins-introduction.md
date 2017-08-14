@@ -52,12 +52,30 @@ def create_instance(settings):
     return MyQueryStorage()
 ```
 
-All the defined plug-ins can be accessed via *plugins.get([general_name])* function. This is used in KonText core code on many places. To access other plug-ins a plug-in code may declare its dependencies in a more convenient way - via *@plugins.inject* decorator. KonText will automatically inject them to the *create_instance()* function as positional arguments. Please note that the *settings* object will be always injected as the first argument:
+All the defined plug-ins can be accessed via *plugins.runtime.[UPPERCASE_NAME]*. This is used throughout KonText code. Each property (e.g. *plugins.runtime.DB*) is actually a wrapper object which is always available even if a concrete plug-in does not exist (= is not installed).
 
 ```python
-from plugins import inject
+# the following code is ok even if the "live attributes" plug-in is not installed
+data = []
+with plugins.runtime.LIVE_ATTRIBUTES as lattrs:
+    data = lattrs.get_attr_values(plugin_api, corpus, attr_map, aligned_corpora, autocomplete_attr)
 
-@inject('db', 'sessions')
+# alternative solution
+
+if plugins.runtime.LIVE_ATTRIBUTES.exists:
+  data = plugins.runtime.LIVE_ATTRIBUTES.instance.get_attr_values(plugin_api, corpus, attr_map, 
+                                                                  aligned_corpora, autocomplete_attr)
+else:
+  data = []
+```
+
+
+To access other plug-ins a plug-in code may declare its dependencies in a convenient way - via *@plugins.inject* decorator. KonText will automatically inject them to the *create_instance()* function as positional arguments. Please note that the *settings* object will be always injected as the first argument:
+
+```python
+import plugins
+
+@plugins.inject(plugins.runtime.DB, plugins.runtime.SESSIONS)
 def create_instance(settings, db, sessions):
    return MyPlugin(db, sessions)
 ```
