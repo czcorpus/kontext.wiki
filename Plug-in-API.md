@@ -29,6 +29,7 @@ The *PluginApi* is instantiated "per request".
   * [current_corpus](Plug-in-API-Object#plugin_api_current_corpus)
   * [get_canonical_corpname(c)](Plug-in-API-Object#plugin_api_get_canonical_corpname)
   * [current_url](Plug-in-API-Object#plugin_api_current_url)
+  * [root_url](Plug-in-API-Object#plugin_api_root_url)
   * [text_types](Plug-in-API-Object#plugin_api_text_types)
 
 <a name="kontext_extensions_modifications"></a>
