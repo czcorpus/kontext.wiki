@@ -22,7 +22,9 @@ class Foo {
   two:Two;
   
   constructor(one:One) {
-    this.two = one.getTwo(); // unless you need "one" for other purposes here, this is not recommended    
+    // unless you need "one" for other purposes here, 
+    // this is not recommended:
+    this.two = one.getTwo(); 
   }
 }
 ```
@@ -34,7 +36,10 @@ class Foo {
   two:Two;
 
   constructor() {
-    this.two = new Two(); // this is not recommended; inject Two instance via constructor
+    // this is not recommended; 
+    // inject Two instance via constructor to
+    // make the dependency explicit and clear
+    this.two = new Two(); 
   }
 }
 ```
