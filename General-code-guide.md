@@ -38,3 +38,31 @@ class Foo {
   }
 }
 ```
+
+This should also apply for using page configuration (*pages.document.PageModel.getConf()*). It is always better to pass miscellaneous configuration values directly rather then passing whole layoutModel (unless you really need its API).
+
+
+```ts
+
+class AHandler {
+  constructor(canonicalId:string) {
+    // do stuff
+  }
+}
+
+class MyPage {
+
+  private layoutModel:Kontext.PageModel;
+
+  private fooHandler:AHandler;
+
+  constructor(layoutModel:Kontext.PageModel) {
+    this.layoutModel = layoutModel;
+     const cid = this.layoutModel.getConf<Kontext.FullCorpusIdent>('corpusIdent'); // OK
+     this.fooHandler = new AHandler(cid.canonicalId); // <- passing a dependency directly
+  }
+}
+```
+
+
+
