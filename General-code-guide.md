@@ -45,6 +45,9 @@ class Foo {
 
 ```ts
 class Foo {
+  
+  two:Two;
+ 
   // this is OK
   constructor(two:Two) {
     this.two = two;
