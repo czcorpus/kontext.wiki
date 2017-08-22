@@ -36,10 +36,18 @@ class Foo {
   two:Two;
 
   constructor() {
-    // this is not recommended; 
-    // inject Two instance via constructor to
-    // make the dependency explicit and clear
+    // This is not recommended as it
+    // hides the dependency.
     this.two = new Two(); 
+  }
+}
+```
+
+```ts
+class Foo {
+  // this is OK
+  constructor(two:Two) {
+    this.two = two;
   }
 }
 ```
