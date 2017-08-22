@@ -58,8 +58,10 @@ class MyPage {
 
   constructor(layoutModel:Kontext.PageModel) {
     this.layoutModel = layoutModel;
-     const cid = this.layoutModel.getConf<Kontext.FullCorpusIdent>('corpusIdent'); // OK
-     this.fooHandler = new AHandler(cid.canonicalId); // <- passing a dependency directly
+    // we fetch a value from page config:  
+    const cid = this.layoutModel.getConf<Kontext.FullCorpusIdent>('corpusIdent');
+    // then we pass the value directly
+    this.fooHandler = new AHandler(cid.canonicalId);
   }
 }
 ```
