@@ -100,7 +100,7 @@ def my_conc_view(self, request):
 
 <a name="annotation_return_type" href="#annotation_return_type">#</a> **return_type**
 
-* **values**: html (default), json
+* **values**: html (default), json, plain
 
 Forces a defined return type for an action. By default, the return type can be switched by a URL argument **format**. But in some cases it makes sense to specify a forced return type (e.g. for most AJAX actions we expect JSON and not HTML).
 
