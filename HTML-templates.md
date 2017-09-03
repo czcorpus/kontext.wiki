@@ -35,7 +35,7 @@ In Bonito/KonText templates it is quite a common practice to update and combine 
 **accepted argument types**:
   * list of 2-tuples
   * dictionary
-  * string (not escaped automatically :exclamation:)
+  * string (not escaped automatically)
 
 
 ### <a name="update_params" href="#update_params">#</a> $update_params
