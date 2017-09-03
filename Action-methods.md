@@ -85,7 +85,7 @@ class MyActionClass(Kontext):
 
 <a name="annotation_page_model">#</a> **page_model**
 
-* **values** (file names from *public/files/js/tpl* without prefix)
+* **values** (file names from *public/files/js/pages* without suffix)
 
 Specifies a custom client-side page model used along with the current page template.
 
