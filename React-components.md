@@ -14,45 +14,55 @@ Let's say we have a page:
 We define a React component (myViews.jsx):
 
 ```jsx
-define(['vendor/react'], function (React) {
-    'use strict';
 
-    var lib = {};
-    lib.init = function (dispatcher, mixins, someStore) {       
-       var MyComponent = React.createClass({
-           _changeHandler : function () {
-               this.setState(someStore.getData());
-           },
-           _handleClick : function () {
-               dispatcher.dispatch({
-                   actionType: 'RANDOM_CORPUS_REQUEST',
-                   props: {}
-               }
-           },
-           getInitialState : function () {
-               return someStore.getData();
-           },
-           componentDidMount : function () {
-               someStore.addChangeListener(this._changeHandler);
-           },
-           componentWillUnmount : function () {
-               someStore.removeChangeListener(this._changeHandler);
-           }
-           render : function () {
-             return (
-               <div>
-                 <h3>{this.props.title}</h3>
-                 <p><a onClick={this._handleClick}>Get random corpus</a></p>
-                 <p>{this.state.corpus}</p>
-               </div>
-             );
-           }
-       });
-       return {
-           MyComponent: MyComponent
-       }
-    });
-});
+import * as React from 'vendor/react';
+
+export function init(dispatcher, helpers, someStore) {       
+
+  class MyComponent extends React.Component {
+    constructor(props) {
+      super(props);
+      this._changeHandler = this._changeHandler.bind(this);
+      this._handleClick = this._handleClick.bind(this);
+      this.state = {
+        someItem = someStore.getSomeItem()
+      };
+    }
+
+    _changeHandler() {
+      this.setState(someStore.getData());
+    }
+    
+    _handleClick() {
+      dispatcher.dispatch({
+        actionType: 'RANDOM_CORPUS_REQUEST',
+        props: {}
+      }
+    }
+     
+    componentDidMount() {
+      someStore.addChangeListener(this._changeHandler);
+    }
+    
+    componentWillUnmount() {
+      someStore.removeChangeListener(this._changeHandler);
+    }
+    
+    render() {
+      return (
+        <div>
+          <h3>{this.props.title}</h3>
+          <p><a onClick={this._handleClick}>Get random corpus</a></p>
+          <p>{this.state.corpus}</p>
+        </div>
+      );
+    }
+  }
+
+  return {
+    MyComponent: MyComponent
+  };
+}   
 ```
 
 
