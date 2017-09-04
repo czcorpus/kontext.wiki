@@ -65,7 +65,7 @@ export function init(dispatcher, helpers, someStore) {
 }   
 ```
 
-
+:construction: This is outdated
 Then we define a page logic:
 
 ```typescript
