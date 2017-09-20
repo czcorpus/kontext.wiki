@@ -9,6 +9,7 @@
   * [Plug-in API](Plug-in-API)
   * [React components](React-components)
   * [UI translation](UI-translation)
+  * [Custom main menu sub-items](Custom-main-menu-subitems)
   * [General code guide](General-code-guide)
 * Future
   * [Development Outlook](Development-Outlook)
