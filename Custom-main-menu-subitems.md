@@ -72,7 +72,7 @@ class SomePlugin {
   init():void {
     this.pluginApi.getStores().mainMenuStore.bindDynamicItem(
       'ucnk-get-a-similar-corpus',
-      'Find a similar corpus based on my last search',
+      this.pluginApi.translate('my_plugin__find_a_similar_corpus_based_on_my_last_srch'),
       () => {
          // do stuff here, typically something like
            this.pluginApi.dispatcher().dispatch({
