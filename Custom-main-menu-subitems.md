@@ -57,6 +57,8 @@ Please note that while core sub-menu items are identified by both menu section i
 ```ts
 
 class SomePlugin {
+ 
+  private pluginApi:Kontext.PluginApi;
 
   // constructor omitted
 
