@@ -37,7 +37,7 @@ E.g. to add a custom item with two translations (English and Czech) to the "help
 
 <a name="custom_dynamic_items">#</a> **Custom dynamic items**
 
-Dynamic items are suitable for cases when the item's functionality is based on current UI stores state (i.e. it cannot be predefined as a bunch of constant arguments) and/or requires more complex behavior.
+Dynamic items are suitable for cases when the item's functionality is based on current UI Flux stores state (i.e. it cannot be predefined as a bunch of constant arguments) and/or requires more complex behavior.
 
 To define such an item, an "anchor" server item must be defined first. It is similar to the static items above, but there is just an *ident* and no URL, label, or arguments. This *ident* is then used by client-side code to refer to the item.
 
