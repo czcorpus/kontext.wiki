@@ -55,11 +55,17 @@ Please note that while core sub-menu items are identified by both menu section i
 ```
 
 ```ts
-this.layoutModel.getStores().mainMenuStore.bindDynamicItem(
-  'ucnk-get-a-similar-corpus',
-  'Find a similar corpus based on my last search',
-  () => {
-     // do stuff here
-  }
-);
+
+class SomePlugin {
+
+  // constructor omitted
+
+  this.pluginApi.getStores().mainMenuStore.bindDynamicItem(
+    'ucnk-get-a-similar-corpus',
+    'Find a similar corpus based on my last search',
+    () => {
+       // do stuff here
+    }
+  );
+}
 ```
