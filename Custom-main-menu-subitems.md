@@ -12,7 +12,26 @@ These are controlled by KonText core application and cannot be changed via a plu
 These are configured by an administrator of a concrete KonText installation. These custom items are always appended behind core items, i.e. it is not possible to add a custom item to a specified position within a menu item box (e.g. for 'Corpora', something like 'Available corpora', 'My custom item', 'My subcorpora', etc. cannot be done). There are two sub-types:
 
   1. [static items](#custom_static_items) are just URLs with localized text label
-  2. [dynamic items](#custom_dynamic_items) are server defined "anchors" with a respective client-side code which binds custom labels and event handlers
+  2. [dynamic items](#custom_dynamic_items) are server defined "anchors" with a respective client-side code which binds custom labels and event handlers.
+
+The functionality is in general handled by the *menu_items* plug-in. The following text describes use of its default implementation *default_menu_items*.
+
+First of all, a proper entry must be defined within *conf/config.xml* along with a JSON file containing custom menu items definition (at least a file containing an empty JSON object `{}` must be defined.
+
+```xml
+<kontext>
+...
+  <plugins>
+    ...
+      <menu_items>
+        <module>default_menu_items</module>
+        <data_path extension-by="default">/path/to/kontext/install/dir/conf/main-menu.json</data_path>
+      </menu_items>
+    ...
+  </plugins>
+...
+</kontext>
+```
 
 <a name="custom_static_items">#</a> **Custom static items**
 
