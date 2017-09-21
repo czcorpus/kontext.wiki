@@ -41,6 +41,8 @@ Dynamic items are suitable for cases when the item's functionality is based on c
 
 To define such an item, an "anchor" server item must be defined first. It is similar to the static items above, but there is just an *ident* and no URL, label, or arguments. This *ident* is then used by client-side code to refer to the item.
 
+Please note that while core sub-menu items are identified by both menu section identifier (e.g. "menu-new-query", "menu-concordance") and sub-menu item identifier (e.g. "new-query", "shuffle"), **custom dynamic items** are expected to have an **unique sub-menu item identifier** (i.e. there is no menu section specification; see below).
+
 ```json
 {
   "menu-corpora": [
