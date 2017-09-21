@@ -48,6 +48,7 @@ To define such an item, an "anchor" server item must be defined first. It is sim
       "type": "dynamic",
       "ident": "ucnk-get-a-similar-corpus"
     }
+  ]
 }
 ```
 
