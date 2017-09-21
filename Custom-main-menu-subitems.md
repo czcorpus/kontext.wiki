@@ -74,7 +74,11 @@ class SomePlugin {
       'ucnk-get-a-similar-corpus',
       'Find a similar corpus based on my last search',
       () => {
-         // do stuff here
+         // do stuff here, typically something like
+           this.pluginApi.dispatcher().dispatch({
+             actionType: 'MY_CUSTOM_FLUX_ACTION',
+             props: { /* ... (dynamic) action properties ... */ }
+           });
       }
     );
   }
