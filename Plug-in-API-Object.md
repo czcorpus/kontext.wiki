@@ -13,7 +13,7 @@ themselves (remember - plug-in attributes/state cannot be used for this).
 
 Get data from a request-scope shared storage. See *set_shared* for more details.
 
-<a name="plugin_api_get_environ">#</a> PluginApi.<b>get_environ(key, default=None)</b>
+<a name="plugin_api_get_environ">#</a> PluginApi.<b>get_from_environ(key, default=None)</b>
 
 Return a WSGI environment variable.
 
