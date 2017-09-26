@@ -45,6 +45,7 @@ The *PluginApi* is instantiated "per request".
   * [export](Plug-in-API---Export)
   * [footer_bar](Plug-in-API---Footer-Bar)
   * [getlang](Plug-in-API---Get-Language)
+  * [issue_reporting](Plug-in-API---Issue-Reporting)
   * [live_attributes](Plug-in-API---Live-Attributes)
   * [<del>locking</del>](Plug-in-API---Locking)
   * [menu_items](Plug-in-API---Menu-Items)
