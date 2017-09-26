@@ -110,13 +110,25 @@ import initSomePlugin from 'plugins/somePlugin/init';
 
 
 class ViewPageLogic {
-
+this.sortFormViews.SortFormView
     init():void {
         doSomeStuffBefore().then(
             () => {
                 return initSomePlugin(this.layoutModel.pluginApi());
-            () => {
-                // do stuff after
+            }
+        ).then(
+            (somePlugin) => {
+                this.layoutModel.renderReactComponent(
+                    somePlugin.getView(),
+                    document.getElementById('component-hook'),
+                    { /* some properties */ }
+                );    
+            }
+        ).then(
+            () => { /* do stuff after */ }
+        ).catch(
+            (err) => {
+                this.layoutModel.showMessage('error', err);
             }
         );
     }
