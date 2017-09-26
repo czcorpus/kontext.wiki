@@ -1,9 +1,9 @@
 React components & Flux pattern
 ===============================
 
-Starting from KonText version 0.7, [React](http://facebook.github.io/react/) (along with the [Flux pattern](https://facebook.github.io/flux/)) is a preferred way how to build dynamic components. Please avoid  creating components using concatenated HTML strings and/or jQuery objects.
+Starting from KonText version 0.11, [React](http://facebook.github.io/react/) (along with the [Flux pattern](https://facebook.github.io/flux/)) is the only way (except for D3.js generated charts) how to build dynamic components.
 
-Let's say we have a page:
+Let's say the page 'view.tmpl' contains a mounting point for some widget:
 
 ```html
 <section class="status">
@@ -11,6 +11,36 @@ Let's say we have a page:
 </section>
 ```
 
+We implement a plug-in which is used by some page logic (*js/pages/[something].ts*) to 
+insert a specific component. Our plugin is expected to return an initialized React
+component.
+
+```ts
+
+import {init as viewInit} from './view'; 
+
+export class MyStore extends SimplePageStore {
+   // ....
+}
+
+export class MyPlugin implements ISomeKontextWidget {
+
+    getView():React.Component {
+        return this.view;
+    }
+}
+
+export function init(pluginApi:Kontext.PluginApi):RSVP.Promise<ISomeKontextWidget> {
+    return new RSVP.Promise((resolve:(d)=>void, reject:(err)=>void) => {
+      const store = new MyStore();
+      const views = viewInit(pluginApi.dispatcher(), pluginApi.getComponentHelper(), store);
+      resolve(new MyPlugin(pluginApi, store, views.MyComponent));
+    });
+}
+
+```
+
+ 
 We define a React component (myViews.jsx):
 
 ```jsx
@@ -65,35 +95,29 @@ export function init(dispatcher, helpers, someStore) {
 }   
 ```
 
-:construction: This is outdated
-Then we define a page logic:
+Then we must define *myViews.d.ts* to be able to import our JSX file to TypeScript plug-in file.
 
-```typescript
-import doc = require('path/to/document');
-import util = require('path/to/util');
-import myViews = require('myViews');
+```ts
+export function init(dispatcher, helpers, someStore):{MyComponent:React.Component}
+```
 
-export class StatusStore extends util.SimplePageStore {
-  // ....
-}
+Now the core page logic (which is out of our control as plug-in developers) knows that it can do 
+something like this:
 
-export class MyPage extends doc.PageModel {
+```ts
 
-    someStore:utilSimplePageStore;
+import initSomePlugin from 'plugins/somePlugin/init';
 
-    constructor(conf:Kontext.Conf) {
-        super(conf);
-        this.someStore = new StatusStore();
-    }
-     
+
+class ViewPageLogic {
+
     init():void {
-        var components = myViews.init(
-            this.dispatcher, this.exportMixins(), this.someStore);
-        var properties = {title: 'My component'};
-        this.renderReactComponent(
-            components.MyComponent, 
-            document.getElementById('component-hook'),
-            properties
+        doSomeStuffBefore().then(
+            () => {
+                return initSomePlugin(this.layoutModel.pluginApi());
+            () => {
+                // do stuff after
+            }
         );
     }
 }
