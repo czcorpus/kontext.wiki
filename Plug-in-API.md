@@ -18,7 +18,7 @@ The *PluginApi* is instantiated "per request".
 
   * [set_shared(key, value)](Plug-in-API-Object#plugin_api_set_shared)
   * [get_shared(key, default=None)](Plug-in-API-Object#plugin_api_get_shared)
-  * [get_environ(key, default=None)](Plug-in-API-Object#plugin_api_get_environ)
+  * [get_from_environ(key, default=None)](Plug-in-API-Object#plugin_api_get_environ)
   * [redirect(url, code=303)](Plug-in-API-Object#plugin_api_redirect)
   * [cookies](Plug-in-API-Object#plugin_api_cookies)
   * [session](Plug-in-API-Object#plugin_api_session)
