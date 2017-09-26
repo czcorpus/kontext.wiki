@@ -3,7 +3,7 @@ React components & Flux pattern
 
 Starting from KonText version 0.11, [React](http://facebook.github.io/react/) (along with the [Flux pattern](https://facebook.github.io/flux/)) is the only way (except for D3.js generated charts) how to build dynamic components.
 
-Let's say the page 'view.tmpl' contains a mounting point for some widget:
+Let's say the page 'view.tmpl' contains a mounting point for some widget produced by "foo" plugin:
 
 ```html
 <section class="status">
@@ -11,7 +11,7 @@ Let's say the page 'view.tmpl' contains a mounting point for some widget:
 </section>
 ```
 
-We implement a plug-in which is used by some page logic (*js/pages/[something].ts*) to 
+We implement our version of "foo" plug-in which is used by some page logic (*js/pages/[something].ts*) to 
 insert a specific component. Our plugin is expected to return an initialized React
 component.
 
@@ -23,7 +23,7 @@ export class MyStore extends SimplePageStore {
    // ....
 }
 
-export class MyPlugin implements ISomeKontextWidget {
+export class MyFooPlugin implements PluginInterfaces.IFoo {
 
     getView():React.Component {
         return this.view;
@@ -34,7 +34,7 @@ export function init(pluginApi:Kontext.PluginApi):RSVP.Promise<ISomeKontextWidge
     return new RSVP.Promise((resolve:(d)=>void, reject:(err)=>void) => {
       const store = new MyStore();
       const views = viewInit(pluginApi.dispatcher(), pluginApi.getComponentHelper(), store);
-      resolve(new MyPlugin(pluginApi, store, views.MyComponent));
+      resolve(new MyFooPlugin(pluginApi, store, views.MyComponent));
     });
 }
 
@@ -106,7 +106,7 @@ something like this:
 
 ```ts
 
-import initSomePlugin from 'plugins/somePlugin/init';
+import initSomePlugin from 'plugins/foo/init';
 
 class ViewPageLogic {
     init():void {
