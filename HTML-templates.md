@@ -50,7 +50,8 @@ In Bonito/KonText templates it is quite a common practice to update and combine 
 
 ### <a name="to_json" href="#to_json">#</a> $to_json
 
-This is the most important function. It is used to encode data prepared by server for the client-application.
+This is the most important function used to export action result data for the client-application.
+Please note that the function is actually expected to generate only JSON-like code - a code which is a correct JavaScript code, without commands, functions etc. but not necessarily parseable as JSON.
 
 ```js
 require(['${client_model_dir}/${page_model}', 'conf'], function(pageSelf, conf) {
