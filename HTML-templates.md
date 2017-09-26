@@ -38,16 +38,6 @@ In Bonito/KonText templates it is quite a common practice to update and combine 
   * string (not escaped automatically)
 
 
-### <a name="update_params" href="#update_params">#</a> $update_params
-
-```html
-#set $common = [('foo', 1), ('bar', 2)]
-<ul>
-  <li><a href="$join_params($update_params($common, [('format', 'xml')]))">save as XML</a></li>
-  <li><a href="$join_params($update_params($common, [('format', 'csv')]))">save as CSV</a></li>
-</ul>
-```
-
 ### <a name="to_json" href="#to_json">#</a> $to_json
 
 This is the most important function used to export action result data for the client-application.
