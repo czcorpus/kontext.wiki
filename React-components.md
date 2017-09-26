@@ -108,9 +108,7 @@ something like this:
 
 import initSomePlugin from 'plugins/somePlugin/init';
 
-
 class ViewPageLogic {
-this.sortFormViews.SortFormView
     init():void {
         doSomeStuffBefore().then(
             () => {
