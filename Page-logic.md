@@ -1,7 +1,7 @@
 KonText page logic
 ==================
 
-In general, each page has its own JavaScript module counterpart which manages all the necessary operations. These modules are located in *public/files/js/tpl*. A page itself contains typically only a short snippet of code which calls module's *init()* method passing some data to it:
+In general, each page (e.g. *first_form* for entering a query)  has its own JavaScript module counterpart which runs a respective client-side application for the page. These modules are located in *public/files/js/pages*. A page itself contains typically only a short snippet of code which calls module's *init()* method passing some data to it:
 
 ```js
 // this is how the first_form page is initialized
@@ -27,5 +27,7 @@ define(['tpl/document'], function (layoutModule) {
 });
 ```
 
-
 For React+Flux code, *PageModel* provides several global stores (e.g. *MessageStore*) and view components (e.g. *Messages*, *PopupBox*).
+
+A typical page logic initializes all the required Flux stores (using page data dumped by server-side to the *conf* object) and renders all the top level React components. Many of these actions are
+asynchronous which means that the initialization is typically performed as a chain of promises.
