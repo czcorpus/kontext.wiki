@@ -37,6 +37,7 @@ The *PluginApi* is instantiated "per request".
 
   * [application_bar](Plug-in-API---Application-Bar)
   * [auth](Plug-in-API---Auth)
+  * [chart_export](Plug-in-API---Chart-Export)
   * [conc_cache](Plug-in-API---Concordance-Cache)
   * [conc_persistence](Plug-in-API---Concordance-Persistence) 
   * [corparch](Plug-in-API---Corpora-Archive)
@@ -45,11 +46,14 @@ The *PluginApi* is instantiated "per request".
   * [footer_bar](Plug-in-API---Footer-Bar)
   * [getlang](Plug-in-API---Get-Language)
   * [live_attributes](Plug-in-API---Live-Attributes)
-  * [locking](Plug-in-API---Locking)
+  * [<del>locking</del>](Plug-in-API---Locking)
   * [menu_items](Plug-in-API---Menu-Items)
   * [query_storage](#plugin_query_storage)
   * [sessions](Plug-in-API---Sessions)
   * [settings_storage](Plug-in-API---Settings-Storage)
+  * [subcmixer](Plug-in-API---Subcmixer)
   * [subc_restore](Plug-in-API---Subcorpus-Restore)
+  * [syntax_viewer](Plug-in-API---Syntax-Viewer)
   * [taghelper](Plug-in-API---Tag-Helper)
   * [user_items](Plug-in-API---User-Items)
+
