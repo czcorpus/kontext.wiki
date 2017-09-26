@@ -3,6 +3,7 @@ Action methods
 
 * [Intro](#intro)
 * [Annotations](#annotations)
+  * accept_kwargs (deprecated)
   * [access_level](#annotation_access_level)
   * [apply_semi_persist_args](#annotation_apply_semi_persist_args)
   * [http_method](#annotation_http_method)
