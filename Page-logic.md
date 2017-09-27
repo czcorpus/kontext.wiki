@@ -1,7 +1,7 @@
 KonText page logic
 ==================
 
-In general, each page (e.g. *first_form* for entering a query)  has its own JavaScript module counterpart which runs a respective client-side application for the page. These modules are located in *public/files/js/pages*. A page itself contains typically only a set of dumped server data used by the client-side and a few lines of page model initialization:
+In general, each page (e.g. *first_form* for entering a query)  has its own JavaScript module counterpart which runs a respective client-side application for the page. These modules are located in *public/files/js/pages*. A page itself (i.e. its inline JavaScript code within the *script* tag) contains typically only a set of dumped server data used by the client-side and a few lines of page model initialization:
 
 ```js
 // this is how the first_form page is initialized
