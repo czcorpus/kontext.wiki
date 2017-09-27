@@ -25,7 +25,9 @@ export class SomePageModel {
     }
 
     init():void {
-       // do the work here
+       // e.g.:
+       this.layoutModel.getStores().mainMenuStore.disableMenuItem('menu-view');
+       // do the work here ...
     }
 }
 
