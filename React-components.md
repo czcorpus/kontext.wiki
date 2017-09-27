@@ -3,7 +3,9 @@ React components & Flux pattern
 
 Starting from KonText version 0.11, [React](http://facebook.github.io/react/) (along with the [Flux pattern](https://facebook.github.io/flux/)) is the only way (except for D3.js generated charts) how to build dynamic components.
 
-Let's say the page 'view.tmpl' contains a mounting point for some widget produced by "foo" plugin:
+The following text contains an example how a fictional plug-in integrates into a fictional page. Let's say there is an action *stats* along with a respective template *tmpl/stats.tmpl* and client-side page logic *public/files/js/pages/stats.ts*. We as plug-in developers cannot change what the page logic *stats.ts* does. The page logic is designed in a way it expects different plug-ins (some of them optional) to be initialized on the page. In other words, there is a chain of initialization steps where some of the steps are reserved for plug-ins. I.e. once we implement a plug-in properly, our code becomes a component of the page.
+
+Now let's assume KonText's *stats* page supports some plugin *foo*. The HTML template *stats.tmpl* defines a mounting point for the plugin:
 
 ```html
 <section class="status">
@@ -11,9 +13,14 @@ Let's say the page 'view.tmpl' contains a mounting point for some widget produce
 </section>
 ```
 
-We implement our version of "foo" plug-in which is used by some page logic (*js/pages/[something].ts*) to 
-insert a specific component. Our plugin is expected to return an initialized React
-component.
+To implement a plug-in, we will need the following:
+
+* plug-in class along with some Flux stores we need to implement the functionality we want,
+* a React component KonText will insert into the *stats* page,
+* a *.d.ts* file for the React component to be able to import it to module where our Plug-in class is defined,
+* optionally some translations for messages/labels/etc. used in our component.
+
+### Plug-in class
 
 ```ts
 
