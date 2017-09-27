@@ -21,6 +21,14 @@ To implement a plug-in, we will need the following:
 
 ### Plug-in class
 
+Client-side plug-in classes must also (just like the server ones in Python) implement 
+prescribed interfaces (see *public/files/js/types/plugins.d.ts*) but in may cases these interfaces
+are quite simple because the plug-ins communicate mostly by:
+
+* receiving Flux action messages (which is not part of any interface)
+* being called by React views (mostly obtaining data via getters) to collect state; in this case the interface is between a store and a React component - both implemented within a plug-in - i.e. outside of KonText core code.
+
+
 ```ts
 
 import {init as viewInit} from './view'; 
