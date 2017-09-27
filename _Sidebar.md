@@ -7,7 +7,7 @@
   * [KonText page logic](Page-logic)
   * [Plug-ins introduction](Plug-ins-introduction)
   * [Plug-in API](Plug-in-API)
-  * [React components](React-components)
+  * [Developing a client-side plug-in](Developing-a-client-side-part-of-a-plug-in)
   * [UI translation](UI-translation)
   * [Custom main menu sub-items](Custom-main-menu-subitems)
   * [General code guide](General-code-guide)
