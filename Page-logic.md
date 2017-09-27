@@ -12,7 +12,7 @@ require(['tpl/firstForm', 'conf'], function (firstForm, conf) {
 });
 ```
 
-A page model may extend (or incorporate in some other way) the *document.PageModel* object which manages page layout operations (i.e. the operations we can expect on any page):
+A page model may extend (or incorporate in some other way) the *document.PageModel* object which manages page layout operations (i.e. the operations we can expect on any page). The *document.PageModel* provides several global stores (e.g. *MessageStore*) and view components (e.g. *Messages*, *PopupBox*, *ModalOverlay*) used throughout the application. 
 
 ```ts
 
@@ -38,7 +38,5 @@ export function init(conf:Kontext.Conf):void {
 }
 ```
 
-For React+Flux code, *PageModel* provides several global stores (e.g. *MessageStore*) and view components (e.g. *Messages*, *PopupBox*).
-
 A typical page logic initializes all the required Flux stores (using page data dumped by server-side to the *conf* object) and renders all the top level React components. Many of these actions are
-asynchronous which means that the initialization is typically performed as a chain of promises.
+asynchronous which means that the initialization is typically performed as a chain of promises (see e.g. [firsForm.ts](https://github.com/czcorpus/kontext/blob/master/public/files/js/pages/firstForm.ts).
