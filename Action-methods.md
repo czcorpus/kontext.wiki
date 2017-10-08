@@ -14,11 +14,11 @@ Action methods
   * [template](#annotation_template)
 
 <a name="intro"></a>
-Action methods are controller's (= classed derived from *kontext.Kontext*) methods mapped to HTTP requests. Currently there is no configurable/dynamic routing which means the mapping is partially hardcoded in **public/app.py**.
+Action methods are controller's (= class derived from *kontext.Kontext*) methods mapped to HTTP requests. Currently there is no configurable/dynamic routing which means the mapping is partially hardcoded in **public/app.py**.
 
 | URL pattern | controller package       | notes |
 |-------------|--------------------------|-------|
-| **/**[method_name] | **actions.concordance** | from historical reasons, concordance-related methods are mapped directly to the root URL |
+| **/**[method_name] | **actions.concordance** | for historical reasons, concordance-related methods are mapped directly to the root URL |
 | **/fcs/**[method_name] | **actions.fcs** | Federated Content Search |
 | **/user/**[method_name] | **actions.user** | user-related actions (login, logout, profile,...) |
 | **/subcorpus/**[method_name] | **actions.subcorpus** | subcorpus actions (create, list,...) |
