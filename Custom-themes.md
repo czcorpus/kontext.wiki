@@ -58,7 +58,7 @@ The default kontext logo
 can be changed via the following settings:
 
 * *logo* - a path to a file containing a logo
-* *logo_mouseover* - an optional path to a logo to be shown once user mouses over the logo area
+* *logo_mouseover* - an optional path to a logo to be shown once user moves mouse over the logo area
 * *logo_href* - an optional custom hyperlink for the logo (the default one is the root URL); dynamic string replacements are not supported
 * *logo_inline_css* - an optional inline CSS applied to the logo image (typically, a *width* and *height* are defined there)
 
