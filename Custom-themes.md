@@ -60,7 +60,7 @@ can be changed via the following settings:
 * *logo* - a path to a file containing a logo
 * *logo_mouseover* - an optional path to a logo to be shown once user mouses over the logo area
 * *logo_href* - an optional custom hyperlink for the logo (the default one is the root URL); dynamic string replacements are not supported
-* *logo_style* - an optional inline CSS applied to the logo image (typically, a *width* and *height* are defined there)
+* *logo_inline_css* - an optional inline CSS applied to the logo image (typically, a *width* and *height* are defined there)
 
 ```xml
 <kontext>
@@ -69,7 +69,7 @@ can be changed via the following settings:
       <logo>kontext-logo.png</logo>
       <logo_mouseover>kontext-logo_s.png</logo_mouseover>
       <logo_href>http://kontext.korpus.test/first_form</logo_href>
-      <logo_style>width: 208px;height: 68px</logo_style>
+      <logo_inline_css>width: 208px;height: 68px</logo_inline_css>
       <fonts>
         <item>https://fonts.googleapis.com/css?family=Cousine:400|Roboto:300,400,400italic,700,700italic|Roboto+Condensed:400,700&amp;subset=latin,latin-ext</item>
       </fonts>
