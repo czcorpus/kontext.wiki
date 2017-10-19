@@ -23,7 +23,31 @@ frontends and backends. It means that in case you need a special functionality,
 it will be probably enough to extend this plug-in by an empty class and 
 add your frontend or backend (depending on what needs to be customized).
 
-Sample config:
+## Sample configuration
+
+
+### config.xml
+
+```xml
+<kontext>
+...
+  <plugins>
+    ...
+    <corparch>
+      <module>default_corparch</module>
+      <js_module>ucnkCorparch</js_module>
+      <file>/path/to/kontext/conf/corplist.xml</file>
+    </corparch>
+    <token_detail>
+      <module>default_token_detail</module>
+      <js_module>defaultTokenDetail</js_module>
+      <backends>/path/to/kontext/conf/token-detail-providers.json</backends>
+    </token_detail>
+  </plugins>
+</kontext>
+```
+
+### token-detail-providers.json
 
 ```json
 
@@ -50,13 +74,20 @@ Sample config:
 ]
 ```
 
+### corplist.xml
+
 In a corpora configuration file (*corplist.xml*), a corpus we want to be used along with this service must define a token detail provider:
 
 ```xml
-<corpus ident="intercorp_v9_en">  
-  <token_detail>
-    <provider>wiktionary_for_ic_9_en</provider>
-    <provider>other_provider</provider>
-  </token_detail>
-</corpus>
+<kontext>
+  <corplist>
+    <corpus ident="intercorp_v9_en">  
+      <token_detail>
+        <provider>wiktionary_for_ic_9_en</provider>
+        <provider>other_provider</provider>
+      </token_detail>
+    </corpus>
+    ...
+  </corplist>
+</kontext>
 ```
