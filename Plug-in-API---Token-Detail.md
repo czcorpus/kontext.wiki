@@ -62,7 +62,7 @@ add your frontend or backend (depending on what needs to be customized).
     "frontend": "plugins.default_token_detail.frontends.RawHtmlFrontend",
     "conf": {
       "server": "en.wiktionary.org",
-      "path": "/w/index.php?title={0}&action=render",
+      "path": "/w/index.php?title={lemma}&action=render",
       "ssl": true,
       "port": 443
     }
