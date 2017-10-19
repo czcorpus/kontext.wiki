@@ -45,7 +45,7 @@ The *PluginApi* is instantiated "per request".
   * [export](Plug-in-API---Export)
   * [footer_bar](Plug-in-API---Footer-Bar)
   * [getlang](Plug-in-API---Get-Language)
-  * [issue_reporting](Plug-in-API---Issue-Reporting)
+  * [issue_reporting](Plug-in-API---Issue-Reporting) :new: 
   * [live_attributes](Plug-in-API---Live-Attributes)
   * [<del>locking</del>](Plug-in-API---Locking)
   * [menu_items](Plug-in-API---Menu-Items)
@@ -56,5 +56,6 @@ The *PluginApi* is instantiated "per request".
   * [subc_restore](Plug-in-API---Subcorpus-Restore)
   * [syntax_viewer](Plug-in-API---Syntax-Viewer)
   * [taghelper](Plug-in-API---Tag-Helper)
+  * [token_detail](Plug-in-API---Token-Detail) :new:
   * [user_items](Plug-in-API---User-Items)
 
