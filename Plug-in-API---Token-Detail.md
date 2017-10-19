@@ -1,6 +1,6 @@
 # [Plug-ins](Plug-in-API#kontext_extensions_modifications) / [token_detail]
 
-interface: **plugins.abstract.token_detail.AbstractUserItems**
+interface: **plugins.abstract.token_detail.AbstractTokenDetail**
 
 type: **optional**
 
