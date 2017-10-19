@@ -42,6 +42,10 @@ Sample config:
       "ssl": true,
       "port": 443
     }
+  },
+  {
+    "ident": "other_provider",
+    "...": "..... etc ..."
   }
 ]
 ```
@@ -52,6 +56,7 @@ In a corpora configuration file (*corplist.xml*), a corpus we want to be used al
 <corpus ident="intercorp_v9_en">  
   <token_detail>
     <provider>wiktionary_for_ic_9_en</provider>
+    <provider>other_provider</provider>
   </token_detail>
 </corpus>
 ```
