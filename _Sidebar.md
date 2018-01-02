@@ -13,8 +13,9 @@
   * [General code guide](General-code-guide)
 * Future
   * [Development Outlook](Development-Outlook)
-  * [Upcoming release 0.11](Upcoming-release-0.11)
+  * [Upcoming release 0.12](Upcoming-release-0.12)
   * Previous roadmaps
+    * [Release 0.11](Upcoming-release-0.11)
     * [Release 0.10](Upcoming-release-0.10)
     * [Release 0.9](Upcoming-release-0.9)
     * [Release 0.8](Upcoming-release-0.8)
