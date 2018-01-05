@@ -71,7 +71,7 @@ An example of one GQC tool that includes an abstraction of morphology is impleme
   * current status: being implemented in the CNC
   * properties: comparison of two frequencies in the same corpus/between two corpora; lexical richness; statistical confidence based on random samples
 
-### Multidimensional frequency distribution with visualisation :construction:
+### Multidimensional frequency distribution with visualisation :heavy_check_mark:
   * motivation: enabling two-(or more-)dimensional frequency distributions, e.g. for a combination of txtype and publication year OR education and genre
   * current status: one-dimensional frequency distributions only
   * properties: structural attributes only; attractive visualisations; related with statistical module (contingency tables, correlations); possibly n dimensions; inspiration e.g. [here](http://webpivottable.com/)
