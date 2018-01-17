@@ -6,7 +6,7 @@
 
 * keyboard shortcuts (e.g. "open the filter form", "open the sorting form",...)
 * multi-dimensional frequency distribution (Manatee should be able to do this but this must be tested first)
-  * produce some time-based charts (e.g. a frequency of a word during time)
+  * <del>produce some time-based charts (e.g. a frequency of a word during time)</del>
 
 
 
