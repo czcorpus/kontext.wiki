@@ -12,6 +12,7 @@
 
  * nested matches filter (a function already in *bonito-open*)
  * first hits in docs filter (a function already in *bonito-open*)
+ * mixed mode for attribute displaying (directly in text for KWIC, on mouse-over for other tokens)
 
 ### Better support for time-based data
  * produce some time-based charts (e.g. a frequency of a word during time)
