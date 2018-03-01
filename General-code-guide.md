@@ -4,12 +4,18 @@
 
 ### Used technologies
 
-* core UI functionality and plug-ins for general use should be implemented as [React](https://facebook.github.io/react/) components along with the [Flux](https://facebook.github.io/flux/) architectural pattern
+* core UI functionality and plug-ins views for general use should be implemented in [React](https://facebook.github.io/react/)
+  * use [TSX](https://www.typescriptlang.org/docs/handbook/jsx.html)
   * use functional components if possible; state should present in components representing some high level UI blocks (e.g. a form, result data list etc.).
   * generate state by fetching data from stores' getters
     * sometimes this is not necessary (e.g. simple flags like "hintVisible?")
-* at least non-jsx code should be written in TypeScript avoiding *any* type as much as possible
-* use Immutable.js for store collections
+* component logic should be based either on *SimpleUIModel* (legacy one) or *StatelessModel&lt;T&gt;* (current one).
+  * please note that while inspired by [Flux](https://facebook.github.io/flux/) architectural pattern, both models above violate (in case of *SimpleUIModel* quite significantly) recommended practices of the pattern:
+    * async operations are run within models (*StatelessModel&lt;T&gt;* provides an improved handling of side-effects) 
+    * there are no action creators, actions are typically dispatched directly from React components
+    * models try to encapsulate whole business logic to avoid *Action creator* vs. *Reducer* dilemma known from Redux
+    * *StatelessModel&lt;T&gt;* tries to provide best from both (functional vs. object) worlds
+  * use Immutable.js for storing collections
 
 
 ### Code
