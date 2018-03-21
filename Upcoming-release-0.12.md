@@ -2,7 +2,11 @@
 
 ## New Features
 
-### Plug-in [token_detail]
+### Plug-in [token_connect]
+
+### Plug-in [kwic_connect]
+
+### CQL editor with syntax highlighting and some basic value validation
 
 ### Concordance view
 
@@ -13,8 +17,11 @@
  * nested matches filter (a function already in *bonito-open*)
  * first hits in docs filter (a function already in *bonito-open*)
  * mixed mode for attribute displaying (directly in text for KWIC, on mouse-over for other tokens)
+ * improved default corpus selection (in case nothing is specified) based on user query history
 
 ### Better support for time-based data
  * produce some time-based charts (e.g. a frequency of a word during time)
 
 ## Internal Changes
+
+ * all the React components rewritten to TypeScript
