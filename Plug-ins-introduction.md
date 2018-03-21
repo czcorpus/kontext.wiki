@@ -237,22 +237,18 @@ In case of optional plug-ins the *init.ts* module should provide a default expor
 
 ```ts
 
-export class MyPluginClass {
+export class MyPluginClass implements PluginInterfaces.SomePlugin.Plugin {
 // some implementation
 }
 
-export default function initMyPlugin(pluginApi:Kontext.PluginApi):RSVP.Promise<MyPluginClass> {
-    return new RSVP.Promise<MyPluginClass>((resolve:(v)=>void, reject:(err)=>void) => {
-        resolve(new MyPluginClass());
-    });
+export default function init(pluginApi:Kontext.PluginApi):MyPluginClass {
+    return new MyPluginClass();
 }
 ```
 
-Please note that a *Promise* is expected to be returned. This ensures that all the initialization is done properly even if there are some asynchronous actions involved. While possible, it is not recommended to include a time consuming initialization actions in the function above as plug-ins may wait one for another. It is always a better way to e.g. load server data as late as possible (e.g. once user opens a widget).
+Plugin factory should work in a synchronous way - any asynchronous operations (e.g. data loading) should be triggered by user interaction (e.g. user opens a widget for the first time => we load some data from server). 
 
-Some plug-in objects are required to implement an interface. For more details see *js/types/plugins.d.ts*.
-
-Due to the architecture used by KonText (React+Flux), most of the communication is performed via actions send by components to stores.
+Due to the architecture used by KonText, most of the communication is performed via actions send by components to stores.
 
 
 
