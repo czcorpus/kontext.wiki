@@ -19,6 +19,7 @@
  * mixed mode for attribute displaying (directly in text for KWIC, on mouse-over for other tokens)
  * improved default corpus selection (in case nothing is specified) based on user query history
  * improve concordance export (refs headings)
+ * async. exports with notification
 
 ### Better support for time-based data
  * produce some time-based charts (e.g. a frequency of a word during time)
