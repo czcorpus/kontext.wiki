@@ -11,7 +11,7 @@
 * [Client-side notes](#client_side_notes)
   * [Mixing internal and external dependencies](#client_side_notes__mixing_external_and_internal_deps)
   * [Additional notes for the client-side](#client_side_notes__additional_notes_for_the_client_side)
-* [Code guidelines](#code_guidelines)
+* [Best practices](#best_practices)
 
 <a name="#motivation"></a>
 Motivation
@@ -317,14 +317,25 @@ Please note that the path is relative to *public/files/js* and there is no suffi
   * Some plug-ins (application_bar, footer_bar) support linking of an external JavaScript/CSS files (KonText generates respective *link* elements for them). Always link only resources you know well as this function may cause tricky security issues
 
 
-<a name="code_guidelines"></a>
-Code guidelines
----------------
+<a name="best_practices"></a>
+Best Practices
+--------------
 
-It is recommended to add at least the following information to plug-in's module docstring:
+### Directory structure, files
 
-* 3rd party libraries needed to run the plug-in
-* required config.xml entries to properly configure the plug-in (ideally using [RelaxNG compact syntax])(http://www.relaxng.org/compact-tutorial-20030326.html)
-* required data model (custom database schema, change in existing records etc.)
+Each plug-in should be inside a package:
 
-Because KonText is slowly moving towards [React](http://facebook.github.io/react/)-based components and [Flux](https://facebook.github.io/flux/)-based architecture we strongly recommend to implement any new functionality as React views with appropriate Flux Stores. Please see [React-components](React-components) for more information.
+```
+lib/plugins/my_plugin/
+lib/plugins/my_plugin/__init__.py
+lib/plugins/my_plugin/config.rng
+lib/plugins/my_plugin/README.md
+```
+
+The package directory should contain a file named `config.rng` containing a [RelaxNG](http://www.relaxng.org/) schema describing plug-in configuration inside a respective subtree of `config.xml`. Thanks to this, KonText validation script is able to test application configuration for errors.
+
+The package directory should also contain a `README.md` file containing a brief description of the plug-in. It is recommended to put also the following sections: 
+  * **Exposed HTTP methods** to describe whether there is a custom HTTP communication between plug-in client-side part and its server-side
+  * **Exported tasks** describing custom Celery tasks plug-in defines (e.g. for regular clean-up or some asynchronous processing
+  * **Reusability** - to let other users know whether the plug-in is designed for general use and what are possible obstacles.
+  * **External dependencies** for both client and server-side so an administrator of a KonText instance is able to update in-house configurations and scripts
