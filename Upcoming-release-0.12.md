@@ -27,3 +27,6 @@
 ## Internal Changes
 
  * all the React components rewritten to TypeScript
+ * improved logging to ElasticSearch (using Redis list type)
+ * faster deployment times (0.4 * orig. time)
+ * validation of main + plug-in configurations
