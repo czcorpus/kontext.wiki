@@ -20,7 +20,8 @@
  * improved default corpus selection (in case nothing is specified) based on user query history
  * improve concordance export (refs headings)
  * async. exports with notification
- * navigate using arrow keys in corparch widget search results
+ * improved navigation in query form (TAB, arrow keys)
+   * navigate using arrow keys in corparch widget search results
 
 ### Better support for time-based data
  * produce some time-based charts (e.g. a frequency of a word during time)
