@@ -85,3 +85,4 @@ An example of one GQC tool that includes an abstraction of morphology is impleme
 ### 1) Linking to corpora that have their web presentations
 E.g. if we create a parliamentary corpus from [Czech Parliament data](http://www.psp.cz/eknih/index.htm), or for corpus search over existing digital libraries in Kramerius like http://www.digitalniknihovna.cz/. 
   - a document title displayed in the token detail that would also serve as a link
+  - document attributes might show better formatted and next to the `doc id`
