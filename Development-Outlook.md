@@ -2,7 +2,7 @@
 * [Query construction](#query_construction)
 * [User corpora and subcorpora](#user_corpora_and_subc)
 * [Frequency data](#frequency_data)
-
+* [Document view / Reading interface](#document-view--reading-interface)
 
 ***
 
@@ -36,15 +36,6 @@ Please do get in touch with us in case you are thinking about similar functional
 An example of one GQC tool that includes an abstraction of morphology is implemented in [Korp](http://spraakbanken.gu.se/korp/#?corpus=fsbbloggvuxna,magmakolumner,informationstidningar,lagtexter,myndighet,propositioner,barnlitteratur,fsbessaistik,fsbsakprosa,fsbskonlit1960-1999,fsbskonlit2000tal,ungdomslitteratur,fnb1999,fnb2000,hbl1991,hbl1998,hbl1999,hbl20122013,hbl2014,jakobstadstidning1999,jakobstadstidning2000,pargaskungorelser2011,pargaskungorelser2012,sydosterbotten2010,sydosterbotten2011,sydosterbotten2012,sydosterbotten2013,sydosterbotten2014,vasabladet1991,vasabladet2012,vasabladet2013,vasabladet2014,abounderrattelser2012,abounderrattelser2013,osterbottenstidning2011,osterbottenstidning2012,osterbottenstidning2013,osterbottenstidning2014,borgabladet,vastranyland,at2012,ostranyland,astra1960-1979,astranova,bullen,fanbararen,finsktidskrift,forumfeot,hankeiten,hanken,jft,kallan,meddelanden,nyaargus,studentbladet,svenskbygden,romi,romii,rom99,storsuc,bloggmix1998,bloggmix1999,bloggmix2000,bloggmix2001,bloggmix2002,bloggmix2003,bloggmix2004,bloggmix2005,bloggmix2006,bloggmix2007,bloggmix2008,bloggmix2009,bloggmix2010,bloggmix2011,bloggmix2012,bloggmix2013,bloggmix2014,bloggmixodat,twitter,gp1994,gp2001,gp2002,gp2003,gp2004,gp2005,gp2006,gp2007,gp2008,gp2009,gp2010,gp2011,gp2012,gp2013,gp2d,press65,press76,press95,press96,press97,press98,webbnyheter2001,webbnyheter2002,webbnyheter2003,webbnyheter2004,webbnyheter2005,webbnyheter2006,webbnyheter2007,webbnyheter2008,webbnyheter2009,webbnyheter2010,webbnyheter2011,webbnyheter2012,webbnyheter2013,attasidor,dn1987,ordat,fof,snp7879,suc3,sfs,wikipedia-sv,talbanken&cqp=%5Bpos%20!%3D%20%22JJ%22%20%26%20pos%20%3D%20%22JJ%22%5D&search_tab=1&lang=en): 
   - a nice thing is that it keeps the abstracted view, unlike our current tag builder, that leaves the user with the textual tag only (string with maybe some regex), once the tag is constructed. 
   - A not so nice thing is that it doesn't filter possible choices dynamically like the current Kontext tag builder, or Dan's [Interset tag builder](http://quest.ms.mff.cuni.cz/cgi-bin/interset/index.pl)
-
-### Support for syntactically annotated corpora
-
-  * motivation: obvious
-  * current status: no such functionality; large syntactically annotated corpora do exist, but in experimental version only
-  * properties: on the interface level dependence trees only; KonText would create a complex CQL query based on a subtree the user has constructed and display the result as a dependency tree
-  * notice: functionality already implemented in KorAP and PML-TQ
-    * however: PML-TQ is complex and can only handle small datasets (a few milion tokens). It cannot easily output concordances. KorAP is so far impossible to test. I (Pavel S.) asked authors, they say it is running, but I cannot get access.
-    * We have started with *different, simplistic approach*, but it just may be good enough: http://ufal.mff.cuni.cz/lindat-kontext. This may be sufficient for simple queries. Ideally we would add *visualisation of the syntactic tree*. Again, the simplest solution would be just (SVG) pictures of the trees prepared ahead, e.g. by TrEd, and stored on the server.
 
 ## User corpora and subcorpora <a name="user_corpora_and_subc"></a>
 
@@ -85,3 +76,12 @@ An example of one GQC tool that includes an abstraction of morphology is impleme
 
 
 [1]: https://spraakbanken.gu.se/korp/#?lang=en&stats_reduce=word&cqp=%5B%5D&corpus=fsbbloggvuxna,magmakolumner,informationstidningar,lagtexter,myndighet,propositioner,barnlitteratur,fsbessaistik,fsbsakprosa,fsbskonlit1960-1999,fsbskonlit2000tal,ungdomslitteratur,fnb1999,fnb2000,hbl1991,hbl1998,hbl1999,hbl20122013,hbl2014,jakobstadstidning1999,jakobstadstidning2000,pargaskungorelser2011,pargaskungorelser2012,sydosterbotten2010,sydosterbotten2011,sydosterbotten2012,sydosterbotten2013,sydosterbotten2014,vasabladet1991,vasabladet2012,vasabladet2013,vasabladet2014,abounderrattelser2012,abounderrattelser2013,osterbottenstidning2011,osterbottenstidning2012,osterbottenstidning2013,osterbottenstidning2014,borgabladet,vastranyland,at2012,ostranyland,astra1960-1979,astranova,bullen,fanbararen,finsktidskrift,forumfeot,hankeiten,hanken,jft,kallan,meddelanden,nyaargus,studentbladet,svenskbygden,romi,romii,rom99,storsuc,bloggmix1998,bloggmix1999,bloggmix2000,bloggmix2001,bloggmix2002,bloggmix2003,bloggmix2004,bloggmix2005,bloggmix2006,bloggmix2007,bloggmix2008,bloggmix2009,bloggmix2010,bloggmix2011,bloggmix2012,bloggmix2013,bloggmix2014,bloggmix2015,bloggmixodat,twitter,gp1994,gp2001,gp2002,gp2003,gp2004,gp2005,gp2006,gp2007,gp2008,gp2009,gp2010,gp2011,gp2012,gp2013,gp2d,press65,press76,press95,press96,press97,press98,webbnyheter2001,webbnyheter2002,webbnyheter2003,webbnyheter2004,webbnyheter2005,webbnyheter2006,webbnyheter2007,webbnyheter2008,webbnyheter2009,webbnyheter2010,webbnyheter2011,webbnyheter2012,webbnyheter2013,attasidor,dn1987,ordat,fof,sfs,snp7879,suc3,wikipedia-sv,talbanken&search=lemgram%7Ci_första_hand..abm.1&word_pic&show_map&result_tab=3
+
+## Document view / Reading interface
+  * Motivation: Many use cases, especially outside linguistics, need to read and study the whole document
+  * current status: there is the `token detail` whose context size can be set. There is also `doc.source` attribute that can point to the original document. 
+  * properties: This is a complex problem, potentially we can create even a separate "close reading" application. But as a first step we could allow to configure visualisation of `<doc>` attributes either in the concordance or token detail view and go from there. 
+
+### 1) Linking to corpora that have their web presentations
+E.g. if we create a parliamentary corpus from [Czech Parliament data](http://www.psp.cz/eknih/index.htm), or for corpus search over existing digital libraries in Kramerius like http://www.digitalniknihovna.cz/. 
+  - a document title displayed in the token detail that would also serve as a link
