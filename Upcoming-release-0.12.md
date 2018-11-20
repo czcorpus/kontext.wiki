@@ -23,9 +23,6 @@
  * improved navigation in query form (TAB, arrow keys)
    * navigate using arrow keys in corparch widget search results
 
-### Better support for time-based data
- * produce some time-based charts (e.g. a frequency of a word during time)
-
 ## Internal Changes
 
  * all the React components rewritten to TypeScript
