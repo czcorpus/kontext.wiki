@@ -13,7 +13,7 @@
   * [General code guide](General-code-guide)
 * Future
   * [Development Outlook](Development-Outlook)
-  * [Upcoming-release-0.13)(Upcoming-release-0.13)
+  * [Upcoming-release-0.13](Upcoming-release-0.13)
   * Previous roadmaps
     * [Release 0.12](Upcoming-release-0.12)
     * [Release 0.11](Upcoming-release-0.11)
