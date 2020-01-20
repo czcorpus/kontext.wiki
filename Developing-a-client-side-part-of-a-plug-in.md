@@ -1,6 +1,6 @@
 # Developing a client side part of a plug in (React, Flux etc.)
 
-** Note: the documentation is outdated **
+**Note: the documentation is outdated**
 
 
 Starting from KonText version 0.11, [React](http://facebook.github.io/react/) (along with the [Flux pattern](https://facebook.github.io/flux/)) is the only way (except for D3.js generated charts) how to build dynamic components.
