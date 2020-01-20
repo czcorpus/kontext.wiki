@@ -1,5 +1,8 @@
 # Developing a client side part of a plug in (React, Flux etc.)
 
+** Note: the documentation is outdated **
+
+
 Starting from KonText version 0.11, [React](http://facebook.github.io/react/) (along with the [Flux pattern](https://facebook.github.io/flux/)) is the only way (except for D3.js generated charts) how to build dynamic components.
 
 The following text contains an example how a fictional plug-in integrates into a fictional page. Let's say there is an action *stats* along with a respective template *tmpl/stats.tmpl* and client-side page logic *public/files/js/pages/stats.ts*. We as plug-in developers cannot change what the page logic *stats.ts* does. The page logic is designed in a way it expects different plug-ins (some of them optional) to be initialized on the page. In other words, there is a chain of initialization steps where some of the steps are reserved for plug-ins. I.e. once we implement a plug-in properly, our code becomes a component of the page.
