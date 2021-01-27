@@ -1,5 +1,7 @@
 # Corplist.XML
 
+The corplist.xml file contains the definitions for a specific corpus. It defines some default behaviour as well as keywords and related interfaces.
+
 ## Spoken corpora
 
 ### A corpus with both audio and overlapping
