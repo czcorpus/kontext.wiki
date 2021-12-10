@@ -55,10 +55,10 @@ Request body:
 |-----------------------|--------------------------------------------------------------------|
 | type                  | this is always a constant `concQueryArgs`                          |
 | usesubcorp            | `null` or name of user's subcorpus                                 |
-| viewmode              | `kwic|sen|align` (align works only for parallel corpora)           |
+| viewmode              | `kwic\|sen\|align` (align works only for parallel corpora)           |
 | pagesize              | a positive number specifying size of the resulting page            |
 | attrs                 | a list of positional attributes we want to retrieve                |
-| attr_vmode            | `visible-all|visible-kwic|visible-multiline|mouseover`             |
+| attr_vmode            | `visible-all\|visible-kwic\|visible-multiline\|mouseover`             |
 | base_viewattr         | the main attribute the flow of text will be based on               |
 | ctxattrs              | TODO                                                               |
 | structs               | a list (possibly empty) of structural attributes to be shown       |
@@ -70,7 +70,7 @@ Request body:
 | queries[].corpname      | "syn2020",
 | queries[].query         | A CQL query (e.g. `[word=\"their\"] [lemma=\"truth\"]`)            |
 | queries[].pcq_pos_neg   | applies for aligned corpora queries                                |
-| queries[].include_empty | `true|false`                                                       |
+| queries[].include_empty | `true\|false`                                                       |
 | queries[].default_attr  | a positional attribute applied for simplied CQL expressions        |                                                               |
 
 Response:
