@@ -1,6 +1,14 @@
 # KonText HTTP API
 
-## Creating a query
+## Creating a concordance query
+
+While it is possible to use both *simple* and *advanced* query types it is strongly advised to use the *advanced* variant when dealing with the API as the query encoding is much easier in such case.
+
+* URL: `/query_submit?format=json`
+* HTTP Method: `POST`
+* content type: `application/json`
+
+Request body:
 
 ```json
 {
@@ -19,53 +27,49 @@
   "shuffle": 0,
   "queries": [
     {
-      "qtype": "simple",
+      "qtype": "advanced",
       "corpname": "syn2020",
-      "query": "celou pravdu",
-      "queryParsed": [
-        [
-          [
-            [
-              [
-                "lemma",
-                "sublemma",
-                "word"
-              ],
-              "celou"
-            ]
-          ],
-          false
-        ],
-        [
-          [
-            [
-              [
-                "lemma",
-                "sublemma",
-                "word"
-              ],
-              "pravdu"
-            ]
-          ],
-          false
-        ]
-      ],
-      "qmcase": false,
+      "query": "[word=\"celou\"] [lemma=\"pravda\"]",
       "pcq_pos_neg": "pos",
       "include_empty": false,
-      "default_attr": "",
-      "use_regexp": false
+      "default_attr":"word"
     }
   ],
   "text_types": {},
-  "context": {
+  "context":
+  {
     "fc_lemword_wsize": [-5, 5],
     "fc_lemword": "",
-    "fc_lemword_type": "all" ,
+    "fc_lemword_type": "all",
     "fc_pos_wsize": [-5, 5],
     "fc_pos": [],
     "fc_pos_type": "all"
   },
   "async": false
+}
+```
+
+Response:
+
+* HTTP status: `201 Created` (if without errors)
+* content type: `application/json`
+
+```json
+{
+  "size": 110,
+  "finished": true,
+  "conc_args": {
+    "maincorp": "syn2020",
+    "viewmode": "kwic",
+    "pagesize": 40,
+    "attrs": "word,tag",
+    "attr_vmode": "visible-kwic",
+    "base_viewattr": "word",
+    "structs": "text,p,g"
+  },
+  "query_overview": {
+  },
+  "Q": [ "~gUgICee6K2ka" ],
+  "conc_persistence_op_id": "gUgICee6K2ka"
 }
 ```
