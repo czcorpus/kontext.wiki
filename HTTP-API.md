@@ -73,3 +73,8 @@ Response:
   "conc_persistence_op_id": "gUgICee6K2ka"
 }
 ```
+
+## Displaying a concordance
+
+* URL: `/view?q=[concordance persistence ID]`
+* HTTP Method: `GET`
