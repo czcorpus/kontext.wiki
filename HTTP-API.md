@@ -150,11 +150,11 @@ Important entries:
 
 | name (path)                  | description                                                       |
 |------------------------------|-------------------------------------------------------------------|
-| Blocks                       | Frequency results (array)                                         |
-| Blocks[i]                    | Frequency results entry                                           |
-| Blocks[i].Head               | Array of respective columns (typically - 1) value of a respective structural attr., 2) absolute frequency, 3) ipm |
-| Blocks[i].Items              | Array of individual lines                                         |
-| Blocks[i].Items[i].Word[0].n | Value of a respective structural attribute                        |
-| Blocks[i].Items[i].freq      | Absolute frequency                                                |
-| Blocks[i].Items[i].rel       | Instances per million (ipm)                                       |
+| `Blocks`                       | Frequency results (array)                                         |
+| `Blocks[i]`                    | Frequency results entry                                           |
+| `Blocks[i].Head`               | Array of respective columns (typically - 1) value of a respective structural attr., 2) absolute frequency, 3) ipm |
+| `Blocks[i].Items`              | Array of individual lines                                         |
+| `Blocks[i].Items[i].Word[0].n` | Value of a respective structural attribute                        |
+| `Blocks[i].Items[i].freq`      | Absolute frequency                                                |
+| `Blocks[i].Items[i].rel`       | Instances per million (ipm)                                       |
 
