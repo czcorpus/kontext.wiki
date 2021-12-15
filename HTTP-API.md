@@ -2,7 +2,9 @@
 
 ## Table of contents
 
-* [Creating a concordance query](#Creating a concordance query)
+* [Creating a concordance query](#creating-a-concordance-query)
+* [Displaying a concordance](#displaying-a-concordance)
+* [Frequency distribution for text types](#frequency-distribution-for-text-types)
 
 ## Creating a concordance query
 
