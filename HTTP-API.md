@@ -1,5 +1,9 @@
 # KonText HTTP API
 
+## Table of contents
+
+* [Creating a concordance query](#Creating a concordance query)
+
 ## Creating a concordance query
 
 While it is possible to use both *simple* and *advanced* query types it is strongly advised to use the *advanced* variant when dealing with the API as the query encoding is much easier in such case.
