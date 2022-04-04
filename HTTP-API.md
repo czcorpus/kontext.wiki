@@ -129,14 +129,14 @@ Response:
 
 (only a subset of the most important entries is shown below)
 
-```json
+```json5
 {
   "kwiclen": 2,
   "Lines": [
     {
-      "Left": ["..."],
-      "Kwic": ["..."],
-      "Right": ["..."]
+      "Left": [],  // see the following section for the description
+      "Kwic": [],  // ditto
+      "Right": []  // ditto
     },
     {
       "Left": ["..."],
