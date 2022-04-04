@@ -125,6 +125,49 @@ Response:
 | q          | concordance persistence ID; the value must have a `~` prefix to distinct fully stored queries from legacy/NoSkE ones |
 | format     | for API use, `json` is required (without it, an HTML page is returned  |
 
+### Response
+
+```json
+{
+  "kwiclen": 2,
+  "Lines": [
+    {
+      "Left": ["..."],
+      "Kwic": ["..."],
+      "Right": ["..."]
+    },
+    {
+      "Left": ["..."],
+      "Kwic": ["..."],
+      "Right": ["..."]
+    }
+  ],
+  "conc_persistence_op_id": "RSiw4GIgW08s",
+  "concsize": 115,
+  "result_arf": 51.31,
+  "result_relative_freq": 0.94
+}
+```
+
+The format of `Left`, `Kwic`, `Right` entries is as follows:
+
+```json5
+[
+  {
+    "str": "setměním", 
+    "class": "", 
+    "tail_posattrs": ["setmění", "NNNS7-----A----"]
+  }
+  // other items/positions
+]
+```
+
+| attribute | description                                                                                                     |
+|---------------|-------------------------------------------------------------------------------------------------------------|
+| str           | value of the token (or structure - e.g. `<p>`)                                                              |
+| class         | type of the value - empty string (normal token), `col0 coll` (for KWIC), `strc` (structure)                 |
+| tail_posattrs | additional positional attributes for the position (e.g. tag, lemma,...) - based on `attrs` and `attr_vmode` |
+
 
 ## Frequency distribution for text types
 
