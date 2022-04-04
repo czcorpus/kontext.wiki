@@ -127,6 +127,8 @@ Response:
 
 ### Response
 
+(only a subset of the most important entries is shown below)
+
 ```json
 {
   "kwiclen": 2,
