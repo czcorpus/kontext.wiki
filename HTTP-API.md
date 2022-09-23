@@ -246,8 +246,9 @@ Important entries:
 2. in case of two positional attributes, the base set size equals the size of a respective concordance
 3. in case of one positional and one structural attribute, the base set size is a number of tokens in a subcorpus specified by a respective structural attribute value (i.e. not affected by a respective concordance)
 
-freq_type | : | 2-attribute
--- | -- | --
+Example (you must be logged-in to KonText):
+
+[https://www.korpus.cz/kontext/freqct?q=~vMSCwEgqqSOu&ctfcrit1=0<0&ctfcrit2=0&ctattr1=lemma_lc&ctattr2=doc.txtype_group&ctminfreq=80&ctminfreq_type=pabs](https://www.korpus.cz/kontext/freqct?q=~vMSCwEgqqSOu&ctfcrit1=0%3C0&ctfcrit2=0&ctattr1=lemma_lc&ctattr2=doc.txtype_group&ctminfreq=80&ctminfreq_type=pabs)
 
 
 
