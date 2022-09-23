@@ -236,10 +236,10 @@ Important entries:
 | `freq_type`           | "2-attribute" (this is mostly used by the client application) |
 | `attr1`               | matches the `ctattr1` given in the request |
 | `attr2`               | matches the `ctattr2` given in the request              |
-| `data.data[i][0]    | matching 1st dimension value |
-| `data.data[i][1]    | matching 2nd dimension value |
-| `data.data[i][2]    | absolute frequency |
-| `data.data[i][3]    | base set size for ipm calculation *️⃣ |
+| `data.data[i][0]`    | matching 1st dimension value |
+| `data.data[i][1]`    | matching 2nd dimension value |
+| `data.data[i][2]`    | absolute frequency |
+| `data.data[i][3]`    | base set size for i.p.m. calculation *️⃣ |
 
 *️⃣ More information about base set size:
 1. in case of a relationship between two structural attributes, the value is always `1000000` which should be interpreted as "not applicable"
