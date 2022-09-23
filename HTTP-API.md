@@ -232,9 +232,10 @@ Important entries:
 * content type: `application/json`
 
 | name (path)           | description |
-| `freq_type`           | |
-| `attr1`           | |
-| `attr2`           | |
+|-----------------------|-------------|
+| `freq_type`           | "2-attribute" (this is mostly used by the client application) |
+| `attr1`               | matches the `ctattr1` given in the request |
+| `attr2`               | matches the `ctattr2` given in the request              |
 | `data.data[i][0]    | matching 1st dimension value |
 | `data.data[i][1]    | matching 2nd dimension value |
 | `data.data[i][2]    | absolute frequency |
