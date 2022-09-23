@@ -241,7 +241,7 @@ Important entries:
 | `data.data[i][2]    | absolute frequency |
 | `data.data[i][3]    | base set size for ipm calculation *️⃣ |
 
-*️⃣ More information about base set size
+*️⃣ More information about base set size:
 1. in case of a relationship between two structural attributes, the value is always `1000000` which should be interpreted as "not applicable"
 2. in case of two positional attributes, the base set size equals the size of a respective concordance
 3. in case of one positional and one structural attribute, the base set size is a number of tokens in a subcorpus specified by a respective structural attribute value (i.e. not affected by a respective concordance)
