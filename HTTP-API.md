@@ -5,6 +5,8 @@
 * [Creating a concordance query](#creating-a-concordance-query)
 * [Displaying a concordance](#displaying-a-concordance)
 * [Frequency distribution for text types](#frequency-distribution-for-text-types)
+* [Frequency distribution for positional attributes](#frequency-distribution-for-positional-attributes)
+* [Two-dimensional frequency distribution](#two-dimensional-frequency-distribution)
 
 ## Creating a concordance query
 
@@ -203,3 +205,8 @@ Important entries:
 | `Blocks[i].Items[i].freq`      | Absolute frequency                                                |
 | `Blocks[i].Items[i].rel`       | Instances per million (ipm)                                       |
 
+## Frequency distribution for positional attributes
+
+🚧
+
+## Two-dimensional frequency distribution
