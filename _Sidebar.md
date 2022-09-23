@@ -3,7 +3,6 @@
     * [corplist.xml](Corplist-XML)
   * [HTTP-API](HTTP-API)
   * [Custom Themes](Custom-themes)
-  * [KonText page logic](Page-logic)
   * [Plug-ins introduction](Plug-ins-introduction)
   * [Plug-in API](Plug-in-API)
   * [Developing a client-side plug-in](Developing-a-client-side-part-of-a-plug-in)
