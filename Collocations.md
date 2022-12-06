@@ -1,6 +1,6 @@
 # HTTP API / Collocations
 
-* URL: `/freqct`
+* URL: `/collx`
 * HTTP Method: `GET`
 
 ## URL Query arguments
