@@ -2,12 +2,13 @@
 
 ## Table of contents
 
-* [Introduction]
+* [Introduction](#introduction)
 * [Creating a concordance query](#creating-a-concordance-query)
 * [Displaying a concordance](#displaying-a-concordance)
 * [Frequency distribution for text types](#frequency-distribution-for-text-types)
 * [Frequency distribution for positional attributes](#frequency-distribution-for-positional-attributes)
 * [Two-dimensional frequency distribution](#two-dimensional-frequency-distribution)
+* [Collocations](#collocations)
 
 ## Introduction
 
@@ -16,6 +17,18 @@ This text contains both general API documentation for any KonText installation a
 - all the API actions/endpoints require the client to be registered and logged in
 - there is no need to add URL query parameter `format=json` to get a JSON response in case of actions providing also an HTML output
 - CNC KonText archives all the queries so it is always possible to return to an old result set (for older queries, KonText must recalculate data first, so the result access is not instantaneous in such a case)
+
+To use the CNC KonText instance, a user must be [registered](https://www.korpus.cz/signup) and create a "Personal Access Token" on user's profile page. Using the token, a session can be created (here, we store the value to the `session_cookies.txt` file):
+
+```
+curl -X POST -F 'personal_access_token=....token.value...' -c session_cookies.txt https://www.korpus.cz/login
+```
+
+Then, an API request can be made:
+
+```
+curl -b session_cookies.txt "https://www.korpus.cz/kontext-api/v0.17/query?corpname=syn2020"
+```
 
 ## Creating a concordance query
 
@@ -295,4 +308,48 @@ Example (you must be logged-in to KonText):
 [https://www.korpus.cz/kontext/freqct?q=~vMSCwEgqqSOu&ctfcrit1=0<0&ctfcrit2=0&ctattr1=lemma_lc&ctattr2=doc.txtype_group&ctminfreq=80&ctminfreq_type=pabs&format=json](https://www.korpus.cz/kontext/freqct?q=~vMSCwEgqqSOu&ctfcrit1=0%3C0&ctfcrit2=0&ctattr1=lemma_lc&ctattr2=doc.txtype_group&ctminfreq=80&ctminfreq_type=pabs&format=json)
 
 
+## Collocations
 
+* URL: `/freqct`
+* HTTP Method: `GET`
+
+### URL Query arguments
+
+| name               | description                                                         |
+|--------------------|---------------------------------------------------------------------|
+| `q`                | Concordance persistence ID (starts with the `~`)          |
+| `cattr`            | A positional attribute to be used for collocation profile calculation |
+| `cfromw`           | Left side of the analysis span window (use negative numbers here)     |
+| `ctow`             | Right side of the analysis span window (use positive numbers here)  |
+| `cminfreq`         | Minimum frequency of collocates within the whole corpus |  
+| `cminbgr`          | Minimum frequency of collocates found in the span `cfromw...ctow` | 
+| `cbgrfns` (multi-value) | Measures to be calculated (see table below for concrete values) | 
+| `csortfn`          | A measure to be used for items sorting |
+| `format`           | `json` |
+
+List of the supported measures:
+
+| ID   | name            |
+|------|-----------------|
+| `t`  | T-score   |
+| `m`  | (Pointwise) Mutual information |
+| `3`  | (Pointwise) Mutual information (the `MI3` variant) |
+| `l`  |  log likelihood |
+| `s`  |  min. sensitivity |
+| `d`  |  log dice |
+| `p`  |  MI - log_f |
+| `r`  |  relative freq. |
+
+### Response:
+
+* HTTP status: `200 OK` (if without errors)
+* content type: `application/json`
+
+| name (path)           | description |
+|-----------------------|-------------|
+| Head[i].n             | a result table column label |
+| Head[i].s             | a result table column code (matches measures codes for respective columns, otherwise it is empty) |
+| Items[i].str          | a collocate token value (specified by the `cattr` arg.) |
+| Items[i].freq          | an absolute freq. of a collocate |
+| Items[i].Stats[i][0].s | first selected measure value (see the `cbgrfns` arg.) |
+| Items[i].Stats[i][N].s | (N-1)th selected measure value (see the `cbgrfns` arg.) |
