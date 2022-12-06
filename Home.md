@@ -1,11 +1,3 @@
-KonText Wiki
-============
+# KonText WIKI
 
-Introduction
-------------
-
-This program started as a fork of the Bonito 2.68 web interface to the corpus management tool
-[Manatee](http://nlp.fi.muni.cz/trac/noske). It is maintained by the
-[Institute of the Czech National Corpus](http://ucnk.ff.cuni.cz/).
-Current version contains all the key features of the Bonito 2.98.3 (primarily a support for parallel
-corpora).
+This WIKI contains additional information for KonText users and administrators. For installation instructions, please see [INSTALL.md](https://github.com/czcorpus/kontext/blob/master/doc/INSTALL.md). 
