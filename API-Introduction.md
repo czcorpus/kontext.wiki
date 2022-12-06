@@ -1,6 +1,10 @@
 # HTTP API / Introduction
 
-This text contains both general API documentation for any KonText installation and also a specific installation run by the Institute of the Czech National Corpus (CNC). The CNC installation has few differences:
+This text contains both general API documentation for any KonText installation and also a specific installation run by the Institute of the Czech National Corpus (CNC). 
+
+## The CNC KonText API instance
+
+There are few differences:
 
 - all the API actions/endpoints require the client to be registered and logged in
 - there is no need to add URL query parameter `format=json` to get a JSON response in case of actions providing also an HTML output
