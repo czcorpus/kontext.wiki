@@ -2,6 +2,7 @@
   * [Application configuration](Application-configuration)
     * [corplist.xml](Corplist-XML)
   * [HTTP-API](HTTP-API)
+    * [Concordance](Concordance)
   * [Custom Themes](Custom-themes)
   * [Plug-ins introduction](Plug-ins-introduction)
   * [Plug-in API](Plug-in-API)
