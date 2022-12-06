@@ -2,10 +2,11 @@
 
 ## Table of contents
 
-* [Introduction](API-Introduction)
-* [Creating a concordance query](API-Creating-a-concordance)
-* [Displaying a concordance](API Reading a concordance)
-* [Frequency distribution for text types](API Simple freq distribution structures)
-* [Frequency distribution for positional attributes](API Simple freq distribution tokens)
-* [Two-dimensional frequency distribution](API Two dimensional freq distribution)
-* [Collocations](API-Collocations)
+  * [Introduction](API-Introduction)
+  * [Creating a concordance](API-Creating-a-concordance)
+  * [Reading a concordance](API-Reading-a-concordance)
+  * [Simple frequency distribution (tokens)](API-Simple-freq-distribution-tokens)
+  * [Multi-level frequency distribution (tokens)](API-Multi-level-freq-distribution-tokens)
+  * [Simple frequency distribution (structures)](API-Simple-freq-distribution-structures)
+  * [Two-dimensional frequency distribution](API-Two-dimensional-freq-distribution)
+  * [Collocations](API-Collocations)
