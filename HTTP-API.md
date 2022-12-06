@@ -2,21 +2,30 @@
 
 ## Table of contents
 
+* [Introduction]
 * [Creating a concordance query](#creating-a-concordance-query)
 * [Displaying a concordance](#displaying-a-concordance)
 * [Frequency distribution for text types](#frequency-distribution-for-text-types)
 * [Frequency distribution for positional attributes](#frequency-distribution-for-positional-attributes)
 * [Two-dimensional frequency distribution](#two-dimensional-frequency-distribution)
 
+## Introduction
+
+This text contains both general API documentation for any KonText installation and also a specific installation run by the Institute of the Czech National Corpus (CNC). The CNC installation has few differences:
+
+- all the API actions/endpoints require the client to be registered and logged in
+- there is no need to add URL query parameter `format=json` to get a JSON response in case of actions providing also an HTML output
+- CNC KonText archives all the queries so it is always possible to return to an old result set (for older queries, KonText must recalculate data first, so the result access is not instantaneous in such a case)
+
 ## Creating a concordance query
 
-While it is possible to use both *simple* and *advanced* query types it is strongly advised to use the *advanced* variant when dealing with the API as the query encoding is much easier in such case.
+While it is possible to use both *simple* and *advanced* query types, it is **strongly advised to use the advanced query variant** when dealing with the API as the query is much easier to encode. The *simple* variant is meant to be simple for web interface users which is paid off by querie's complex internal structure and evaluation.
 
 * URL: `/query_submit?format=json`
 * HTTP Method: `POST`
 * content type: `application/json`
 
-Request body:
+**Request body**:
 
 ```json
 {
@@ -65,23 +74,23 @@ Request body:
 | usesubcorp            | `null` or name of user's subcorpus                                 |
 | viewmode              | `kwic\|sen\|align` (align works only for parallel corpora)           |
 | pagesize              | a positive number specifying size of the resulting page            |
-| attrs                 | a list of positional attributes we want to retrieve                |
-| attr_vmode            | `visible-all\|visible-kwic\|visible-multiline\|mouseover`             |
+| attrs                 | a list of KWIC's positional attributes we want to retrieve                |
+| ctxattrs              | a list of non-KWIC positional attributes we want to retrieve          |
+| attr_vmode            | `visible-all\|visible-kwic\|visible-multiline\|mouseover` - this is useful mostly for GUI clients  |
 | base_viewattr         | the main attribute the flow of text will be based on               |
-| ctxattrs              | TODO                                                               |
 | structs               | a list (possibly empty) of structural attributes to be shown       |
 | refs                  | a list (possibly empty) of additional metadata attached to each row |
 | fromp                 | a number specifying a starting page                                |
-| shuffle               | `0|1`, if `1` the the lines will be shuffled (affects performance) |
+| shuffle               | `0\|1`, if `1` the the lines will be shuffled (this negatively affects performance) |
 | queries               | a list of objects, each for active corpus (normally 1 item, for aligned corpora > 1) |
-| queries[].qtype         | `advanced`
-| queries[].corpname      | "syn2020",
-| queries[].query         | A CQL query (e.g. `[word=\"their\"] [lemma=\"truth\"]`)            |
+| queries[].qtype         | `advanced` (strongly advised, see introduction of the section) |
+| queries[].corpname      | a corpus identifier |
+| queries[].query         | A JSON-encoded CQL query (e.g. `[word=\"their\"] [lemma=\"truth\"]`)            |
 | queries[].pcq_pos_neg   | applies for aligned corpora queries                                |
 | queries[].include_empty | `true\|false`                                                       |
-| queries[].default_attr  | a positional attribute applied for simplied CQL expressions        |                                                               |
+| queries[].default_attr  | a positional attribute applied for simplied CQL expressions (e.g. with default attribute `word` one can write `"foo"` instead of `[word="foo"]`)        |                                                               |
 
-Response:
+**Response**:
 
 * HTTP status: `201 Created` (if without errors)
 * content type: `application/json`
@@ -116,6 +125,8 @@ Response:
 | conc_args              | additional parameters affecting how the concordance is displayed      |
 
 ## Displaying a concordance
+
+To view a concordance, one must have a concordance ID (see `conc_persistence_op_id` argument in the previous section).
 
 * URL: `/view`
 * HTTP Method: `GET`
@@ -170,7 +181,7 @@ The format of `Left`, `Kwic`, `Right` entries is as follows:
 |---------------|-------------------------------------------------------------------------------------------------------------|
 | str           | value of the token (or structure - e.g. `<p>`)                                                              |
 | class         | type of the value - empty string (normal token), `col0 coll` (for KWIC), `strc` (structure)                 |
-| tail_posattrs | additional positional attributes for the position (e.g. tag, lemma,...) - based on `attrs` and `attr_vmode` |
+| tail_posattrs | additional positional attributes for the position (e.g. tag, lemma,...) - based on `attrs`, `structattrs` and `attr_vmode` |
 
 
 ## Frequency distribution for text types
@@ -205,16 +216,49 @@ Important entries:
 | `Blocks[i].Items[i].freq`      | Absolute frequency                                                |
 | `Blocks[i].Items[i].rel`       | Instances per million (ipm)                                       |
 
-## Frequency distribution for positional attributes
+Please note that the `Blocks` array contains only a single result set (=table of items). The array type is kept for backward compatibility.
 
-🚧
+## Simple frequency distribution for positional attributes
+
+* URL: `/freqs`
+* HTTP Method: `GET`
+
+### URL Query arguments
+
+| name              | description                                     |
+|-------------------|-------------------------------------------------|
+| `q`               | concordance persistence ID (starts with `~`)    | 
+| fcrit | freq. criterion (e.g. `lemma/e 0~0>0`, see Sketchengine documentation](https://www.sketchengine.eu/documentation/methods-documentation/) | 
+| freq_type     | `tokens` | 
+| format        | `json` |
+
+
+### Response:
+
+* HTTP status: `200 OK` (if without errors)
+* content type: `application/json`
+
+Important entries:
+
+| name (path)                  | description                                                       |
+|------------------------------|-------------------------------------------------------------------|
+| `Blocks`                       | Frequency results (array)                                         |
+| `Blocks[i]`                    | Frequency results entry                                           |
+| `Blocks[i].Head`               | Array of respective columns (typically - 1) value of a respective structural attr., 2) absolute frequency, 3) ipm |
+| `Blocks[i].Items`              | Array of individual lines                                         |
+| `Blocks[i].Items[i].Word[0].n` | Value of a respective structural attribute                        |
+| `Blocks[i].Items[i].freq`      | Absolute frequency                                                |
+| `Blocks[i].Items[i].rel`       | Instances per million (ipm)                                       |
+
+Please note that the `Blocks` array contains only a single result set (=table of items). The array type is kept for backward compatibility.
+
 
 ## Two-dimensional frequency distribution
 
 * URL: `/freqct`
 * HTTP Method: `GET`
 
-### Parameters (in URL)
+### URL Query arguments
 
 | name               | description                                                         |
 |--------------------|---------------------------------------------------------------------|
