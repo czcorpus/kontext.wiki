@@ -1,6 +1,6 @@
 # HTTP API / Creating a concordance
 
-While it is possible to use both *simple* and *advanced* query types, it is **strongly advised to use the advanced query variant** when dealing with the API as the query is much easier to encode. The *simple* variant is meant to be simple for web interface users which is paid off by querie's complex internal structure and evaluation.
+While it is possible to use both *simple* and *advanced* query types, it is **strongly advised to use the advanced query variant** when dealing with the API as the query is much easier to encode. The *simple* variant is meant to be simple for web interface users which is paid off by query's complex internal structure and evaluation.
 
 ## Request
 
