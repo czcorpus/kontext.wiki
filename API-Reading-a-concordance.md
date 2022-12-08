@@ -1,6 +1,6 @@
 # HTTP API / Reading a concordance
 
-To view a concordance, one must have a concordance ID (see `conc_persistence_op_id` argument in the previous section).
+To view a concordance, one must have a concordance ID (see `conc_persistence_op_id` argument in the [previous section](API-Creating-a-concordance)).
 
 ## Request
 
