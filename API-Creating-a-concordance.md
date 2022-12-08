@@ -49,29 +49,44 @@ While it is possible to use both *simple* and *advanced* query types, it is **st
 }
 ```
 
+Minimal version:
+
+```json
+{
+  "type": "concQueryArgs", 
+  "queries": [
+    {
+      "qtype": "advanced",
+      "corpname":"syn2020",
+      "query": "[word=\"celou\"] [lemma=\"pravda\"]"
+    }
+  ]
+}
+```
+
 ## Request body arguments
 
-| name                  | description                                                        |
-|-----------------------|--------------------------------------------------------------------|
-| type                  | this is always a constant `concQueryArgs`                          |
-| usesubcorp            | `null` or name of user's subcorpus                                 |
-| viewmode              | `kwic\|sen\|align` (`align` applies only for parallel corpora)           |
-| pagesize              | a positive number specifying size of the resulting page            |
-| attrs                 | a list of KWIC's positional attributes to be retrieved                |
-| ctxattrs              | a list of non-KWIC positional attributes to be retrieved          |
-| attr_vmode            | `visible-all\|visible-kwic\|visible-multiline\|mouseover` - this is useful mostly for GUI clients  |
-| base_viewattr         | the main attribute the flow of text will be based on               |
-| structs               | a list (possibly empty) of structural attributes to be shown       |
-| refs                  | a list (possibly empty) of additional metadata attached to each row |
-| fromp                 | a number specifying a starting page                                |
-| shuffle               | `0\|1`, if `1` the the lines will be shuffled (this negatively affects performance) |
-| queries               | a list of objects, each for active corpus (normally 1 item, for aligned corpora > 1) |
-| queries[].qtype         | `advanced` (strongly advised, see introduction of the section) |
-| queries[].corpname      | a corpus identifier |
-| queries[].query         | A JSON-encoded CQL query (e.g. `[word=\"their\"] [lemma=\"truth\"]`)            |
-| queries[].pcq_pos_neg   | applies for aligned corpora queries                                |
-| queries[].include_empty | `true\|false`                                                       |
-| queries[].default_attr  | a positional attribute applied for simplied CQL expressions (e.g. with default attribute `word` one can write `"foo"` instead of `[word="foo"]`)        |                                                               |
+| name                  | reqired |   description                                                 |
+|-----------------------|---------|---------------------------------------------------------------|
+| type                  |  :eight_spoked_asterisk:   | this is always a constant `concQueryArgs`                          |
+| usesubcorp            |     | `null` or name of user's subcorpus                                 |
+| viewmode              |     | `kwic\|sen\|align` (`align` applies only for parallel corpora)           |
+| pagesize              |     | a positive number specifying size of the resulting page            |
+| attrs                 |     | a list of KWIC's positional attributes to be retrieved                |
+| ctxattrs              |     | a list of non-KWIC positional attributes to be retrieved          |
+| attr_vmode            |     | `visible-all\|visible-kwic\|visible-multiline\|mouseover` - this is useful mostly for GUI clients  |
+| base_viewattr         |     | the main attribute the flow of text will be based on               |
+| structs               |     | a list (possibly empty) of structural attributes to be shown       |
+| refs                  |     | a list (possibly empty) of additional metadata attached to each row |
+| fromp                 |     | a number specifying a starting page                                |
+| shuffle               |     | `0\|1`, if `1` the the lines will be shuffled (this negatively affects performance) |
+| queries               | :eight_spoked_asterisk:    | a list of objects, each for active corpus (normally 1 item, for aligned corpora > 1) |
+| queries[].qtype         | :eight_spoked_asterisk:    | `advanced` (strongly advised, see introduction of the section) |
+| queries[].corpname      | :eight_spoked_asterisk:    | a corpus identifier |
+| queries[].query         | :eight_spoked_asterisk:    | A JSON-encoded CQL query (e.g. `[word=\"their\"] [lemma=\"truth\"]`)            |
+| queries[].pcq_pos_neg   |     | applies for aligned corpora queries                                |
+| queries[].include_empty |     | `true\|false`                                                       |
+| queries[].default_attr  |     | a positional attribute applied for simplied CQL expressions (e.g. with default attribute `word` one can write `"foo"` instead of `[word="foo"]`)        |                                                               |
 
 ## Response
 
