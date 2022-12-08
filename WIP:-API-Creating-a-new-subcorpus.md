@@ -10,10 +10,10 @@
 
 ```json
 {
-  "form_type": "tt-sel|within|cql",
   "corpname": "syn2020",
   "subcname": "new_subcorpus_name",
   "description": "blablabla",
+  "form_type": "tt-sel|within|cql",
   "text-types": {
     "tt1": ["value11", "value12"],
     "tt2": ["value21"],
