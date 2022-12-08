@@ -118,7 +118,7 @@ While it is possible to use both *simple* and *advanced* query types, it is **st
 | name                   | description                                                           |
 |------------------------|-----------------------------------------------------------------------|
 | size                   | size of the resulting concordance (in tokens)                         |
-| finished               | if `async` is set to `true` then this is always `true`                |
+| finished               | if querie's `async` is set to `true` (which is recommended for API clients) then this is always `true`                |
 | conc_persistence_op_id | a public ID of the resulting concordance                              |
 | conc_args              | additional parameters affecting how the concordance is displayed      |
 
