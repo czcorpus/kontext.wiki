@@ -9,10 +9,16 @@ To view a concordance, one must have a concordance ID (see `conc_persistence_op_
 
 ## URL query arguments
 
-| name       |  description                                                     |
-|------------|------------------------------------------------------------------------|
-| q          | concordance persistence ID; the value must have a `~` prefix to distinct fully stored queries from legacy/NoSkE ones |
-| format     | for API use, `json` is required (without it, an HTML page is returned  |
+| name       | required / default |  description                                          |
+|------------|--------------------|---------------------------------------------------|
+| `q`          | :eight_spoked_asterisk: | concordance persistence ID; the value must have a `~` prefix to distinct fully stored queries from legacy/NoSkE ones |
+| `format`     | :eight_spoked_asterisk: | `json\|xml` |
+| `viewmode`   | `kwic` | `kwic\|sen\|align` (`align` applies only for parallel corpora) |
+| `pagesize`   | `40`   | a positive number specifying size of the resulting page |
+| `attrs`  | **multi-value** attribute  | 
+| `attr_vmode` | `visible-kwic` | `visible-all\|visible-kwic\|visible-multiline\|mouseover` - this is useful mostly for GUI clients | 
+| `base_viewattr` | `word` | the main attribute the flow of text will be based on |
+| `structs` | `` | a list (possibly empty) of structural attributes to be shown |
 
 ## Response
 
