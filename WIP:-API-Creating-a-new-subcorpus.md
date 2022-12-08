@@ -19,17 +19,17 @@
 
 ## Request body arguments
 
-| name                  | required / default         |   description                                                 |
-|-----------------------|----------------------------|---------------------------------------------------------------|
-| form_type             |  :eight_spoked_asterisk:   | this is always a constant `concQueryArgs`                     |
-| corpname              |  :eight_spoked_asterisk:   | `null` or name of user's subcorpus                            |
-| subcname              |  :eight_spoked_asterisk:   | `kwic\|sen\|align` (`align` applies only for parallel corpora)|
-| description           |  ""                        | a positive number specifying size of the resulting page       |
-| aligned_corpora       |  []                        | a positive number specifying size of the resulting page       |
-| text_types            |  :eight_spoked_asterisk:   | a positive number specifying size of the resulting page       |
-| within                |  :eight_spoked_asterisk:   | a positive number specifying size of the resulting page       |
-| cql                   |  :eight_spoked_asterisk:   | a positive number specifying size of the resulting page       |
-| usesubcorp            |  ""                        | a positive number specifying size of the resulting page       |      
+| name                  | required / default                  |   description                                                 |
+|-----------------------|-------------------------------------|---------------------------------------------------------------|
+| corpname              | :eight_spoked_asterisk:             | `null` or name of user's subcorpus                            |
+| usesubcorp            | ""                                  | a positive number specifying size of the resulting page       |
+| aligned_corpora       | []                                  | a positive number specifying size of the resulting page       |
+| subcname              | :eight_spoked_asterisk:             | `kwic\|sen\|align` (`align` applies only for parallel corpora)|
+| description           | ""                                  | a positive number specifying size of the resulting page       |
+| form_type             | :eight_spoked_asterisk:             | valid values are "tt-sel"/"within"/"cql"                      |
+| text_types            | required when `form_type` = `tt-sel`| a positive number specifying size of the resulting page       |
+| within                | required when `form_type` = `within`| a positive number specifying size of the resulting page       |
+| cql                   | required when `form_type` = `cql`   | a positive number specifying size of the resulting page       |
 
 
 ## Response
