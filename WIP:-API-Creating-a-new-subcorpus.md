@@ -21,15 +21,15 @@
 
 | name                  | required / default                  |   description                                                 |
 |-----------------------|-------------------------------------|---------------------------------------------------------------|
-| corpname              | :eight_spoked_asterisk:             | `null` or name of user's subcorpus                            |
-| usesubcorp            | ""                                  | a positive number specifying size of the resulting page       |
-| aligned_corpora       | []                                  | a positive number specifying size of the resulting page       |
-| subcname              | :eight_spoked_asterisk:             | `kwic\|sen\|align` (`align` applies only for parallel corpora)|
-| description           | ""                                  | a positive number specifying size of the resulting page       |
-| form_type             | :eight_spoked_asterisk:             | valid values are "tt-sel"/"within"/"cql"                      |
-| text_types            | required when `form_type` = `tt-sel`| a positive number specifying size of the resulting page       |
-| within                | required when `form_type` = `within`| a positive number specifying size of the resulting page       |
-| cql                   | required when `form_type` = `cql`   | a positive number specifying size of the resulting page       |
+| corpname              | :eight_spoked_asterisk:             | corpus that will be used to create new subcorpus              |
+| usesubcorp            | ""                                  | TODO                                                          |
+| aligned_corpora       | []                                  | TODO                                                          |
+| subcname              | :eight_spoked_asterisk:             | new subcorpus name                                            |
+| description           | ""                                  | new subcorpus description                                     |
+| form_type             | :eight_spoked_asterisk:             | method used to create subcorpus (`tt-sel`/`within`/`cql`)     |
+| text_types            | required when `form_type` = `tt-sel`| text types and their values defining new subcorpus            |
+| within                | required when `form_type` = `within`| within query defining new subcorpus                           |
+| cql                   | required when `form_type` = `cql`   | cql query defining new subcorpus                              |
 
 
 ## Response
