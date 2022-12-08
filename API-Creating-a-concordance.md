@@ -66,7 +66,7 @@ Minimal version:
 
 ## Request body arguments
 
-| name                  | reqired |   description                                                 |
+| name                  | required |   description                                                 |
 |-----------------------|---------|---------------------------------------------------------------|
 | type                  |  :eight_spoked_asterisk:   | this is always a constant `concQueryArgs`                          |
 | usesubcorp            |     | `null` or name of user's subcorpus                                 |
