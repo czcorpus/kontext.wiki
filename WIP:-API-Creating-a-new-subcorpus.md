@@ -14,6 +14,20 @@
   "corpname": "syn2020",
   "subcname": "new_subcorpus_name",
   "description": "blablabla",
+  "text-types": {
+    "tt1": ["value11", "value12"],
+    "tt2": ["value21"],
+  },
+  "within": [
+    {
+      "a": "b",
+      "c": false
+    },
+    {
+      "c": true
+    }
+  ],
+  "cql": "[lemma=\"povědět\"]"
 }
 ```
 
