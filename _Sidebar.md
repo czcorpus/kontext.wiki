@@ -7,6 +7,7 @@
   * [Simple frequency distribution (structures)](API-Simple-freq-distribution-structures)
   * [Two-dimensional frequency distribution](API-Two-dimensional-freq-distribution)
   * [Collocations](API-Collocations)
+  * [Creating a new subcorpus](API-Creating-a-new-subcorpus)
 * [Development and Customization](Development-and-customization)
   * [Application configuration](Application-configuration)
     * [corplist.xml](Corplist-XML)
