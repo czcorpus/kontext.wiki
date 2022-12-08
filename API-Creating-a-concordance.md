@@ -8,7 +8,7 @@ While it is possible to use both *simple* and *advanced* query types, it is **st
 * HTTP Method: `POST`
 * content type: `application/json`
 
-### Body
+### Body (all properties)
 
 ```json
 {
@@ -49,7 +49,7 @@ While it is possible to use both *simple* and *advanced* query types, it is **st
 }
 ```
 
-Minimal version:
+### Body (minimal version)
 
 ```json
 {
