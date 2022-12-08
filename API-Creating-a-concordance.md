@@ -55,10 +55,10 @@ While it is possible to use both *simple* and *advanced* query types, it is **st
 |-----------------------|--------------------------------------------------------------------|
 | type                  | this is always a constant `concQueryArgs`                          |
 | usesubcorp            | `null` or name of user's subcorpus                                 |
-| viewmode              | `kwic\|sen\|align` (align works only for parallel corpora)           |
+| viewmode              | `kwic\|sen\|align` (`align` applies only for parallel corpora)           |
 | pagesize              | a positive number specifying size of the resulting page            |
-| attrs                 | a list of KWIC's positional attributes we want to retrieve                |
-| ctxattrs              | a list of non-KWIC positional attributes we want to retrieve          |
+| attrs                 | a list of KWIC's positional attributes to be retrieved                |
+| ctxattrs              | a list of non-KWIC positional attributes to be retrieved          |
 | attr_vmode            | `visible-all\|visible-kwic\|visible-multiline\|mouseover` - this is useful mostly for GUI clients  |
 | base_viewattr         | the main attribute the flow of text will be based on               |
 | structs               | a list (possibly empty) of structural attributes to be shown       |
