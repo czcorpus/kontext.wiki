@@ -10,13 +10,13 @@
 
 ```json
 {
-  "corpname": "syn2020",
-  "subcname": "new_subcorpus_name",
-  "description": "blablabla",
-  "form_type": "tt-sel|within|cql",
-  "text-types": {
-    "tt1": ["value11", "value12"],
-    "tt2": ["value21"],
+  "corpname": "syn2015",
+  "aligned_corpora": [],
+  "subcname": "s2015-books",
+  "description": "",
+  "form_type": "tt-sel",
+  "text_types": {
+    "doc.medium": ["B: kniha"]
   },
   "within": [
     {
@@ -27,7 +27,7 @@
       "c": true
     }
   ],
-  "cql": "[lemma=\"povědět\"]"
+  "cql": "[] within <doc medium = \"B: kniha\"/>"
 }
 ```
 
@@ -36,10 +36,10 @@
 | name                  | required / default                  |   description                                                 |
 |-----------------------|-------------------------------------|---------------------------------------------------------------|
 | corpname              | :eight_spoked_asterisk:             | corpus that will be used to create new subcorpus              |
-| usesubcorp            | ""                                  | TODO                                                          |
-| aligned_corpora       | []                                  | TODO                                                          |
+| usesubcorp            | ""                                  | used only when updating drafts                                |
+| aligned_corpora       | :eight_spoked_asterisk:             | TODO                                                          |
 | subcname              | :eight_spoked_asterisk:             | new subcorpus name                                            |
-| description           | ""                                  | new subcorpus description                                     |
+| description           | :eight_spoked_asterisk:             | new subcorpus description                                     |
 | form_type             | :eight_spoked_asterisk:             | method used to create subcorpus (`tt-sel`/`within`/`cql`)     |
 | text_types            | required when `form_type` = `tt-sel`| text types and their values defining new subcorpus            |
 | within                | required when `form_type` = `within`| within query defining new subcorpus                           |
@@ -48,26 +48,28 @@
 
 ## Response
 
-* HTTP status: `201 Created` (if without errors)
+* HTTP status: `200 OK` (if without errors)
 * content type: `application/json`
 
 ```json
 {
-  "size": 110,
-  "finished": true,
-  "conc_args": {
-    "maincorp": "syn2020",
-    "viewmode": "kwic",
-    "pagesize": 40,
-    "attrs": "word,tag",
-    "attr_vmode": "visible-kwic",
-    "base_viewattr": "word",
-    "structs": "text,p,g"
-  },
-  "query_overview": {
-  },
-  "Q": [ "~gUgICee6K2ka" ],
-  "conc_persistence_op_id": "gUgICee6K2ka"
+  "processed_subc": [
+  {
+      "ident": "d9ec8608-42d9-4595-8280-3b7659b3d91b",
+      "label": "syn2015/s2015-books2",
+      "status": "PENDING",
+      "category": "subcorpus",
+      "args": {
+        "subcname": "s2015-books2",
+        "corpname": "syn2015"
+      },
+      "created": 1670582868.095303,
+      "error": null,
+      "url": null,
+      "auto_redirect": null
+    }
+  ],
+  "messages": []
 }
 ```
 
@@ -75,8 +77,4 @@
 
 | name                   | description                                                           |
 |------------------------|-----------------------------------------------------------------------|
-| size                   | size of the resulting concordance (in tokens)                         |
-| finished               | if querie's `async` is set to `true` (which is recommended for API clients) then this is always `true`                |
-| conc_persistence_op_id | a public ID of the resulting concordance                              |
-| conc_args              | additional parameters affecting how the concordance is displayed      |
-
+| processed_subc         | list of active asynchronous subcorpus jobs                                      |
