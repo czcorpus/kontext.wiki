@@ -54,13 +54,13 @@
 ```json
 {
   "processed_subc": [
-  {
+    {
       "ident": "d9ec8608-42d9-4595-8280-3b7659b3d91b",
-      "label": "syn2015/s2015-books2",
+      "label": "syn2015/s2015-books",
       "status": "PENDING",
       "category": "subcorpus",
       "args": {
-        "subcname": "s2015-books2",
+        "subcname": "s2015-books",
         "corpname": "syn2015"
       },
       "created": 1670582868.095303,
@@ -75,6 +75,6 @@
 
 ### Important entries
 
-| name                   | description                                                           |
-|------------------------|-----------------------------------------------------------------------|
-| processed_subc         | list of active asynchronous subcorpus jobs                                      |
+| name                   | description                                                                              |
+|------------------------|------------------------------------------------------------------------------------------|
+| processed_subc         | list of active asynchronous subcorpus jobs (small subcorpora will be done synchronously) |
