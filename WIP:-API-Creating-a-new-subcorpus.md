@@ -36,10 +36,10 @@
 |-----------------------|-------------------------------------|---------------------------------------------------------------|
 | corpname              | :eight_spoked_asterisk:             | corpus that will be used to create new subcorpus              |
 | usesubcorp            | `null`                              | subcorp id, used only when creating subcorpus from draft      |
-| aligned_corpora       | []                                  | TODO                                                          |
+| aligned_corpora       | `[]`                                | TODO                                                          |
 | subcname              | :eight_spoked_asterisk:             | new subcorpus name                                            |
 | description           | `null`                              | new subcorpus description                                     |
-| form_type             | :eight_spoked_asterisk:             | `tt-sel\|within\|cql` method used to create subcorpus           |
+| form_type             | :eight_spoked_asterisk:             | `tt-sel\|within\|cql` method used to create subcorpus         |
 | text_types            | required when `form_type` = `tt-sel`| text types and their values defining new subcorpus            |
 | within                | required when `form_type` = `within`| within query defining new subcorpus                           |
 | cql                   | required when `form_type` = `cql`   | cql query defining new subcorpus                              |
