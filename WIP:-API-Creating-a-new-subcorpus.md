@@ -35,7 +35,7 @@
 | name                  | required / default                  |   description                                                 |
 |-----------------------|-------------------------------------|---------------------------------------------------------------|
 | corpname              | :eight_spoked_asterisk:             | corpus that will be used to create new subcorpus              |
-| usesubcorp            | `null`                              | used only when creating subcorpus from draft                  |
+| usesubcorp            | `null`                              | subcorp id, used only when creating subcorpus from draft      |
 | aligned_corpora       | []                                  | TODO                                                          |
 | subcname              | :eight_spoked_asterisk:             | new subcorpus name                                            |
 | description           | `null`                              | new subcorpus description                                     |
