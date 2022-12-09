@@ -11,10 +11,10 @@
 ```json
 {
   "corpname": "syn2015",
-  "usesubcorp": "",
+  "usesubcorp": null,
   "aligned_corpora": [],
   "subcname": "s2015-books",
-  "description": "",
+  "description": null,
   "form_type": "tt-sel",
   "text_types": {
     "doc.medium": ["B: kniha"]
@@ -35,10 +35,10 @@
 | name                  | required / default                  |   description                                                 |
 |-----------------------|-------------------------------------|---------------------------------------------------------------|
 | corpname              | :eight_spoked_asterisk:             | corpus that will be used to create new subcorpus              |
-| usesubcorp            | ""                                  | used only when creating subcorpus from draft                  |
+| usesubcorp            | `null`                              | used only when creating subcorpus from draft                  |
 | aligned_corpora       | []                                  | TODO                                                          |
 | subcname              | :eight_spoked_asterisk:             | new subcorpus name                                            |
-| description           | ""                                  | new subcorpus description                                     |
+| description           | `null`                              | new subcorpus description                                     |
 | form_type             | :eight_spoked_asterisk:             | method used to create subcorpus (`tt-sel`/`within`/`cql`)     |
 | text_types            | required when `form_type` = `tt-sel`| text types and their values defining new subcorpus            |
 | within                | required when `form_type` = `within`| within query defining new subcorpus                           |
