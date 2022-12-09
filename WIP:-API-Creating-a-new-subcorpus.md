@@ -11,6 +11,7 @@
 ```json
 {
   "corpname": "syn2015",
+  "usesubcorp": "",
   "aligned_corpora": [],
   "subcname": "s2015-books",
   "description": "",
@@ -21,7 +22,7 @@
   "within": [
     {
       "structure_name": "doc",
-      "attribute_cql": "doc.medium=\"B: kniha\""
+      "attribute_cql": "doc.medium=\"B: kniha\"",
       "negated": false
     }
   ],
@@ -34,10 +35,10 @@
 | name                  | required / default                  |   description                                                 |
 |-----------------------|-------------------------------------|---------------------------------------------------------------|
 | corpname              | :eight_spoked_asterisk:             | corpus that will be used to create new subcorpus              |
-| usesubcorp            | ""                                  | used only when updating drafts                                |
-| aligned_corpora       | :eight_spoked_asterisk:             | TODO                                                          |
+| usesubcorp            | ""                                  | TODO used only when updating drafts?                          |
+| aligned_corpora       | []                                  | TODO                                                          |
 | subcname              | :eight_spoked_asterisk:             | new subcorpus name                                            |
-| description           | :eight_spoked_asterisk:             | new subcorpus description                                     |
+| description           | ""                                  | new subcorpus description                                     |
 | form_type             | :eight_spoked_asterisk:             | method used to create subcorpus (`tt-sel`/`within`/`cql`)     |
 | text_types            | required when `form_type` = `tt-sel`| text types and their values defining new subcorpus            |
 | within                | required when `form_type` = `within`| within query defining new subcorpus                           |
