@@ -26,7 +26,7 @@
       "negated": false
     }
   ],
-  "cql": "aword,[] within <doc medium = \"B: kniha\"/>"
+  "cql": "[] within <doc medium = \"B: kniha\"/>"
 }
 ```
 
