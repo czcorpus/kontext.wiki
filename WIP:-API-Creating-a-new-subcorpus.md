@@ -20,14 +20,12 @@
   },
   "within": [
     {
-      "a": "b",
-      "c": false
-    },
-    {
-      "c": true
+      "structure_name": "doc",
+      "attribute_cql": "doc.medium=\"B: kniha\""
+      "negated": false
     }
   ],
-  "cql": "[] within <doc medium = \"B: kniha\"/>"
+  "cql": "aword,[] within <doc medium = \"B: kniha\"/>"
 }
 ```
 
