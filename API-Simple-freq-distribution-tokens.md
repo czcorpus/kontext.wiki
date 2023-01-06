@@ -12,6 +12,7 @@
 | `q`               | concordance persistence ID (starts with `~`)    | 
 | fcrit | freq. criterion (e.g. `lemma/e 0~0>0`, see Sketchengine documentation](https://www.sketchengine.eu/documentation/methods-documentation/) | 
 | freq_type     | `tokens` | 
+| fmaxitems     | Max. number of listed items. Please note that it is still possible to move to a different page. |
 | format        | `json` |
 
 
