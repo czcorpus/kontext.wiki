@@ -17,6 +17,8 @@
 | `cminbgr`          | Minimum frequency of collocates found in the span `cfromw...ctow` | 
 | `cbgrfns` (multi-value) | Measures to be calculated (see table below for concrete values) | 
 | `csortfn`          | A measure to be used for items sorting |
+| `citemsperpage`    | Number of items per result page |
+| `collpage`         | Result page (starting from 1) |
 | `format`           | `json` |
 
 List of the supported measures:
