@@ -37,4 +37,4 @@
 
 Example (you must be logged-in to KonText):
 
-[https://www.korpus.cz/kontext-api/v0.17/freqct?q=~vMSCwEgqqSOu&ctfcrit1=0<0&ctfcrit2=0&ctattr1=lemma_lc&ctattr2=doc.txtype_group&ctminfreq=80&ctminfreq_type=pabs&format=json](https://www.korpus.cz/kontext-api/v0.17/freqct?q=~vMSCwEgqqSOu&ctfcrit1=0%3C0&ctfcrit2=0&ctattr1=lemma_lc&ctattr2=doc.txtype_group&ctminfreq=80&ctminfreq_type=pabs&format=json)
+[https://www.korpus.cz/kontext-api/v0.17/freqct?q=~vMSCwEgqqSOu&ctfcrit1=lemma_lc%200<0&ctfcrit2=doc.txtype_group%200&ctminfreq=80&ctminfreq_type=pabs&format=json](https://www.korpus.cz/kontext-api/v0.17/freqct?q=~vMSCwEgqqSOu&ctfcrit1=lemma_lc%200<0&ctfcrit2=doc.txtype_group%200&ctminfreq=80&ctminfreq_type=pabs&format=json)
