@@ -23,8 +23,8 @@
 | name (path)           | description |
 |-----------------------|-------------|
 | `freq_type`           | "2-attribute" (this is mostly used by the client application) |
-| `attr1`               | matches the `ctattr1` given in the request |
-| `attr2`               | matches the `ctattr2` given in the request              |
+| `attr1`               | matches the attribute part of `ctfcrit1` given in the request (e.g. `lemma` in case of `ctfcrit1=lemma 0<0` |
+| `attr2`               | matches the attribute part of `ctfcrit2` given in the request |
 | `data.data[i][0]`    | matching 1st dimension value |
 | `data.data[i][1]`    | matching 2nd dimension value |
 | `data.data[i][2]`    | absolute frequency |
