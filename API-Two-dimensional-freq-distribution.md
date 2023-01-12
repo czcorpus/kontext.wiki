@@ -22,7 +22,7 @@
 
 | name (path)           | description |
 |-----------------------|-------------|
-| `freq_type`           | `2-attribute` (this is a constant mostly used by web interface) |
+| `freq_type`           | `2-attribute` (this is a constant used by KonText's web interface) |
 | `attr1`               | matches the attribute part of `ctfcrit1` given in the request (e.g. `lemma` in case of `ctfcrit1=lemma 0<0`) |
 | `attr2`               | matches the attribute part of `ctfcrit2` given in the request |
 | `data.data[i][0]`    | matching 1st dimension value |
