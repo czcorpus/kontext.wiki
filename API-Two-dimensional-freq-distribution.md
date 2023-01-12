@@ -10,9 +10,7 @@
 | name               | description                                                         |
 |--------------------|---------------------------------------------------------------------|
 | `q`                | concordance persistence ID; the value must have a `~` prefix to distinct fully stored queries from legacy/NoSkE ones | 
-| `ctattr1`          | attribute applied for the 1st dimension (both positional and structural attributes are supported) |
-| `ctattr2`          | the same as `ctattr1` but for the 2nd dimension |
-| `ctfcrit1`          | the 1st dimension criterion |
+| `ctfcrit1`          | the 1st dimension criterion containing both attribute and search range (e.g. `lemma 0<0`); both positional and structural attributes are supported |
 | `ctfcrit2`          | the 2nd dimension criterion |
 | `ctminfreq`        | a minimum frequency of included entries; the units are defined by the `ctminfreq_type` parameter |
 | `ctminfreq_type`   | *abs* - absolute freq., *pabs* - percentile of abs. freq., *ipm* - instances per million, *pipm* - percentile of ipm |
@@ -33,8 +31,8 @@
 | `data.data[i][3]`    | base set size for i.p.m. calculation *️⃣ |
 
 *️⃣ More information about base set size:
-1. in case of a relationship between two structural attributes, the value is always `1000000` which should be interpreted as "not applicable"
-2. in case of two positional attributes, the base set size equals the size of a respective concordance
+1. in case of a relationship between two structural attributes, the value is always `1000000` which should be interpreted as **not applicable**
+2. in case of two positional attributes, the base set size equals size of a respective concordance
 3. in case of one positional and one structural attribute, the base set size is a number of tokens in a subcorpus specified by a respective structural attribute value (i.e. not affected by a respective concordance)
 
 Example (you must be logged-in to KonText):
