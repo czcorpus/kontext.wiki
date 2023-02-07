@@ -36,7 +36,7 @@ While it is possible to use both *simple* and *advanced* query types, it is **st
     }
   ],
   "text_types": {
-    "doc.txtype_group: ["FIC: beletrie", "NMG: publicistika"]
+    "doc.txtype_group": ["FIC: beletrie", "NMG: publicistika"]
   },
   "context":
   {
