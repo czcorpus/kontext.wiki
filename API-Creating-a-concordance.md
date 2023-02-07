@@ -78,7 +78,7 @@ While it is possible to use both *simple* and *advanced* query types, it is **st
 | pagesize              |  `40`   | `number\|null` | a positive number specifying size of the resulting page            |
 | attrs                 |  `word`   | `Array<string>\|null` | a list of KWIC's positional attributes to be retrieved                |
 | ctxattrs              |  `word`   | `Array<string>\|null` | a list of non-KWIC positional attributes to be retrieved          |
-| attr_vmode            |  `visible-kwic`   | `visible-all\|visible-kwic\|` <br /> `visible-multiline\|mouseover\|null` | this is useful mostly for GUI clients  |
+| attr_vmode            |  `visible-kwic`   | `visible-all\|`<br />`visible-kwic\|`<br />`visible-multiline\|`<br />`mouseover\|`<br />`null` | this is useful mostly for GUI clients  |
 | base_viewattr         |  `word`   | `string\|null` | the main attribute the flow of text will be based on               |
 | structs               |  `null`   | `Array<string>\|null` | a list (possibly empty) of structural attributes to be shown       |
 | refs                  | `null`    | `Array<string>\|null` | a list (possibly empty) of additional metadata attached to each row |
