@@ -35,7 +35,9 @@ While it is possible to use both *simple* and *advanced* query types, it is **st
       "default_attr":"word"
     }
   ],
-  "text_types": {},
+  "text_types": {
+    "doc.txtype_group: ["FIC: beletrie", "NMG: publicistika"]
+  },
   "context":
   {
     "fc_lemword_wsize": [-5, 5],
@@ -87,6 +89,7 @@ While it is possible to use both *simple* and *advanced* query types, it is **st
 | queries[].pcq_pos_neg   | `pos`    | applies for aligned corpora queries                                |
 | queries[].include_empty | `false`    | `true\|false`                                                       |
 | queries[].default_attr  | `word`    | a positional attribute applied for simplied CQL expressions (e.g. with default attribute `word` one can write `"foo"` instead of `[word="foo"]`)        |                                                               |
+| text_types              | `{}`  | an object to restrict search to specified structural attributes and their respective values |
 
 ## Response
 
