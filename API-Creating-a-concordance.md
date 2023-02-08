@@ -81,7 +81,7 @@ While it is possible to use both *simple* and *advanced* query types, it is **st
 | attr_vmode            |  `visible-kwic`   | `visible-all\|`<br />`visible-kwic\|`<br />`visible-multiline\|`<br />`mouseover\|`<br />`null` | this is useful mostly for GUI clients  |
 | base_viewattr         |  `word`   | `string\|null` | the main attribute the flow of text will be based on               |
 | structs               |  `null`   | `Array<string>\|null` | A list (possibly empty) of structural attributes to be shown.       |
-| refs                  | `null`    | `Array<string>\|null` | A list (possibly empty) of additional metadata attached to each row. Please note for historical reasons, the values must have the `=` prefix, which is encoded in URLs as `%3D` (see the example JSON body above) |
+| refs                  | `null`    | `Array<string>\|null` | A list (possibly empty) of additional metadata attached to each row. Please note for historical reasons, the values must have the `=` prefix, which is encoded in URLs as `%3D`. So e.g. adding `doc.author` requires you to write `%3Ddoc.author` (see the example JSON body above) |
 | fromp                 |  `0`   | `number\|null` | a number specifying a starting page                                |
 | shuffle               | `0`    | `0\|1` |  if `1` the the lines will be shuffled (this negatively affects performance) |
 | queries               | :eight_spoked_asterisk: | `Array<{}>\|null`    | a list of objects, each for active corpus (normally `1` item, for aligned corpora `> 1`) |
