@@ -18,6 +18,7 @@ To view a concordance, one must have a concordance ID (see `conc_persistence_op_
 | `attrs`  | *undefined* | **multi-value** attribute  | 
 | `attr_vmode` | `visible-kwic` | `visible-all\|visible-kwic\|visible-multiline\|mouseover` - this is useful mostly for GUI clients | 
 | `base_viewattr` | `word` | the main attribute the flow of text will be based on |
+| `refs` | *undefined* | A multi-value argument specifying additional metadata attached to each row. Please note that for historical reasons, the values must have the `=` prefix, which is encoded in URLs as `%3D`. So e.g. adding doc.author requires you to write `%3Ddoc.author`. Multiple values can be obtained by repeating the `refs` key in url with different values (`....&refs=%3Ddoc.author&refs=%3Ddoc.title&...`) |
 | `structs` | *undefined* | a list (possibly empty) of structural attributes to be shown |
 
 ## Response
