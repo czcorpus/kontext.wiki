@@ -15,6 +15,7 @@ To view a concordance, one must have a concordance ID (see `conc_persistence_op_
 | `format`     | :eight_spoked_asterisk: | `json\|xml` |
 | `viewmode`   | `kwic` | `kwic\|sen\|align` (`align` applies only for parallel corpora) |
 | `pagesize`   | `40`   | a positive number specifying size of the resulting page |
+| `fromp`      | `1`    | a number specifying the page number to be returned with the page size specified by the `pagesize` argument; based on the two arguments,  the actual starting line number is calculated as follows: `line_number = (fromp - 1) * pagesize`
 | `attrs`  | *undefined* | **multi-value** attribute  | 
 | `attr_vmode` | `visible-kwic` | `visible-all\|visible-kwic\|visible-multiline\|mouseover` - this is useful mostly for GUI clients | 
 | `base_viewattr` | `word` | the main attribute the flow of text will be based on |
